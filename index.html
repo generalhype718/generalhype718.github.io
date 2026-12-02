@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#143028">
+  <meta name="description" content="Jeff's CFI Toolkit: all of your decoders and planners in one place.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CFI Toolkit">
+  <title>Jeff's CFI Toolkit</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <style>
+    :root{
+      color-scheme:light;
+      --bg:#f4f0e6;
+      --paper:#fffdf8;
+      --ink:#1b140c;
+      --muted:#3d342b;
+      --line:#cfc3b2;
+      --green:#143028;
+      --green-ink:#f3f7f4;
+      --r:16px;
+      font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+      font-size:18px;
+      line-height:1.45;
+    }
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      padding-bottom:calc(24px + env(safe-area-inset-bottom));
+    }
+    a{color:var(--green)}
+    .top{
+      background:var(--green);
+      color:var(--green-ink);
+      padding:calc(env(safe-area-inset-top) + 22px) 20px 20px;
+    }
+    .top-inner{width:min(720px,100%);margin:0 auto}
+    .kicker{
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      margin:0 0 6px;
+      font-family:system-ui,-apple-system,sans-serif;
+      font-size:.75rem;
+      opacity:.8;
+    }
+    .top h1{margin:0;font-size:2rem;line-height:1.1}
+    .top p{margin:8px 0 0;opacity:.92}
+    main{width:min(720px,100% - 28px);margin:20px auto 0}
+    h2{font-size:1.25rem;margin:8px 0 12px;line-height:1.2}
+    .card{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      padding:20px 20px 18px;
+      margin:0 0 14px;
+    }
+    .card h3{margin:0 0 6px;font-size:1.35rem;line-height:1.2}
+    .card p{margin:0;color:var(--muted)}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:48px;
+      padding:10px 18px;
+      margin-top:16px;
+      border:2px solid var(--green);
+      background:var(--green);
+      color:var(--green-ink);
+      border-radius:12px;
+      text-decoration:none;
+      font:inherit;
+      cursor:pointer;
+    }
+    .btn:active{transform:scale(.98)}
+    .later .card{opacity:.92}
+    .later h2{margin-top:28px}
+    .status{
+      display:inline-block;
+      margin-top:14px;
+      border-radius:999px;
+      padding:4px 10px;
+      font-family:system-ui,-apple-system,sans-serif;
+      font-size:.78rem;
+      font-weight:700;
+      background:#efe7d6;
+      color:var(--muted);
+    }
+    .note{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+    .howto{
+      margin:28px 0 8px;
+      padding:14px 16px;
+      border-left:4px solid var(--green);
+      background:var(--paper);
+      border-radius:8px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+    .howto b{color:var(--ink)}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <p class="kicker">Study apps</p>
+      <h1>Jeff's CFI Toolkit</h1>
+      <p>All your decoders and planners in one place. Bookmark this page on your iPad or laptop, or add it to your Home Screen.</p>
+    </div>
+  </header>
+  <main>
+    <h2>Open an app</h2>
+
+    <article class="card">
+      <h3>CFI Navigator</h3>
+      <p>Figure out a pilot’s eligibility, experience, and endorsements, and work through a training roadmap or a checkride scenario.</p>
+      <a class="btn" href="https://generalhype718.github.io/endorsement-planner/">Open CFI Navigator</a>
+    </article>
+
+    <article class="card">
+      <h3>FOI Code Decoder</h3>
+      <p>Type a missed FOI code and open the Aviation Instructor’s Handbook at the matching page.</p>
+      <a class="btn" href="https://generalhype718.github.io/foi-decoder/">Open FOI Code Decoder</a>
+    </article>
+
+    <article class="card">
+      <h3>Navlog Builder</h3>
+      <p>Build a VFR navigation log for the Archer, including the wind triangle and the why behind each number.</p>
+      <a class="btn" href="https://generalhype718.github.io/navlog-builder/">Open Navlog Builder</a>
+    </article>
+
+    <section class="later">
+      <h2>Not online yet</h2>
+      <p class="note">These still live only on the study computer, so this page has no button for them. They can be published later if you want them here too.</p>
+
+      <article class="card">
+        <h3>FOI Daily Recall</h3>
+        <p>One acronym at a time: memorize it, explain it with a teaching example, then run a mock oral.</p>
+        <span class="status">Not published yet</span>
+      </article>
+
+      <article class="card">
+        <h3>CFI Presentation Prep</h3>
+        <p>Technical subject knowledge for the checkride. Open a topic, review it, then present. No maneuver flows.</p>
+        <span class="status">Not published yet</span>
+      </article>
+
+      <article class="card">
+        <h3>Principles of Flight Six-Box Flow</h3>
+        <p>Practice the six-box whiteboard talk, box by box, and check yourself.</p>
+        <span class="status">Not published yet</span>
+      </article>
+    </section>
+
+    <p class="howto"><b>On iPad or iPhone:</b> open this page in Safari, tap the Share button, then Add to Home Screen. <b>On a laptop:</b> bookmark this page.</p>
+  </main>
+</body>
+</html>
