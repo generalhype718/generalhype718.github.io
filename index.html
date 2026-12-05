@@ -121,6 +121,7 @@
     .source-list{padding-left:1.2rem;margin:.65rem 0;}
     .source-list li{margin:.32rem 0;overflow-wrap:anywhere}
     .secondary{font-weight:700}
+
     @media(max-width:515px){.search-row{grid-template-columns:1fr}.result-card dl{display:block}.result-card dt{margin-top:.6rem}.card{padding:15px}}
   </style>
 </head>
@@ -137,11 +138,14 @@
 <section class="card find" aria-labelledby="find-heading">
   <p class="kicker">LITE • Instructional resource search</p>
   <h2 id="find-heading">What do you need to teach or find?</h2>
-  <p><a class="secondary" href="search-preview.html">Try the new keyword and acronym search</a> Use the scenario search below for longer questions.</p>
   <form id="resource-search" role="search">
     <label for="resource-query">Describe the situation in your own words</label>
     <div class="search-row"><input id="resource-query" type="search" autocomplete="off" placeholder="My student wants to solo tonight…" maxlength="280" required><button class="btn" type="submit">Find resources</button></div>
   </form>
+  <div id="keyword-examples" hidden><div class="examples" aria-label="Keyword examples">
+    <button type="button" data-keyword-query="hunger">hunger</button>
+    <button type="button" data-keyword-query="MR LAMP">MR LAMP</button>
+  </div></div>
   <div class="examples" aria-label="Example queries">
     <button type="button" data-query="Can my student solo tonight?">Night solo</button>
     <button type="button" data-query="My student keeps blaming the airplane">Learner blaming airplane</button>
@@ -226,6 +230,7 @@
   </main>
   <script defer src="resource-data.js"></script>
   <script defer src="resource-search.js"></script>
+  <script defer src="keyword-search-v1.js"></script>
   <script>if ("serviceWorker" in navigator && window.isSecureContext && /^(https?|wss?):$/.test(location.protocol)) navigator.serviceWorker.register("./sw.js").catch(()=>{});</script>
 </body>
 </html>
