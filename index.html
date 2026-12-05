@@ -104,6 +104,24 @@
       font-size:.95rem;
     }
     .howto b{color:var(--ink)}
+    .find{scroll-margin-top:1rem}
+    .find h2{font-size:clamp(1.55rem,4vw,2.1rem);margin-bottom:14px}
+    .find label{display:block;font-size:.95rem}
+    .search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:6px;}
+    .search-row input{font:inherit;min-height:48px;min-width:0;padding:8px 12px;border:1px solid #766654;border-radius:11px;background:#fff;color:#241a0e}
+    .search-row .btn{margin:0}
+    .examples{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+    .examples button{font:inherit;font-size:.86rem;color:var(--green);background:#f2f5ef;border:1px solid #9cae9f;border-radius:10px;padding:7px 10px;min-height:40px;cursor:pointer}
+    :focus-visible{outline:3px solid #326d75;outline-offset:2px}
+    .search-status:not(:empty){margin:.9rem 0;color:#283d31}
+    .result-card{border-top:2px solid #759083;padding:16px 0 12px;margin-top:12px}
+    .result-card dl{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:8px;margin:.7rem 0}
+    .result-card dt{font-weight:700;color:#193e34}
+    .result-card dd{margin:0;min-width:0}
+    .source-list{padding-left:1.2rem;margin:.65rem 0;}
+    .source-list li{margin:.32rem 0;overflow-wrap:anywhere}
+    .secondary{font-weight:700}
+    @media(max-width:515px){.search-row{grid-template-columns:1fr}.result-card dl{display:block}.result-card dt{margin-top:.6rem}.card{padding:15px}}
   </style>
 </head>
 <body>
@@ -115,36 +133,69 @@
     </div>
   </header>
   <main>
+    <!-- resource-search staged -->
+<section class="card find" aria-labelledby="find-heading">
+  <p class="kicker">LITE • Instructional resource search</p>
+  <h2 id="find-heading">What do you need to teach or find?</h2>
+  <form id="resource-search" role="search">
+    <label for="resource-query">Describe the situation in your own words</label>
+    <div class="search-row"><input id="resource-query" type="search" autocomplete="off" placeholder="My student wants to solo tonight…" maxlength="280" required><button class="btn" type="submit">Find resources</button></div>
+  </form>
+  <div class="examples" aria-label="Example queries">
+    <button type="button" data-query="Can my student solo tonight?">Night solo</button>
+    <button type="button" data-query="My student keeps blaming the airplane">Learner blaming airplane</button>
+    <button type="button" data-query="The second radio is broken. Can we fly?">Inoperative radio</button>
+  </div>
+  <p class="note">Private to this page: searches are not sent or saved. Results come from a curated index, not live AI. Never use it as an authorization or aircraft checklist.</p>
+  <p id="resource-status" class="search-status" aria-live="polite"></p>
+  <div id="resource-results"></div>
+</section>
+<section class="card" id="references" aria-labelledby="reference-heading">
+  <h2 id="reference-heading">FAA reference shelf</h2>
+  <ul class="source-list">
+    <li><a href="https://www.faa.gov/training_testing/testing/acs">Current ACS catalog</a> · <a href="https://www.faa.gov/training_testing/testing/acs/cfi_airplane_acs_25.pdf">Flight Instructor Airplane ACS</a></li>
+    <li><a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61">14 CFR Part 61</a> · <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91">14 CFR Part 91</a> · <a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_61-65K.pdf">AC 61-65K</a></li>
+    <li><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/aviation_instructors_handbook">Instructor’s Handbook</a> · <a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak">PHAK</a> · <a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook">Airplane Flying Handbook</a></li>
+    <li><a href="https://www.faa.gov/air_traffic/publications/">AIM</a> · <a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd/">Chart Supplement</a> · <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-XII/subchapter-C/part-1552">TSA Part 1552</a> · <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-VIII/part-830">NTSB Part 830</a></li>
+  </ul>
+  <p>Use the current, approved POH/AFM, supplements, and aircraft records for the exact aircraft. Live weather, NOTAMs, and changes to official requirements need current sources.</p>
+</section>
+<section class="card" aria-labelledby="offline-heading">
+  <h2 id="offline-heading">Offline references and private progress</h2>
+  <p>Save a local reference packet before your ride. A Home Screen icon is not an offline backup. Use the device-only import in Presentations for your private record; do not put your report or personal links on a public page.</p>
+  <ul class="source-list"><li><a href="offline-guide.html">Airplane-mode setup and verification</a></li><li><a href="presentations/#private">Presentation index and private import</a></li></ul>
+</section>
+
     <h2>Open an app</h2>
 
     <article class="card">
       <h3>CFI Navigator</h3>
       <p>Figure out a pilot’s eligibility, experience, and endorsements, and work through a training roadmap or a checkride scenario.</p>
-      <a class="btn" href="https://generalhype718.github.io/endorsement-planner/">Open CFI Navigator</a>
+      <a class="btn" href="/endorsement-planner/">Open CFI Navigator</a>
     </article>
 
     <article class="card">
       <h3>FOI Code Decoder</h3>
-      <p>Type a missed FOI code and open the Aviation Instructor’s Handbook at the matching page.</p>
-      <a class="btn" href="https://generalhype718.github.io/foi-decoder/">Open FOI Code Decoder</a>
+      <p>Describe a teaching scenario or enter an ACS code. Open the handbook and work through the teaching and evaluation cues.</p>
+      <a class="btn" href="/foi-decoder/">Open FOI Code Decoder</a>
     </article>
 
     <article class="card">
       <h3>Navlog Builder</h3>
       <p>Build a VFR navigation log for the Archer, including the wind triangle and the why behind each number.</p>
-      <a class="btn" href="https://generalhype718.github.io/navlog-builder/">Open Navlog Builder</a>
+      <a class="btn" href="/navlog-builder/">Open Navlog Builder</a>
     </article>
 
     <article class="card">
       <h3>Archer Weight &amp; Balance</h3>
-      <p>Load the Archer III the ATP way, plot the CG envelope, and work out density altitude and maneuvering speed, all from the POH.</p>
-      <a class="btn" href="https://generalhype718.github.io/archer-wb/">Open Weight &amp; Balance</a>
+      <p>Practice sample loading, CG, density altitude, and performance calculations. Verify actual aircraft paperwork and limitations before flight.</p>
+      <a class="btn" href="/archer-wb/">Open Weight &amp; Balance</a>
     </article>
 
     <article class="card">
       <h3>Presentations</h3>
-      <p>Every CFI Airplane ACS task, in order, with your decks, placeholders, and missed-code badges.</p>
-      <a class="btn" href="https://generalhype718.github.io/presentations/">Open Presentations</a>
+      <p>All 69 ASEL tasks, in ACS order, with teaching cards and a separate device-only review option.</p>
+      <a class="btn" href="/presentations/">Open Presentations</a>
     </article>
 
     <section class="later">
@@ -172,5 +223,8 @@
 
     <p class="howto"><b>On iPad or iPhone:</b> open this page in Safari, tap the Share button, then Add to Home Screen. <b>On a laptop:</b> bookmark this page.</p>
   </main>
+  <script defer src="resource-data.js"></script>
+  <script defer src="resource-search.js"></script>
+  <script>if ("serviceWorker" in navigator && window.isSecureContext && /^(https?|wss?):$/.test(location.protocol)) navigator.serviceWorker.register("./sw.js").catch(()=>{});</script>
 </body>
 </html>
