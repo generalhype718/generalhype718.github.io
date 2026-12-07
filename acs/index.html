@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#143028">
+  <meta name="description" content="ACS Reference: Area I FOI, Tasks A–F, annotated. Study hints on the ACS pages themselves.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CFI Toolkit">
+  <title>ACS Reference: Area I FOI, Tasks A–F, annotated</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icon-180.png">
+  <link rel="icon" type="image/png" href="../icon-192.png">
+  <style>
+    :root{
+      color-scheme:light;
+      --bg:#f4f0e6;
+      --paper:#fffdf8;
+      --ink:#1b140c;
+      --muted:#3d342b;
+      --line:#cfc3b2;
+      --green:#143028;
+      --green-ink:#f3f7f4;
+      --r:16px;
+      font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+      font-size:18px;
+      line-height:1.45;
+    }
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      padding-bottom:calc(24px + env(safe-area-inset-bottom));
+    }
+    a{color:var(--green)}
+    .top{
+      background:var(--green);
+      color:var(--green-ink);
+      padding:calc(env(safe-area-inset-top) + 22px) 20px 20px;
+    }
+    .top-inner{width:min(720px,100%);margin:0 auto}
+    .kicker{
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      margin:0 0 6px;
+      font-family:system-ui,-apple-system,sans-serif;
+      font-size:.75rem;
+      opacity:.8;
+    }
+    .top h1{margin:0;font-size:2rem;line-height:1.1}
+    .top p{margin:8px 0 0;opacity:.92}
+    .top a{color:var(--green-ink)}
+    main{width:min(720px,100% - 28px);margin:20px auto 0}
+    .card{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      padding:20px 20px 18px;
+      margin:0 0 14px;
+    }
+    .card h2{margin:0 0 8px;font-size:1.35rem;line-height:1.2}
+    .card p{margin:0;color:var(--muted)}
+    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:48px;
+      padding:10px 18px;
+      border:2px solid var(--green);
+      background:var(--green);
+      color:var(--green-ink);
+      border-radius:12px;
+      text-decoration:none;
+      font:inherit;
+      cursor:pointer;
+    }
+    .btn.secondary{background:transparent;color:var(--green)}
+    .btn:active{transform:scale(.98)}
+    .note{color:var(--muted);margin:12px 0 0;font-size:.95rem}
+    .viewer{
+      width:100%;
+      min-height:min(80vh,900px);
+      height:80vh;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:#fff;
+    }
+    :focus-visible{outline:3px solid #326d75;outline-offset:2px}
+    @media(max-width:515px){.card{padding:15px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <p class="kicker"><a href="/">Jeff's CFI Toolkit</a></p>
+      <h1>ACS Reference: Area I FOI, Tasks A–F, annotated</h1>
+      <p>The Flight Instructor Airplane ACS, Area I, with study hints stamped on the pages.</p>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Open the annotated ACS</h2>
+      <p>Area I, Fundamentals of Instructing, Tasks A through F (ACS PDF pages 9–15).</p>
+      <div class="btns">
+        <a class="btn" href="FOI-ACS-Annotated-A-to-F.pdf">Open PDF</a>
+        <a class="btn secondary" href="FOI-ACS-Annotated-A-to-F.pdf" download="FOI-ACS-Annotated-A-to-F.pdf">Download PDF</a>
+      </div>
+      <p class="note">Annotations are study hints; the ACS text is FAA-S-ACS-25.</p>
+    </section>
+    <section class="card">
+      <h2>View in this page</h2>
+      <p>If the preview does not appear on an iPad, use Open or Download above.</p>
+      <object class="viewer" data="FOI-ACS-Annotated-A-to-F.pdf" type="application/pdf">
+        <iframe class="viewer" title="Annotated ACS, Area I FOI, Tasks A–F" src="FOI-ACS-Annotated-A-to-F.pdf"></iframe>
+        <p class="note">This device may not show the PDF here. <a href="FOI-ACS-Annotated-A-to-F.pdf">Open or download the PDF</a>.</p>
+      </object>
+    </section>
+  </main>
+</body>
+</html>
