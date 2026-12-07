@@ -1,4 +1,5 @@
-/* Public controls. Import is explicit and transient; never store/import profile server-side. */
+/* Public controls. Lesson links load from default-study-profile.json.
+   A study profile JSON import replaces them in this tab only and is not stored. */
 (function(){
   "use strict";
   const ACS = "https://www.faa.gov/training_testing/testing/acs/cfi_airplane_acs_25.pdf";
@@ -21,6 +22,8 @@
     [/\b(?:crosswind landing|unstable approach|go-around)\b/i,["VII-B","VII-F","VII-N"]]
   ];
   let profile = Object.create(null);
+  let defaultProfile = null;
+  let profileSource = "none";
   let profileEpoch = 0;
   let marks = {};
   try { marks=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; } catch(e){}
@@ -71,11 +74,26 @@
     }
     return {parsed,removed};
   }
+  function profileStatus(data, source){
+    const n=Object.keys(profile).length;
+    const removed=data&&data.removed;
+    if(source==="import"){
+      $("profile-message").textContent=n?"Profile active in this tab only ("+n+" study tasks)."+(removed?" Unsupported or archived links were not loaded.":""):"The file had no matching study tasks.";
+      $("forget").disabled=false;
+    }else if(source==="default"){
+      $("profile-message").textContent=n?"Lesson links loaded ("+n+" study tasks)."+(removed?" Archived links were not loaded.":"")+" Import a study profile JSON to replace them in this tab.":"No lesson links in the published profile.";
+      $("forget").disabled=true;
+    }else{
+      $("profile-message").textContent="No private profile loaded.";
+      $("forget").disabled=true;
+    }
+    $("focus-wrap").hidden=n===0;
+  }
   function copyLinks(t){
     const p=profileFor(t.key);
     let h="";
     if(p.codes.length){h+='<div class="badges">'+p.codes.map(c=>'<span class="badge">'+esc(c.code)+(c.status?' · '+esc(c.status):'')+'</span>').join("")+"</div>";}
-    if(p.links.length){h+='<details class="teach"><summary>My private files</summary><p>Check version and sharing before presenting.</p><ul>'+p.links.map(l=>'<li><a href="'+esc(l.url)+'" referrerpolicy="no-referrer" target="_blank" rel="noopener noreferrer">'+esc(l.label)+'</a></li>').join("")+'</ul></details>';}
+    if(p.links.length){h+='<details class="teach" open><summary>Lesson files</summary><p>Check version and sharing before presenting.</p><ul>'+p.links.map(l=>'<li><a href="'+esc(l.url)+'" referrerpolicy="no-referrer" target="_blank" rel="noopener noreferrer">'+esc(l.label)+'</a></li>').join("")+'</ul></details>';}
     return h;
   }
   function makeCard(t){
@@ -134,12 +152,10 @@
       const data=readProfile(JSON.parse(await f.text()));
       if(epoch!==profileEpoch)return;
       profile=data.parsed;
-      const n=Object.keys(profile).length;
-      $("profile-message").textContent=n?"Profile active in this tab only ("+n+" study tasks)."+(data.removed?" Unsupported or archived links were not loaded.":""):"The file had no matching study tasks.";
-      $("focus-wrap").hidden=n===0;
-      $("forget").disabled=n===0;
+      profileSource="import";
       state.focus=false;
       $("f-miss").checked=false;
+      profileStatus(data,"import");
       render();
     }catch(err){
       if(epoch===profileEpoch)$("profile-message").textContent="Could not load that profile. Choose a valid version 1 JSON file under 1 MB.";
@@ -147,13 +163,19 @@
   });
   $("forget").addEventListener("click",()=>{
     profileEpoch++;
-    profile=Object.create(null);
     $("profile").value="";
-    $("profile-message").textContent="No private profile loaded.";
-    $("focus-wrap").hidden=true;
-    $("forget").disabled=true;
     $("f-miss").checked=false;
-    state.focus=false;render();
+    state.focus=false;
+    if(defaultProfile){
+      profile=defaultProfile.parsed;
+      profileSource="default";
+      profileStatus(defaultProfile,"default");
+    }else{
+      profile=Object.create(null);
+      profileSource="none";
+      profileStatus(null,"none");
+    }
+    render();
   });
   $("list").addEventListener("change",e=>{
     const k=e.target.dataset.k;
@@ -171,7 +193,28 @@
   const initial=(new URLSearchParams(location.search).get("q")||"").trim().slice(0,180);
   if(initial){$("q").value=initial;state.q=initial;}
   render();
-  if(/^#t-(?:I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIV)-[A-P]$/.test(location.hash)){
-    const target=$(location.hash.slice(1));if(target)target.scrollIntoView();
+  function scrollTask(){
+    if(/^#t-(?:I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIV)-[A-P]$/.test(location.hash)){
+      const target=$(location.hash.slice(1));if(target)target.scrollIntoView();
+    }
   }
+  scrollTask();
+  const defaultEpoch=profileEpoch;
+  fetch(new URL("default-study-profile.json",location.href).href).then(r=>{
+    if(!r.ok)throw Error("default profile");
+    return r.json();
+  }).then(json=>{
+    const data=readProfile(json);
+    defaultProfile=data;
+    if(profileSource==="import"||profileEpoch!==defaultEpoch)return;
+    profile=data.parsed;
+    profileSource="default";
+    profileStatus(data,"default");
+    render();
+    scrollTask();
+  }).catch(()=>{
+    if(profileSource!=="import"&&profileEpoch===defaultEpoch){
+      $("profile-message").textContent="Lesson links could not be loaded. Import a study profile JSON to show them in this tab.";
+    }
+  });
 })();

@@ -116,10 +116,10 @@ button.link{background:none;border:0;color:var(--green);text-decoration:underlin
   <section class="panel" id="summary" aria-live="polite"></section>
   <details class="panel more" id="private">
     <summary>Private study profile (this tab only)</summary>
-    <p>Choose your private profile to show your own links and focus codes. The file is read in this tab's memory; it is not uploaded or put in the address bar. Closing or refreshing the tab clears it. Use a trusted device and do not share this file. Legacy decks flagged as obsolete are not opened here.</p>
+    <p>Lesson links load with this page. Choose a study profile JSON to replace them in this tab. The file is read in this tab's memory; it is not uploaded or put in the address bar. Refreshing restores the published lesson links. Use a trusted device and do not share a private file. Legacy decks flagged as obsolete are not opened here.</p>
     <label class="sel">Study profile JSON <input type="file" id="profile" accept=".json,application/json"></label>
     <button class="link" id="forget" type="button" disabled>Clear this tab’s private profile</button>
-    <p id="profile-message" class="note" aria-live="polite">No private profile loaded.</p>
+    <p id="profile-message" class="note" aria-live="polite">Loading lesson links.</p>
   </details>
   <div class="toolbar">
     <details class="panel more"><summary>High-priority initial ASEL rehearsal routes</summary>

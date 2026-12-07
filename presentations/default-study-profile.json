@@ -1,0 +1,500 @@
+{
+  "version": 1,
+  "tasks": {
+    "I-A": {
+      "links": [
+        {
+          "url": "https://docs.google.com/document/d/1Prn69vv2rZn5_zCd6B_hLgLsUa-szAFY1VD01Tmsxbk/edit",
+          "label": "FOI Task A: Human Behavior and Communication (simple version pages)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1fA259Z2-wHtlyNZqOPZDzV2-KQ7nBlfV/view",
+          "label": "FOI Task A: speaking cues (practice)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1_ye830kVEnryhRRJTJvinRvL5hALZe2w/view",
+          "label": "FOI Task A: simple version"
+        }
+      ],
+      "codes": [
+        {
+          "code": "FI.I.A.K2a"
+        },
+        {
+          "code": "FI.I.A.K2d"
+        },
+        {
+          "code": "FI.I.A.K4a"
+        }
+      ]
+    },
+    "I-B": {
+      "codes": [
+        {
+          "code": "FI.I.B.K5"
+        }
+      ]
+    },
+    "I-C": {
+      "links": [
+        {
+          "url": "https://drive.google.com/file/d/13Ur1Y70hx5MiU6uRD7WLLzNEsEiK9jrs/view",
+          "label": "TV / present lesson plan (16 pp, practice draft)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1EMKFCyDDptjd2mZSR3tO7K3ssGWYyXwV/view",
+          "label": "Short side-by-side (17 pp, about 37 min, practice draft)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/15ZP-3NNjgmhyoMm0cQOmNejh-GLAkbG5/view",
+          "label": "Full side-by-side (33 pp, about 58 min, practice draft)"
+        }
+      ],
+      "codes": [
+        {
+          "code": "FI.I.C.K8"
+        },
+        {
+          "code": "FI.I.C.K10b"
+        },
+        {
+          "code": "FI.I.C.K10c"
+        }
+      ]
+    },
+    "I-D": {
+      "links": [
+        {
+          "url": "https://drive.google.com/file/d/1Cdas_0T79ayKSJJXdEXjvG61mxH4dxrE/view",
+          "label": "TV / present lesson plan (21 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1-04-AV9nbNJLNDttAr3kv5RrGuWwQNNw/view",
+          "label": "Short side-by-side (21 pp, about 34 min)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1x89gOI1AYs8-lg0F_g8mfOw1FhU_TH6U/view",
+          "label": "Full side-by-side (26 pp, about 53 min)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1zKY0PH9Ay1BPT3bYzzxPp48n-HShIyr_/view",
+          "label": "One-page brief"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1L6ePE6VwTkoxij82aCA1u3R59OPXaXoI/view",
+          "label": "Task D deficiencies: speaking cues (practice)"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1r46nCjYZSoM9nRAn2Fy9IDw2IWmTFSf7AD22uhP3SvY/edit",
+          "label": "Task D: Student Evaluation, deficiencies pages"
+        }
+      ]
+    },
+    "I-E": {
+      "links": [
+        {
+          "url": "https://drive.google.com/file/d/1sjqmWsbJeZlimOVx6rQUI7WARpoInLKz/view",
+          "label": "TV / present lesson plan, revised (9 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1XI7tiBjZKTnhsDTze3-o3RyxNozn5wrk/view",
+          "label": "Short side-by-side, revised (18 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1dxPKZ-ig3d-mNfoy7TgrQnspmfGI54WR/view",
+          "label": "Full side-by-side, revised (20 pp)"
+        }
+      ]
+    },
+    "I-F": {
+      "links": [
+        {
+          "url": "https://drive.google.com/file/d/1MbN46xzrwNUrzHdsAlmliCFkHpZiraUX/view",
+          "label": "TV / present lesson plan (9 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1yhgu8YsWjzXUrPAUeSBYXyqsAZYBuqVs/view",
+          "label": "Short side-by-side (19 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1fX86NehqS9A2tBqv4WjW2dMswCPeCpxL/view",
+          "label": "Full side-by-side (33 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1RtjdDyuh5spV1ATPFMxLp6ENHKiB2GCp/view",
+          "label": "One-page brief"
+        },
+        {
+          "url": "https://docs.google.com/presentation/d/1rO9Ql03i7yxYPMjVALd6AYsbfSzOI27qebsrmAJUTOI/edit",
+          "label": "Class deck by someone else: 1.F Effective Teaching (Risk Management and Accident Prevention)"
+        }
+      ]
+    },
+    "II-A": {
+      "links": [
+        {
+          "url": "https://drive.google.com/file/d/1Gfw_7LXufW6ZjV9y3WWV2Faj-2RpTtEd/view",
+          "label": "TV / present lesson plan, revised + 91.211 (19 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/17RQwrXNwTmaRCBocYiYTC3yPE9GjAcCg/view",
+          "label": "Short side-by-side, revised + 91.211 (25 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1M8uL62pcGYRW3a6GIUOcIn4UCOnh9va4/view",
+          "label": "Full side-by-side, revised + 91.211 (42 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1ZrocIRrWJVGVhqKtVnoT2osikyeMGhSf/view",
+          "label": "Older presentation packet (65 pp)"
+        }
+      ],
+      "codes": [
+        {
+          "code": "AI.II.A.K1a"
+        }
+      ]
+    },
+    "II-C": {
+      "links": [
+        {
+          "url": "https://drive.google.com/file/d/1FTPEx-vyWA-9fB5m3WAGiNHcKuWVwXvy/view",
+          "label": "TV / present lesson plan (8 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/13Y0424m5L9HJs9yXku65GHjuUknpRdft/view",
+          "label": "Short side-by-side (15 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1oLjHIy9L6IhjWd8TQyObvtQZVfJDBF_D/view",
+          "label": "Full side-by-side (25 pp)"
+        },
+        {
+          "url": "https://docs.google.com/presentation/d/1bnB2-U0HNXIe6JRA4A_CfzNotjScERO-Z5J5bhj_pss/edit",
+          "label": "Class deck by someone else: 2.C Runway Incursion Avoidance"
+        }
+      ]
+    },
+    "II-D": {
+      "links": [
+        {
+          "url": "https://docs.google.com/presentation/d/134Bm70SU2ZeCQ3Z78pOklYQ7-20Eju1QsZ7IXUEYrqo/edit",
+          "label": "Principles of Flight teaching lesson (24 slides, Google Slides)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1xi7Hju4xjo3zVITAFY828ah2b-IKuK-C/view",
+          "label": "TV / present lesson plan, revised (12 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1210GSqzoJaJ-40aOIOVwXDvi7m4lvOMm/view",
+          "label": "Short side-by-side, revised (10 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1BzMYSL56bnmn2miqacS918zRc_FpIXZK/view",
+          "label": "Full side-by-side, revised (22 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1WvgDrqp6ofwuyZOOxHWvbSQ7wYd2qnbg/view",
+          "label": "How to draw it (4 pp)"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1FaxX5gBNHovf8pv-7BTwrTxSqcI5dXy-_5Y0gwc4Z0c/edit",
+          "label": "Slide-by-slide speaker cues"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1I1gXBoDRX28N1K8HTpSmMKY2krrhgvVqaIGfcGrtgJA/edit",
+          "label": "Lesson outline and background"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1Duu8KNWSNU6P7q3A8UZl2-BF3VAD2kceMnl5XBOE3DI/edit",
+          "label": "Teaching cues and figures"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1Ra4_0nReO9tQCeHWXIUudFNWt15yJPr54KRI4LMySvc/edit",
+          "label": "Detailed study reference"
+        }
+      ],
+      "codes": [
+        {
+          "code": "AI.II.D.K6"
+        }
+      ]
+    },
+    "II-E": {
+      "links": [
+        {
+          "url": "https://docs.google.com/presentation/d/1kdgh-dueuoIecMgZpwjl6jmvXvE12oM3IncH9SER-hw/edit",
+          "label": "Group 3 Systems Lesson: flight controls, brakes, fuel and oil (Google Slides)"
+        },
+        {
+          "url": "https://docs.google.com/document/d/14e6hnchk5eeFbfL3Df6TyyDLOhVGCGMnvWdlnTlMKHY/edit",
+          "label": "Speaker cues: hydraulics and brakes"
+        },
+        {
+          "url": "https://docs.google.com/presentation/d/1egUVHfO6l460ripqjZiaVJ9c5tRop1vy9imKEHgWG5k/edit",
+          "label": "Class group deck by someone else (your hydraulics and brakes section is slides 12 to 16 per your notes; not re-checked today)"
+        },
+        {
+          "url": "https://docs.google.com/presentation/d/1FSQQ2ds6S5TvYZJDl7HYBSWlePAoOlxhslsUuc6XiGw/edit",
+          "label": "Class deck by someone else: 2.E Aircraft Flight Controls and Operation of Systems"
+        }
+      ]
+    },
+    "II-F": {
+      "links": [
+        {
+          "url": "https://drive.google.com/file/d/1n1k9yajYDqJ4OtkCW1fsSrbYbDcBtJx5/view",
+          "label": "TV / present lesson plan, revised (16 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1ctQYb5syCF84Uz753-hXnuKR_wkAZrAM/view",
+          "label": "Short side-by-side, revised + patched (26 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1-pRVIJiX0ddDbIcqvBR0O5e6KotSZOG1/view",
+          "label": "Full side-by-side, revised + patched (40 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1AzCVGBMpOgt5mdHnwlsT3mTs0QAFmPCK/view",
+          "label": "Older presentation packet (54 pp)"
+        },
+        {
+          "url": "https://docs.google.com/presentation/d/1AiAhrFbyvCE2AZ61WNiSgwZ89t8BsCi5pM1tcSoT6Sg/edit",
+          "label": "Class deck by someone else: 2.F Performance and Limitations"
+        },
+        {
+          "url": "https://docs.google.com/presentation/d/1QgZ5yldLqfFe4zSNJWgTraGOabZizcX7w7xx_1M_VS8/edit",
+          "label": "Class deck by someone else: Task F. Performance and Limitations"
+        }
+      ],
+      "codes": [
+        {
+          "code": "AI.II.F.K2a"
+        },
+        {
+          "code": "AI.II.F.K3"
+        },
+        {
+          "code": "AI.II.F.R6"
+        }
+      ]
+    },
+    "II-H": {
+      "codes": [
+        {
+          "code": "AI.II.H.K1"
+        }
+      ]
+    },
+    "II-I": {
+      "codes": [
+        {
+          "code": "AI.II.I.K3"
+        }
+      ]
+    },
+    "II-J": {
+      "codes": [
+        {
+          "code": "AI.II.J.K2"
+        }
+      ]
+    },
+    "II-K": {
+      "codes": [
+        {
+          "code": "AI.II.K.K7"
+        }
+      ]
+    },
+    "II-M": {
+      "links": [
+        {
+          "url": "https://drive.google.com/file/d/15StNb1hAGCPx1AlP_nmFBU3aIQ1652jI/view",
+          "label": "TV / present lesson plan (5 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1UE20z1xLwNbgleuCA03bQMMvhoCmdkyQ/view",
+          "label": "Short side-by-side (13 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1tkscAgVbY7QF2IbUtZTaejKuB7kZ5Hw_/view",
+          "label": "Full side-by-side (17 pp)"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1xVLJLvD94KwnbMRhfE0Dsf6-EikGaQEvA1Z918rm0TA/edit",
+          "label": "Night Operations lesson plan"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1-em8ZKhMv8z7l707AbpIJXK2o7qr0wXr2tcUVzlLals/edit",
+          "label": "Night Operations: concise lesson plan"
+        }
+      ]
+    },
+    "III-A": {
+      "codes": [
+        {
+          "code": "AI.III.A.K1"
+        },
+        {
+          "code": "AI.III.A.K3"
+        }
+      ]
+    },
+    "III-C": {
+      "links": [
+        {
+          "url": "https://docs.google.com/presentation/d/1YIzlXYmMefmSz3ZNfZ_B2LTatI96HoGcUwuDntYVr7c/edit",
+          "label": "Class deck by someone else: 3.C Weather Information"
+        }
+      ],
+      "codes": [
+        {
+          "code": "AI.III.C.K3e"
+        },
+        {
+          "code": "AI.III.C.K3l"
+        }
+      ]
+    },
+    "IV-A": {
+      "links": [
+        {
+          "url": "https://drive.google.com/file/d/1H86LsfI4FNlX0TGQbzAtyNaNIvExJjsd/view",
+          "label": "Ground lesson on maneuvers: keyword outline (practice)"
+        }
+      ]
+    },
+    "VIII-D": {
+      "codes": [
+        {
+          "code": "AI.VIII.D.K5"
+        }
+      ]
+    },
+    "IX-C": {
+      "codes": [
+        {
+          "code": "AI.IX.C.K1"
+        }
+      ]
+    },
+    "IX-D": {
+      "codes": [
+        {
+          "code": "AI.IX.D.K2"
+        },
+        {
+          "code": "AI.IX.D.K5"
+        }
+      ]
+    },
+    "IX-E": {
+      "codes": [
+        {
+          "code": "AI.IX.E.K3"
+        }
+      ]
+    },
+    "X-B": {
+      "links": [
+        {
+          "url": "https://drive.google.com/file/d/1boRWHcgm5HNXeT7K7EBgMw2IflUVtZIg/view",
+          "label": "TV / present lesson plan (39 pp, practice draft)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1Y1LrnV1DctNx-YRs5JtIkHHhzs1oJiGN/view",
+          "label": "Short side-by-side (40 pp, about 58 min, practice draft)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1ii6mZEdaSwXR6WpYBtk6JTjJ1yeP6Ww7/view",
+          "label": "Full side-by-side (57 pp, about 98 min, practice draft)"
+        }
+      ],
+      "codes": [
+        {
+          "code": "AI.X.B.K4"
+        },
+        {
+          "code": "AI.X.B.K7f"
+        }
+      ]
+    },
+    "X-C": {
+      "links": [
+        {
+          "url": "https://drive.google.com/file/d/1rQU4eDJcAQmHVr-eYLc7Nm26qcKdrsBN/view",
+          "label": "TV / present lesson plan, revised (8 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1ZdizznacPOaIY7ydgxp6x2j02_pX1dY0/view",
+          "label": "Short side-by-side, revised (17 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1WFMTbEejMhtS_DbM9cDmVIKsBbWlt1lM/view",
+          "label": "Full side-by-side, revised (20 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1jKa8spTNE-HQtMVK_uGXW_98HKXPJXUc/view",
+          "label": "One-page brief"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1dL0K4CajQEZ9JAeFa5JObIwzuF6LNydc/view",
+          "label": "Speaking cues (practice)"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1ga7v_t7h1XxnXy6ZTFNCcB7V6C4twk7ByZXu0Sy6nNo/edit",
+          "label": "8.0 lesson plan, pp. 408 to 413"
+        }
+      ]
+    },
+    "X-E": {
+      "links": [
+        {
+          "url": "https://docs.google.com/presentation/d/1I1130Ndyrkr5MVpwA0r-PprUsT0kIY2a57xv3PfPwKE/edit#slide=id.SLIDES_API1088174258_0",
+          "label": "Your slides 21 to 27, starting at \"Task E / Accelerated Stalls\""
+        }
+      ]
+    },
+    "X-I": {
+      "links": [
+        {
+          "url": "https://drive.google.com/file/d/1T4gJcLjDtuw52eAUfH_f5UrdT37v-qrM/view",
+          "label": "TV / present lesson plan, revised (8 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1AYCK21tDEgwG0lpvKEK8zOsHnzx7QG5u/view",
+          "label": "Short side-by-side, revised (19 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1n8ZxmoMuC_4ZVhzkAMIFnnuzmtMioa-t/view",
+          "label": "Full side-by-side, revised (21 pp)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1ntngS08DxFvKC8CCFG4RgcbFvMZQ55Ie/view",
+          "label": "One-page brief, revised"
+        }
+      ]
+    },
+    "XII-A": {
+      "links": [
+        {
+          "url": "https://docs.google.com/presentation/d/1KJ41chEST6mt0f1Ix-jT90zSclOrHH0bALymWIZ0Us4/edit",
+          "label": "Class group deck by someone else (emergency descent is slides 4 to 7, not yours)"
+        }
+      ]
+    },
+    "XII-B": {
+      "links": [
+        {
+          "url": "https://docs.google.com/presentation/d/1KJ41chEST6mt0f1Ix-jT90zSclOrHH0bALymWIZ0Us4/edit#slide=id.slide_wd46etwr7gunmyek",
+          "label": "Your slide 9: \"Can we still make Eloy?\""
+        },
+        {
+          "url": "https://docs.google.com/presentation/d/1KJ41chEST6mt0f1Ix-jT90zSclOrHH0bALymWIZ0Us4/edit#slide=id.slide_1ap0qrdy5uxhl2t6",
+          "label": "Your slide 10: \"Where do we land?\""
+        }
+      ]
+    }
+  }
+}
