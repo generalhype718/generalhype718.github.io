@@ -1,6 +1,6 @@
 /* Cache only public Toolkit hub assets. Never delete sibling apps' caches. */
 const PREFIX='cfi-toolkit-hub-';
-const CACHE=PREFIX+'v10';
+const CACHE=PREFIX+'v11';
 const scope=new URL(self.registration.scope);
 const files=new Set(['','index.html','resource-data.js','resource-search.js','keyword-search-v1.js','offline-guide.html','icon-192.png','manifest.webmanifest','presentations/','presentations/index.html','presentations/task-index.js','presentations/quick-cards.js','presentations/presentations.js','presentations/default-study-profile.json','acs/','acs/index.html','acs/FOI-ACS-Annotated-A-to-F.pdf'].map(path=>new URL(path,scope).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([...files])).then(()=>self.skipWaiting())));
