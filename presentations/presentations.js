@@ -49,7 +49,7 @@
     if(!value||value.version!==1||!value.tasks||typeof value.tasks!=="object"||Array.isArray(value.tasks))throw Error("Choose a version 1 profile JSON file.");
     const parsed=Object.create(null);
     let removed=0;
-    const stale=new Set(["II-K","III-A","III-B"]);
+    const stale=new Set(["III-A","III-B"]);
     for(const t of tasks){
       const raw=value.tasks[t.key];
       if(!raw||typeof raw!=="object")continue;
