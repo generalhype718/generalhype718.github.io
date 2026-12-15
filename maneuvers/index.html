@@ -236,6 +236,33 @@
     @media (min-width: 900px) {
       :root { font-size: 21px; }
     }
+  
+    /* ---- Audio read-aloud (added) ---- */
+    .preview-flag { margin: 8px 0 0; padding: 8px 12px; border-radius: 12px; background: var(--gold); color: var(--gold-ink);
+      font: 700 .85rem/1.3 system-ui, -apple-system, sans-serif; }
+    .audio-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 14px; font-family: system-ui, -apple-system, sans-serif; }
+    .audio-bar button, .player button { -webkit-appearance: none; appearance: none; min-height: 56px; border-radius: 14px; border: 2px solid var(--green);
+      background: var(--paper); color: var(--green); font: 800 1.05rem system-ui, -apple-system, sans-serif; padding: 8px 10px; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .audio-bar button:active, .player button:active { transform: scale(.98); }
+    .audio-bar .ab-play { background: var(--green); color: var(--green-ink); }
+    .audio-bar .ab-play[data-state="playing"] { background: #7a5200; border-color: #7a5200; }
+    .audio-bar .ab-all[aria-pressed="true"] { background: var(--gold); color: var(--gold-ink); border-color: #7a5200; }
+    article.is-current { outline: 4px solid #7a5200; outline-offset: 3px; }
+    .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--green); color: var(--green-ink);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -4px 16px rgba(0,0,0,.35);
+      font-family: system-ui, -apple-system, sans-serif; transform: translateY(110%); transition: transform .2s; }
+    .player.show { transform: none; }
+    .player .inner { width: min(920px, 100%); margin: 0 auto; }
+    .player .now { font-weight: 800; font-size: 1rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player .sub { font-size: .8rem; opacity: .85; margin-top: 2px; }
+    .player .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .player button { background: #f3f7f4; color: var(--green); min-height: 56px; font-size: 1.15rem; }
+    .player .row2 { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; margin-top: 8px; }
+    .player input[type=range] { width: 100%; min-height: 32px; }
+    .player .time { font-size: .8rem; font-variant-numeric: tabular-nums; }
+    .player select { min-height: 44px; width: auto; border: 2px solid #f3f7f4; border-radius: 10px; background: #0d221b; color: #f3f7f4; font: 700 .9rem system-ui; padding: 0 8px; }
+    body.has-player { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)); }
   </style>
 </head>
 <body>
@@ -278,6 +305,12 @@
         <h3>Normal Takeoff and Climb</h3>
         <span class="code">CFI ACS VII-A · Supplement p. 13</span>
       </header>
+      <div class="audio-bar" data-id="normal-takeoff-and-climb">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice making a normal takeoff, maintaining directional control, and establishing the recommended climb while correcting for wind drift.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -297,6 +330,12 @@
         <h3>Traffic Pattern Operations</h3>
         <span class="code">CFI ACS VI-B · Supplement p. 18</span>
       </header>
+      <div class="audio-bar" data-id="traffic-pattern-operations">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice flying a predictable traffic pattern, correcting for wind drift, and maintaining safe spacing while following airport and ATC procedures.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -316,6 +355,12 @@
         <h3>Normal Approach and Landing</h3>
         <span class="code">CFI ACS VII-B · Supplement p. 21</span>
       </header>
+      <div class="audio-bar" data-id="normal-approach-and-landing">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice flying a stabilized approach and touching down smoothly at the selected point, aligned with and on the runway centerline.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -335,6 +380,12 @@
         <h3>Soft-Field Takeoff and Climb</h3>
         <span class="code">CFI ACS VII-C · Supplement p. 24</span>
       </header>
+      <div class="audio-bar" data-id="soft-field-takeoff-and-climb">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice a soft-field takeoff by keeping weight off the nosewheel, lifting off as appropriate, and accelerating in ground effect before climbing.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -354,6 +405,12 @@
         <h3>Soft-Field Approach and Landing</h3>
         <span class="code">CFI ACS VII-D · Supplement p. 28</span>
       </header>
+      <div class="audio-bar" data-id="soft-field-approach-and-landing">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice a soft-field landing by touching down gently on the main wheels, keeping the nosewheel light, and maintaining directional control.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -373,6 +430,12 @@
         <h3>Short-Field Takeoff and Maximum Performance Climb</h3>
         <span class="code">CFI ACS VII-E · Supplement p. 31</span>
       </header>
+      <div class="audio-bar" data-id="short-field-takeoff-and-maximum-performance-climb">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice using the available runway efficiently and establishing the proper climb to clear an obstacle.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -392,6 +455,12 @@
         <h3>Short-Field Approach and Landing</h3>
         <span class="code">CFI ACS VII-F · Supplement p. 36</span>
       </header>
+      <div class="audio-bar" data-id="short-field-approach-and-landing">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice a stabilized short-field approach, touch down within the specified distance beyond our selected point, and stop safely in the available runway.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -411,6 +480,12 @@
         <h3>Forward Slip to a Landing</h3>
         <span class="code">CFI ACS VII-M · Supplement p. 38</span>
       </header>
+      <div class="audio-bar" data-id="forward-slip-to-a-landing">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice using a forward slip to lose excess altitude without gaining unwanted airspeed, then aligning the airplane for touchdown.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -430,6 +505,12 @@
         <h3>Go-Around / Rejected Landing</h3>
         <span class="code">CFI ACS VII-N · Supplement p. 40</span>
       </header>
+      <div class="audio-bar" data-id="go-around-rejected-landing">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice recognizing when a landing should be discontinued and transitioning promptly from the approach to a controlled climb.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -449,6 +530,12 @@
         <h3>Power-Off 180° Accuracy Approach and Landing</h3>
         <span class="code">CFI ACS VII-O · Supplement p. 42</span>
       </header>
+      <div class="audio-bar" data-id="power-off-180-accuracy-approach-and-landing">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice managing altitude and energy without power to reach a selected touchdown point, correcting for wind throughout the glide.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -469,6 +556,12 @@
         <h3>Steep Turns</h3>
         <span class="code">CFI ACS IX-A · Supplement p. 48</span>
       </header>
+      <div class="audio-bar" data-id="steep-turns">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice coordinated steep turns while holding altitude, airspeed, and bank, dividing our attention between outside references and the instruments.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -488,6 +581,12 @@
         <h3>Steep Spiral</h3>
         <span class="code">CFI ACS IX-B · Supplement p. 50</span>
       </header>
+      <div class="audio-bar" data-id="steep-spiral">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice losing altitude in a glide while holding a constant airspeed and radius around a ground reference, adjusting bank for wind.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -507,6 +606,12 @@
         <h3>Chandelles</h3>
         <span class="code">CFI ACS IX-C · Supplement p. 52</span>
       </header>
+      <div class="audio-bar" data-id="chandelles">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice a maximum-performance climbing turn and finish 180 degrees from entry with wings level and airspeed just above a stall.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -526,6 +631,12 @@
         <h3>Lazy Eights</h3>
         <span class="code">CFI ACS IX-D · Supplement p. 54</span>
       </header>
+      <div class="audio-bar" data-id="lazy-eights">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice two symmetrical climbing and descending turns, smoothly varying pitch and bank and returning to entry altitude and airspeed at each 180-degree point.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -546,6 +657,12 @@
         <h3>Rectangular Course</h3>
         <span class="code">CFI ACS IX-E · Supplement p. 56</span>
       </header>
+      <div class="audio-bar" data-id="rectangular-course">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice flying a rectangular ground track, adjusting heading and bank for wind while maintaining the same spacing from each side.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -565,6 +682,12 @@
         <h3>S-Turns</h3>
         <span class="code">CFI ACS IX-E · Supplement p. 58</span>
       </header>
+      <div class="audio-bar" data-id="s-turns">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice flying equal semicircles on opposite sides of a straight ground reference, adjusting bank for wind and crossing the line wings level.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -584,6 +707,12 @@
         <h3>Turns Around a Point</h3>
         <span class="code">CFI ACS IX-E · Supplement p. 60</span>
       </header>
+      <div class="audio-bar" data-id="turns-around-a-point">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice flying a constant-radius circle around a ground reference by varying bank as groundspeed changes, while holding altitude and airspeed.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -603,6 +732,12 @@
         <h3>Eights on Pylons</h3>
         <span class="code">CFI ACS IX-F · Supplement p. 62</span>
       </header>
+      <div class="audio-bar" data-id="eights-on-pylons">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice keeping each pylon fixed on a line of sight along the wing by adjusting pivotal altitude as groundspeed changes.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -623,6 +758,12 @@
         <h3>Maneuvering During Slow Flight</h3>
         <span class="code">CFI ACS X-A · Supplement p. 66</span>
       </header>
+      <div class="audio-bar" data-id="maneuvering-during-slow-flight">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice coordinated flight just above the stall-warning threshold, holding the assigned flight path and airspeed without activating the warning during the maneuvering.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -642,6 +783,12 @@
         <h3>Demonstration of Flight Characteristics at Various Configurations and Airspeeds</h3>
         <span class="code">CFI ACS X-B · Supplement p. 69</span>
       </header>
+      <div class="audio-bar" data-id="demonstration-of-flight-characteristics-at-various-configurations-and-airspeeds">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll compare how the airplane responds at different speeds in clean and landing configurations, recognize stall warning, and see how lowering pitch changes airspeed without adding power.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -661,6 +808,12 @@
         <h3>Power-Off Stalls</h3>
         <span class="code">CFI ACS X-C · Supplement p. 77</span>
       </header>
+      <div class="audio-bar" data-id="power-off-stalls">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice recognizing an approach-to-landing stall and recovering promptly by reducing angle of attack and returning to controlled flight.”</p><p class="sub">CFI ACS X.C | Plan to complete at or above 1,500 ft AGL. Straight flight: heading ±10°. Turning flight: specified bank not to exceed 20°, ±5°.</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -680,6 +833,12 @@
         <h3>Power-On Stalls</h3>
         <span class="code">CFI ACS X-D · Supplement p. 79</span>
       </header>
+      <div class="audio-bar" data-id="power-on-stalls">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice recognizing a stall in a simulated takeoff or climb and recovering while maintaining coordinated control.”</p><p class="sub">CFI ACS X.D | Plan to complete at or above 1,500 ft AGL. Straight: heading ±10°; turning: assigned bank</p><p class="sub">±10°, not above 20°.</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -699,6 +858,12 @@
         <h3>Cross-Control Stall Demonstration</h3>
         <span class="code">CFI ACS X-F · Supplement p. 81</span>
       </header>
+      <div class="audio-bar" data-id="cross-control-stall-demonstration">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll demonstrate how a skidding turn can lead to a stall and spin, then practice recognizing the warning, recovering, and preventing the situation.”</p><p class="sub">CFI ACS X.F | Start high enough to complete the task at or above 3,000 ft AGL.</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -718,6 +883,12 @@
         <h3>Elevator Trim Stall Demonstration</h3>
         <span class="code">CFI ACS X-G · Supplement p. 83</span>
       </header>
+      <div class="audio-bar" data-id="elevator-trim-stall-demonstration">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll demonstrate how landing trim and added power can make the nose rise during a go-around, then recognize and recover from the developing stall.”</p><p class="sub">CFI ACS X.G | Start high enough to complete the task at or above 3,000 ft AGL.</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -737,6 +908,12 @@
         <h3>Secondary Stall Demonstration</h3>
         <span class="code">CFI ACS X-H · Supplement p. 85</span>
       </header>
+      <div class="audio-bar" data-id="secondary-stall-demonstration">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll demonstrate how pulling up too soon in a recovery can stall the airplane again, then practice recovering without repeating that mistake.”</p><p class="sub">CFI ACS X.H | Start high enough to complete the task at or above 3,000 ft AGL.</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -756,6 +933,12 @@
         <h3>Spin Awareness</h3>
         <span class="code">CFI ACS X-I · Supplement p. 87</span>
       </header>
+      <div class="audio-bar" data-id="spin-awareness">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll explain how a stall with yaw can develop into a spin, identify the warning signs, and review avoidance and the approved recovery. No intentional spins in this Archer.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -775,6 +958,12 @@
         <h3>Accelerated Stalls</h3>
         <span class="code">CFI ACS X-E · Supplement p. 88</span>
       </header>
+      <div class="audio-bar" data-id="accelerated-stalls">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll demonstrate that increased load factor can bring on a stall above the wings-level stall speed, and recover promptly at the first indication.”</p><p class="sub">CFI ACS X.E | Complete the task no lower than 3,000 feet AGL. Practice entry on this card is above 4,000 ft AGL. Recover at first indication. The bank-angle example</p><p class="sub">assumes a coordinated, level turn; load factor is what raises stall speed.</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -795,6 +984,12 @@
         <h3>Straight-and-Level Flight and Turns to a Heading</h3>
         <span class="code">CFI ACS XI-A, XI-D · Supplement p. 90</span>
       </header>
+      <div class="audio-bar" data-id="straight-and-level-flight-and-turns-to-a-heading">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p class="sub">STRAIGHT-AND-LEVEL</p><p>“Maintain assigned altitude, heading, and airspeed solely by reference to instruments using a continuous cross-check. Watch the altimeter, heading, and airspeed for the result.”</p><p class="sub">TURN TO A HEADING</p><p>“Maintain altitude and airspeed through a coordinated standard-rate turn solely by instruments, then roll out on the assigned heading. Set bank on the attitude indicator; verify turn rate and heading.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -814,6 +1009,12 @@
         <h3>Constant Airspeed Climbs and Descents</h3>
         <span class="code">CFI ACS XI-B, XI-C · Supplement p. 92</span>
       </header>
+      <div class="audio-bar" data-id="constant-airspeed-climbs-and-descents">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p class="sub">CONSTANT-AIRSPEED CLIMB</p><p>“Climb at the assigned airspeed solely by reference to instruments and level off at the assigned altitude. Set climb attitude and power, then use airspeed to confirm and refine pitch.”</p><p class="sub">CONSTANT-AIRSPEED DESCENT</p><p>“Descend at the assigned airspeed solely by reference to instruments and level off at the assigned altitude. Set descent attitude and power, then use airspeed to confirm and refine pitch.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -833,6 +1034,12 @@
         <h3>Radio Communications, Navigation Systems/Facilities, and Radar Services</h3>
         <span class="code">Supplement: Basic Instrument Maneuvers · Supplement p. 94</span>
       </header>
+      <div class="audio-bar" data-id="radio-communications-navigation-systems-facilities-and-radar-services">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice maintaining aircraft control by instruments while following a simulated ATC instruction, making concise radio calls, and navigating to an assigned fix.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -852,6 +1059,12 @@
         <h3>Recovery from Unusual Flight Attitudes</h3>
         <span class="code">CFI ACS XI-E · Supplement p. 95</span>
       </header>
+      <div class="audio-bar" data-id="recovery-from-unusual-flight-attitudes">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice recognizing a nose-high or nose-low unusual attitude by instruments and returning promptly to controlled flight without exceeding aircraft limitations.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -872,6 +1085,12 @@
         <h3>Emergency Approach and Landing (Simulated)</h3>
         <span class="code">CFI ACS XII-B · Supplement p. 97</span>
       </header>
+      <div class="audio-bar" data-id="emergency-approach-and-landing-simulated">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice maintaining glide control, selecting a reachable landing site, and managing the checklist and communications while flying a simulated engine-out approach.”</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -891,6 +1110,12 @@
         <h3>Emergency Descent</h3>
         <span class="code">CFI ACS XII-A · Supplement p. 99</span>
       </header>
+      <div class="audio-bar" data-id="emergency-descent">
+        <button type="button" class="ab-play" data-act="play">▶ Play</button>
+        <button type="button" class="ab-all" data-act="all" aria-pressed="false">▶▶ Play all from here</button>
+        <button type="button" class="ab-prev" data-act="prev">⏮ Previous</button>
+        <button type="button" class="ab-next" data-act="next">Next ⏭</button>
+      </div>
       <h4>Objective</h4>
       <div class="obj"><p>“Today we’ll practice losing altitude promptly while maintaining aircraft control, avoiding traffic and terrain, and leveling off at the assigned altitude. Use the checklist for the simulated emergency.”</p><p class="sub">SIMULATION ONLY | Use the actual Archer III POH/checklist for a real event. The training speed, floor and</p><p class="sub">power-restoration cues below are not engine-fire procedures.</p></div>
       <h4>Setup · Archer numbers (ATP)</h4>
@@ -905,6 +1130,24 @@
       
       <h4>Notes from the script</h4><ul class="notes"><li>Fire memory items are from your Emergency Ops speaking copy, citing the Archer III POH (VB-2749, p. 3-9). The SE Supplement only says &quot;cut off fuel, air, and spark.&quot;</li><li>VB-2749 §3.5a: increase airspeed only if the engine fire persists, then follow the power-off landing procedure. Use the checklist and limitations for the specific aircraft; do not apply the simulated descent profile to a real fire.</li><li>The 500 ft AGL practice floor is in the supplement&#x27;s flight deck fire scenario. Your speaking copy flagged it to verify with current school documents. POH VB-2749, as read here, does not state a 120 KIAS emergency-descent speed or a 500 ft practice floor, so those script numbers stay.</li></ul>
     </article>
+    </div>
+  </div>
+
+  <div class="player" id="player" role="region" aria-label="Maneuver audio player">
+    <div class="inner">
+      <div class="now" id="pl-title">Maneuver audio</div>
+      <div class="sub" id="pl-sub"></div>
+      <div class="row">
+        <button type="button" id="pl-prev" aria-label="Previous card">⏮</button>
+        <button type="button" id="pl-toggle" aria-label="Play or pause">⏸</button>
+        <button type="button" id="pl-next" aria-label="Next card">⏭</button>
+        <button type="button" id="pl-stop" aria-label="Stop">■</button>
+      </div>
+      <div class="row2">
+        <input type="range" id="pl-seek" min="0" max="1000" value="0" aria-label="Position in this card">
+        <span class="time" id="pl-time">0:00</span>
+        <select id="pl-rate" aria-label="Speed"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option></select>
+      </div>
     </div>
   </div>
   <script>
@@ -950,6 +1193,149 @@
     }
     sizeDock();
     window.addEventListener('resize', sizeDock);
+  </script>
+
+  <script>
+  (function () {
+    const articles = [...document.querySelectorAll('#list article')];
+    const byId = Object.fromEntries(articles.map(a => [a.id, a]));
+    const player = document.getElementById('player');
+    const elTitle = document.getElementById('pl-title');
+    const elSub = document.getElementById('pl-sub');
+    const elToggle = document.getElementById('pl-toggle');
+    const elSeek = document.getElementById('pl-seek');
+    const elTime = document.getElementById('pl-time');
+    const elRate = document.getElementById('pl-rate');
+    const audio = new Audio();
+    audio.preload = 'auto';
+    audio.setAttribute('playsinline', '');
+    let current = null;      // card id
+    let mode = 'one';        // 'one' = stop after this card, 'all' = keep going
+    let seeking = false;
+    const base = new URL('audio/', document.baseURI).href;
+    const nameOf = id => byId[id].querySelector('h3').textContent.trim();
+    const areaOf = id => { let n = byId[id].previousElementSibling; while (n && n.tagName !== 'H2') n = n.previousElementSibling; return n ? n.textContent.trim() : ''; };
+    function order() {
+      const vis = articles.filter(a => !a.hidden);
+      return (current && !byId[current].hidden) || !current ? vis : articles;
+    }
+    function neighbor(id, step) {
+      const o = order(); const i = o.findIndex(a => a.id === id);
+      const j = i + step; return (i >= 0 && j >= 0 && j < o.length) ? o[j].id : null;
+    }
+    function fmt(s) { if (!isFinite(s)) return '0:00'; s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+    function refresh() {
+      const playing = !!current && !audio.paused && !audio.ended;
+      document.querySelectorAll('.ab-play').forEach(b => {
+        const mine = b.closest('.audio-bar').dataset.id === current;
+        b.dataset.state = mine && playing ? 'playing' : '';
+        b.textContent = mine ? (playing ? '⏸ Pause' : '▶ Resume') : '▶ Play';
+      });
+      document.querySelectorAll('.ab-all').forEach(b => {
+        const mine = b.closest('.audio-bar').dataset.id === current && mode === 'all';
+        b.setAttribute('aria-pressed', mine ? 'true' : 'false');
+        b.textContent = mine ? '▶▶ Playing all' : '▶▶ Play all from here';
+      });
+      articles.forEach(a => a.classList.toggle('is-current', a.id === current));
+      elToggle.textContent = playing ? '⏸' : '▶';
+      if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : (current ? 'paused' : 'none');
+    }
+    function setMedia(id) {
+      if (!('mediaSession' in navigator)) return;
+      const icon = new URL('../icon-512.png', document.baseURI).href;
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: nameOf(id), artist: 'CFI Toolkit · Maneuvers', album: areaOf(id) || 'Maneuver Quick Reference',
+        artwork: [{ src: icon, sizes: '512x512', type: 'image/png' }]
+      });
+    }
+    function prefetch(id) {
+      if (!id) return;
+      try { fetch(base + id + '.mp3', { cache: 'force-cache' }).then(r => r.blob()).catch(() => {}); } catch (e) {}
+    }
+    function load(id, auto) {
+      current = id;
+      audio.src = base + id + '.mp3';
+      audio.playbackRate = parseFloat(elRate.value) || 1;
+      elTitle.textContent = nameOf(id);
+      const o = order(); const i = o.findIndex(a => a.id === id);
+      elSub.textContent = 'Card ' + (i + 1) + ' of ' + o.length + (mode === 'all' ? ' · Play all is on' : ' · This card only');
+      player.classList.add('show'); document.body.classList.add('has-player');
+      setMedia(id);
+      byId[id].scrollIntoView({ behavior: 'auto', block: 'start' });
+      if (auto) audio.play().catch(err => { elSub.textContent = 'Tap ▶ to start (' + (err && err.name || 'blocked') + ')'; refresh(); });
+      refresh();
+      prefetch(neighbor(id, 1));
+    }
+    function go(step, auto) {
+      const id = neighbor(current, step);
+      if (id) load(id, auto !== false);
+      else { elSub.textContent = step > 0 ? 'That was the last card.' : 'This is the first card.'; }
+    }
+    function stop() {
+      audio.pause(); audio.removeAttribute('src'); audio.load();
+      current = null; mode = 'one';
+      player.classList.remove('show'); document.body.classList.remove('has-player');
+      if ('mediaSession' in navigator) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; }
+      refresh();
+    }
+    function toggle() {
+      if (!current) return;
+      if (audio.paused || audio.ended) {
+        if (audio.ended) audio.currentTime = 0;
+        audio.play().catch(() => {});
+      } else audio.pause();
+    }
+    audio.addEventListener('play', refresh);
+    audio.addEventListener('pause', refresh);
+    audio.addEventListener('error', () => { elSub.textContent = 'Audio would not load. Check your connection, then tap ▶.'; refresh(); });
+    audio.addEventListener('ended', () => {
+      if (mode === 'all' && neighbor(current, 1)) go(1, true);
+      else { elSub.textContent = mode === 'all' ? 'Finished the last card.' : 'Done. Tap ⏭ for the next card.'; refresh(); }
+    });
+    audio.addEventListener('timeupdate', () => {
+      elTime.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+      if (!seeking && audio.duration) elSeek.value = Math.round(1000 * audio.currentTime / audio.duration);
+      if ('mediaSession' in navigator && navigator.mediaSession.setPositionState && audio.duration && isFinite(audio.duration)) {
+        try { navigator.mediaSession.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate, position: Math.min(audio.currentTime, audio.duration) }); } catch (e) {}
+      }
+    });
+    elSeek.addEventListener('input', () => { seeking = true; });
+    elSeek.addEventListener('change', () => { if (audio.duration) audio.currentTime = audio.duration * elSeek.value / 1000; seeking = false; });
+    elRate.addEventListener('change', () => { audio.playbackRate = parseFloat(elRate.value) || 1; });
+    document.getElementById('pl-prev').addEventListener('click', () => go(-1));
+    document.getElementById('pl-next').addEventListener('click', () => go(1));
+    document.getElementById('pl-toggle').addEventListener('click', toggle);
+    document.getElementById('pl-stop').addEventListener('click', stop);
+
+    document.getElementById('list').addEventListener('click', e => {
+      const b = e.target.closest('.audio-bar button'); if (!b) return;
+      const id = b.closest('.audio-bar').dataset.id;
+      const act = b.dataset.act;
+      if (act === 'play') {
+        if (current === id) toggle();
+        else { mode = 'one'; load(id, true); }
+      } else if (act === 'all') {
+        mode = 'all'; if (current === id && !audio.ended) { audio.play().catch(() => {}); refresh(); } else load(id, true);
+        elSub.textContent = elSub.textContent.replace('This card only', 'Play all is on');
+      } else if (act === 'prev' || act === 'next') {
+        const step = act === 'next' ? 1 : -1;
+        const target = neighbor(id, step);
+        if (!target) { b.textContent = step > 0 ? 'Last card' : 'First card'; setTimeout(() => { b.textContent = step > 0 ? 'Next ⏭' : '⏮ Previous'; }, 1500); return; }
+        load(target, true);
+      }
+    });
+
+    if ('mediaSession' in navigator) {
+      const ms = navigator.mediaSession;
+      const set = (a, f) => { try { ms.setActionHandler(a, f); } catch (e) {} };
+      set('play', () => { if (current) audio.play().catch(() => {}); });
+      set('pause', () => audio.pause());
+      set('stop', stop);
+      set('previoustrack', () => go(-1));
+      set('nexttrack', () => go(1));
+      set('seekto', d => { if (d && d.seekTime != null) audio.currentTime = d.seekTime; });
+    }
+  })();
   </script>
 </body>
 </html>
