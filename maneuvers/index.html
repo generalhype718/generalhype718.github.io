@@ -263,6 +263,58 @@
     .player .time { font-size: .8rem; font-variant-numeric: tabular-nums; }
     .player select { min-height: 44px; width: auto; border: 2px solid #f3f7f4; border-radius: 10px; background: #0d221b; color: #f3f7f4; font: 700 .9rem system-ui; padding: 0 8px; }
     body.has-player { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)); }
+  
+    /* ---- Word-synced follow-along: compact strip + expandable full view (added) ---- */
+    .player .row { grid-template-columns: repeat(5, 1fr); }
+    .player button.on { background: var(--gold); color: var(--gold-ink); border-color: #7a5200; }
+    /* compact strip, docked just above the bottom player; fixed height so the layout never jumps */
+    .lstrip { position: fixed; left: 0; right: 0; bottom: var(--player-h, 0px); z-index: 58; display: none;
+      background: var(--paper); border-top: 3px solid var(--green); box-shadow: 0 -4px 14px rgba(0,0,0,.18);
+      padding: 6px 14px 8px; font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif; }
+    .lstrip.show { display: block; }
+    .lstrip .inner { width: min(760px, 100%); margin: 0 auto; }
+    .lstrip .sec-label { font: 800 .68rem/1.2 system-ui, -apple-system, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--green); min-height: 1.2em; }
+    .lstrip .txt { position: relative; overflow: hidden; height: calc(3 * 1.38em); font-size: clamp(1.15rem, 5vw, 1.45rem); line-height: 1.38; color: var(--ink); }
+    .lstrip .layer { position: absolute; left: 0; right: 0; top: 0; transition: transform .28s ease, opacity .28s ease; will-change: transform, opacity; }
+    .lstrip .layer.enter { transform: translateY(.7em); opacity: 0; }
+    .lstrip .layer.leave { transform: translateY(-.7em); opacity: 0; }
+    .lstrip .layer.static { transition: none; }
+    .lstrip .layer.fadein { opacity: 0; transition: none; }
+    .lstrip .w, .lyr .w { display: inline; cursor: pointer; border-radius: 6px; padding: 1px 2px; margin: 0 -1px;
+      -webkit-tap-highlight-color: rgba(122, 82, 0, .25); }
+    .lstrip .w.r { color: #6a6054; }
+    .lstrip .w.cur, .lyr .w.cur { background: #ffd75e; color: #1b140c; box-shadow: 0 0 0 2px #7a5200; }
+    /* full follow-along view, opened on demand */
+    .lyr { position: fixed; left: 0; right: 0; z-index: 59; top: calc(env(safe-area-inset-top, 0px) + 60px); bottom: var(--player-h, 0px);
+      display: none; flex-direction: column; background: var(--paper); border-top: 3px solid var(--green); }
+    .lyr.show { display: flex; }
+    .lyr-top { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--green); color: var(--green-ink);
+      font-family: system-ui, -apple-system, sans-serif; }
+    .lyr-top .t { flex: 1; min-width: 0; font-weight: 800; font-size: 1rem; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lyr-top .t small { display: block; font-weight: 600; font-size: .72rem; opacity: .85; letter-spacing: .04em; text-transform: uppercase; }
+    .lyr-top button { -webkit-appearance: none; appearance: none; min-height: 44px; min-width: 44px; border-radius: 12px; border: 2px solid #f3f7f4;
+      background: transparent; color: #f3f7f4; font: 800 .95rem system-ui, -apple-system, sans-serif; padding: 4px 12px; cursor: pointer; touch-action: manipulation; }
+    .lyr-body { position: relative; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 14px 16px 55vh; font-size: clamp(1.15rem, 4.9vw, 1.5rem); line-height: 1.6; color: var(--ink); }
+    .lyr-body .wrapl { width: min(760px, 100%); margin: 0 auto; }
+    .lyr .sec { margin: 0 0 14px; }
+    .lyr .ln { margin: 0 0 .35em; padding: 2px 0; }
+    .lyr .ln.k-title { font-size: 1.15em; font-weight: 800; margin-bottom: .5em; }
+    .lyr .ln.k-head { margin: 1.1em 0 .35em; padding: 6px 10px; border-left: 6px solid var(--green); background: #e9efe9; color: var(--green);
+      font-family: system-ui, -apple-system, sans-serif; font-weight: 800; font-size: .82em; letter-spacing: .06em; text-transform: uppercase; }
+    .lyr .ln.k-sub { font-family: system-ui, -apple-system, sans-serif; font-weight: 800; color: var(--green); font-size: .9em; margin-top: .7em; margin-bottom: 0; }
+    .lyr .ln.k-step { padding-left: .2em; }
+    .lyr .w { transition: color .15s; }
+    .lyr .w.r { color: #6a6054; }
+    .lyr .ln.k-head .w.r, .lyr .ln.k-sub .w.r { color: #55705f; }
+    .lyr-jump { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: none; min-height: 52px; padding: 8px 16px; border-radius: 999px;
+      border: 2px solid #7a5200; background: var(--gold); color: var(--gold-ink); font: 800 1rem system-ui, -apple-system, sans-serif;
+      box-shadow: 0 3px 12px rgba(0,0,0,.3); cursor: pointer; touch-action: manipulation; }
+    .lyr-jump.show { display: block; }
+    .lyr-wrap { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .lyr-msg { padding: 18px 16px; font: 600 1rem system-ui, -apple-system, sans-serif; color: var(--muted); }
+    body.lyrics-strip-on { padding-bottom: calc(190px + var(--strip-h, 110px) + env(safe-area-inset-bottom, 0px)) !important; }
+    @media (prefers-reduced-motion: reduce) { .lstrip .layer { transition: none; } }
   </style>
 </head>
 <body>
@@ -1133,6 +1185,24 @@
     </div>
   </div>
 
+
+  <div class="lstrip" id="lstrip" role="region" aria-label="Words being read now">
+    <div class="inner">
+      <div class="sec-label" id="lstrip-sec"></div>
+      <div class="txt" id="lstrip-txt"></div>
+    </div>
+  </div>
+  <div class="lyr" id="lyr" role="region" aria-label="Follow along with the words">
+    <div class="lyr-top">
+      <div class="t"><small>Follow along · tap any word to jump there</small><span id="lyr-title">Words</span></div>
+      <button type="button" id="lyr-close" aria-label="Collapse to the current line">✕ Close</button>
+    </div>
+    <div class="lyr-wrap">
+      <div class="lyr-body" id="lyr-body"><div class="lyr-msg">Play a card to follow along.</div></div>
+      <button type="button" class="lyr-jump" id="lyr-jump">⤓ Jump to current</button>
+    </div>
+  </div>
+
   <div class="player" id="player" role="region" aria-label="Maneuver audio player">
     <div class="inner">
       <div class="now" id="pl-title">Maneuver audio</div>
@@ -1142,6 +1212,7 @@
         <button type="button" id="pl-toggle" aria-label="Play or pause">⏸</button>
         <button type="button" id="pl-next" aria-label="Next card">⏭</button>
         <button type="button" id="pl-stop" aria-label="Stop">■</button>
+        <button type="button" id="pl-words" aria-label="Show or hide the follow-along words" aria-pressed="true">📖</button>
       </div>
       <div class="row2">
         <input type="range" id="pl-seek" min="0" max="1000" value="0" aria-label="Position in this card">
@@ -1206,7 +1277,7 @@
     const elSeek = document.getElementById('pl-seek');
     const elTime = document.getElementById('pl-time');
     const elRate = document.getElementById('pl-rate');
-    const audio = new Audio();
+    const audio = window.__maneuverAudio = new Audio();
     audio.preload = 'auto';
     audio.setAttribute('playsinline', '');
     let current = null;      // card id
@@ -1336,6 +1407,303 @@
       set('seekto', d => { if (d && d.seekTime != null) audio.currentTime = d.seekTime; });
     }
   })();
+  </script>
+
+  <script>
+  /* Word-synced follow-along. Separate from the player script: it only listens to the shared <audio> element
+     (window.__maneuverAudio) and reads audio.currentTime, so it can never interrupt playback, auto-advance or lock-screen controls.
+     Default view = compact strip above the player showing only the current sentence/line. The 📖 button expands the full view. */
+  (function () {
+    var audio = window.__maneuverAudio;
+    if (!audio) return;
+    var sheet = document.getElementById('lyr'), bodyEl = document.getElementById('lyr-body');
+    var titleEl = document.getElementById('lyr-title'), jumpBtn = document.getElementById('lyr-jump');
+    var closeBtn = document.getElementById('lyr-close'), toggleBtn = document.getElementById('pl-words');
+    var strip = document.getElementById('lstrip'), stripSec = document.getElementById('lstrip-sec'), stripTxt = document.getElementById('lstrip-txt');
+    var player = document.getElementById('player');
+    var base = new URL('audio/', document.baseURI).href;
+    var KEY = 'maneuver-words-view-v2';   // new key: any older saved state (panel open) is ignored -> strip
+    var expanded = true;   /* default on every page load = full panel */
+    /* every page load starts on the strip; the old 'maneuver-words' state (panel open/closed) is cleared and ignored */
+    try { localStorage.removeItem('maneuver-words'); localStorage.removeItem(KEY); } catch (e) {}
+    toggleBtn.setAttribute('aria-label', 'Expand or collapse the follow-along words');
+
+    var cache = {};
+    var cardId = null, data = null, words = [], starts = [], lineOf = [], reqToken = 0;
+    var segs = [];                 // sentences/lines for the strip: {a, b, sec}
+    var LAG = 0.1; /* edge-tts word offsets lead the audible onset by about 0.1-0.15 s (checked against silence gaps) */
+    var active = -1, autoUntil = 0, raf = 0, lastScrollWord = -2;
+    var curLayer = null, curKey = null, curRange = null, chunkStart = {};
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function idFromSrc() {
+      var s = audio.getAttribute('src') || '';
+      var m = s.match(/([^\/]+)\.mp3(?:$|[?#])/);
+      return m ? decodeURIComponent(m[1]) : null;
+    }
+    function loadData(id) {
+      if (cache[id]) return Promise.resolve(cache[id]);
+      return fetch(base + id + '.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) { cache[id] = d; return d; });
+    }
+    function sizePlayer() {
+      var h = player.classList.contains('show') ? player.offsetHeight : 0;
+      document.documentElement.style.setProperty('--player-h', h + 'px');
+      if (strip.classList.contains('show')) document.documentElement.style.setProperty('--strip-h', strip.offsetHeight + 'px');
+    }
+    function cardLoaded() { return !!cardId && player.classList.contains('show'); }
+    function syncVisibility() {
+      var on = cardLoaded();
+      var full = on && expanded, st = on && !expanded;
+      sheet.classList.toggle('show', full);
+      strip.classList.toggle('show', st);
+      document.body.classList.toggle('lyrics-strip-on', st);
+      toggleBtn.classList.toggle('on', full);
+      toggleBtn.setAttribute('aria-pressed', full ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-expanded', full ? 'true' : 'false');
+      sizePlayer();
+      if (st) { measure(); renderStrip(true); }
+      if (full) { lastScrollWord = -2; tick(true); }
+    }
+
+    /* ---------- full view ---------- */
+    function clearView(msg) {
+      data = null; words = []; starts = []; lineOf = []; segs = []; active = -1;
+      bodyEl.innerHTML = '<div class="lyr-msg">' + (msg || '') + '</div>';
+      jumpBtn.classList.remove('show');
+      stripTxt.innerHTML = ''; stripSec.textContent = ''; curLayer = null; curKey = null; curRange = null;
+    }
+    function sectionLabel(text) {
+      var t = text.replace(/\.$/, '');
+      if (/^Setup/.test(t)) return 'Setup';
+      if (/^C-R-A-A-C/.test(t)) return 'C-R-A-A-C';
+      if (/^A-C-S standards/.test(t)) return 'A-C-S standards';
+      return t;
+    }
+    function render(d) {
+      words = []; starts = []; lineOf = []; segs = []; active = -1; lastScrollWord = -2;
+      curLayer = null; curKey = null; curRange = null; chunkStart = {};
+      var frag = document.createDocumentFragment();
+      var wrap = document.createElement('div'); wrap.className = 'wrapl'; frag.appendChild(wrap);
+      var sec = null, secName = '';
+      d.lines.forEach(function (ln, li) {
+        var lineText = ln.w.map(function (w) { return w[0]; }).join(' ');
+        if (ln.k === 'title') secName = 'Maneuver';
+        else if (ln.k === 'head') secName = sectionLabel(lineText);
+        if (!sec || ln.k === 'head' || ln.k === 'title') { sec = document.createElement('div'); sec.className = 'sec'; wrap.appendChild(sec); }
+        var p = document.createElement('p'); p.className = 'ln k-' + ln.k; p.dataset.l = li;
+        var first = words.length;
+        ln.w.forEach(function (w, wi) {
+          var s = document.createElement('span'); s.className = 'w'; s.textContent = w[0]; s.dataset.i = words.length;
+          words.push(s); starts.push(w[1]); lineOf.push(li);
+          p.appendChild(s);
+          if (wi < ln.w.length - 1) p.appendChild(document.createTextNode(' '));
+        });
+        sec.appendChild(p);
+        // strip segments: split the line into sentences (a sentence ends after . ? ! ; but not after a single capital letter)
+        var a = first;
+        for (var j = first; j < words.length; j++) {
+          var t = words[j].textContent;
+          var end = /[.?!;]["')\]]*$/.test(t) && !/^[A-Z]\.$/.test(t);
+          if (end || j === words.length - 1) { segs.push({ a: a, b: j, sec: secName }); a = j + 1; }
+        }
+      });
+      bodyEl.innerHTML = ''; bodyEl.appendChild(frag); bodyEl.scrollTop = 0;
+    }
+    function setCard(id) {
+      cardId = id; var my = ++reqToken;
+      var name = id; try { name = document.getElementById(id).querySelector('h3').textContent.trim(); } catch (e) {}
+      titleEl.textContent = name;
+      clearView('Loading the words…');
+      syncVisibility();
+      loadData(id).then(function (d) {
+        if (my !== reqToken) return;
+        data = d; render(d); syncVisibility(); tick(true); renderStrip(true);
+        // warm the next card's words so auto-advance shows them instantly
+        try {
+          var a = document.getElementById(id), n = a && a.nextElementSibling;
+          while (n && n.tagName !== 'ARTICLE') n = n.nextElementSibling;
+          if (n && n.id) loadData(n.id).catch(function () {});
+        } catch (e) {}
+      }).catch(function () {
+        if (my !== reqToken) return;
+        clearView('Word timings did not load. The audio still plays.');
+      });
+    }
+    function findIdx(t) {
+      var lo = 0, hi = starts.length - 1, r = -1;
+      while (lo <= hi) { var mid = (lo + hi) >> 1; if (starts[mid] <= t) { r = mid; lo = mid + 1; } else hi = mid - 1; }
+      return r;
+    }
+    function inBand(el) {
+      var b = bodyEl.getBoundingClientRect(), r = el.getBoundingClientRect();
+      return r.top >= b.top + b.height * 0.12 && r.bottom <= b.top + b.height * 0.62;
+    }
+    function inView(el) {
+      var b = bodyEl.getBoundingClientRect(), r = el.getBoundingClientRect();
+      return r.bottom > b.top && r.top < b.bottom;
+    }
+    function scrollToWord(el, smooth) {
+      var b = bodyEl.getBoundingClientRect(), r = el.getBoundingClientRect();
+      var top = bodyEl.scrollTop + (r.top - b.top) - b.height * 0.32;
+      bodyEl.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
+    }
+
+    /* ---------- strip ---------- */
+    var meas = null;
+    function measure() {
+      if (!meas) { meas = document.createElement('div'); meas.className = 'layer static'; meas.style.visibility = 'hidden'; meas.setAttribute('aria-hidden', 'true'); }
+      meas.style.width = stripTxt.clientWidth + 'px';
+      if (meas.parentNode !== stripTxt) stripTxt.appendChild(meas);
+    }
+    function fits(a, b) {
+      meas.textContent = '';
+      for (var i = a; i <= b; i++) { var s = document.createElement('span'); s.className = 'w'; s.textContent = words[i].textContent; meas.appendChild(s); if (i < b) meas.appendChild(document.createTextNode(' ')); }
+      var lh = parseFloat(getComputedStyle(stripTxt).lineHeight) || 30;
+      var ok = meas.scrollHeight <= lh * 3 + 2;
+      meas.textContent = '';
+      return ok;
+    }
+    function segOf(idx) {
+      for (var k = 0; k < segs.length; k++) if (idx <= segs[k].b) return k;
+      return segs.length - 1;
+    }
+    /* range [a,b] of words to show for word idx: the sentence if it fits in 3 lines, else a chunk of it that fits */
+    function rangeFor(idx) {
+      var k = segOf(idx), sg = segs[k];
+      if (fits(sg.a, sg.b)) return { key: 's' + k, a: sg.a, b: sg.b, sec: sg.sec };
+      var start = chunkStart[k];
+      if (start == null || start < sg.a || idx < start) start = sg.a;
+      if (idx >= start) {
+        // extend while it fits; when idx no longer fits, start a new chunk at idx
+        var end = start; while (end < sg.b && fits(start, end + 1)) end++;
+        if (idx > end) { start = idx; chunkStart[k] = start; }
+      }
+      var e2 = start; while (e2 < sg.b && fits(start, e2 + 1)) e2++;
+      chunkStart[k] = start;
+      return { key: 's' + k + 'c' + start, a: start, b: Math.max(e2, start), sec: sg.sec };
+    }
+    function buildLayer(r) {
+      var d = document.createElement('div'); d.className = 'layer';
+      for (var i = r.a; i <= r.b; i++) {
+        var s = document.createElement('span'); s.className = 'w'; s.textContent = words[i].textContent; s.dataset.i = i;
+        d.appendChild(s); if (i < r.b) d.appendChild(document.createTextNode(' '));
+      }
+      return d;
+    }
+    function paintStrip() {
+      if (!curLayer || !curRange) return;
+      var spans = curLayer.querySelectorAll('.w');
+      for (var n = 0; n < spans.length; n++) {
+        var i = +spans[n].dataset.i;
+        spans[n].classList.toggle('cur', i === active);
+        spans[n].classList.toggle('r', i < active);
+      }
+    }
+    function renderStrip(force) {
+      if (!words.length || !strip.classList.contains('show')) return;
+      measure();
+      var idx = Math.max(active, 0);
+      var r = rangeFor(idx);
+      if (force && curKey === r.key && curLayer) { paintStrip(); return; }
+      if (curKey === r.key && curLayer) { paintStrip(); return; }
+      var old = curLayer, lay = buildLayer(r);
+      stripSec.textContent = r.sec || '';
+      // swap: the old text is removed at once and the new text fades in (no overlap of two texts)
+      [].slice.call(stripTxt.querySelectorAll('.layer:not(.static)')).forEach(function (l) { l.parentNode.removeChild(l); });
+      stripTxt.appendChild(lay);
+      if (!reduceMotion && old) { lay.classList.add('fadein'); void lay.offsetHeight; lay.classList.remove('fadein'); }
+      curLayer = lay; curKey = r.key; curRange = r;
+      paintStrip();
+    }
+
+    function tick(force) {
+      if (!words.length) return;
+      var idx = findIdx(audio.currentTime - LAG);
+      if (idx !== active) {
+        var i;
+        if (active >= 0 && words[active]) words[active].classList.remove('cur');
+        if (idx > active) { for (i = Math.max(active, 0); i < idx; i++) words[i].classList.add('r'); }
+        else { for (i = idx + 1; i <= active; i++) words[i].classList.remove('r'); }
+        if (idx >= 0) { words[idx].classList.remove('r'); words[idx].classList.add('cur'); }
+        active = idx;
+      }
+      renderStrip(false);
+      if (!sheet.classList.contains('show')) return;
+      var cur = active >= 0 ? words[active] : null;
+      if (cur) {
+        var now = Date.now(), paused = now < autoUntil;
+        if (!paused && (force || lastScrollWord !== active) && !inBand(cur)) {
+          scrollToWord(cur, !force && inView(cur));
+        }
+        lastScrollWord = active;
+        jumpBtn.classList.toggle('show', paused || !inView(cur));
+      }
+    }
+    function loop() { tick(false); raf = audio.paused || audio.ended ? 0 : requestAnimationFrame(loop); }
+    function startLoop() { if (!raf) raf = requestAnimationFrame(loop); }
+    function stopLoop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } tick(false); }
+
+    /* the shared audio element tells us which card is loaded */
+    audio.addEventListener('loadstart', function () {
+      var id = idFromSrc();
+      if (id && id !== cardId) setCard(id);
+      else if (id) { active = -1; tick(true); }
+    });
+    audio.addEventListener('emptied', function () {
+      if (!audio.getAttribute('src')) { cardId = null; reqToken++; clearView(''); syncVisibility(); }
+    });
+    audio.addEventListener('play', startLoop);
+    audio.addEventListener('playing', startLoop);
+    audio.addEventListener('pause', stopLoop);
+    audio.addEventListener('ended', stopLoop);
+    audio.addEventListener('seeked', function () { tick(true); });
+    audio.addEventListener('timeupdate', function () { if (!raf) tick(false); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { if (!audio.paused) startLoop(); tick(true); } });
+    new MutationObserver(function () { syncVisibility(); }).observe(player, { attributes: true, attributeFilter: ['class'] });
+    var rzT = 0;
+    window.addEventListener('resize', function () { sizePlayer(); clearTimeout(rzT); rzT = setTimeout(function () { curKey = null; renderStrip(true); }, 150); });
+
+    /* manual scroll in the full view pauses auto-scroll for 4 s */
+    var hold = function () { autoUntil = Date.now() + 4000; };
+    ['wheel', 'touchstart', 'touchmove', 'touchend', 'keydown'].forEach(function (ev) { bodyEl.addEventListener(ev, hold, { passive: true }); });
+    bodyEl.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') hold(); });
+    setInterval(function () { if (autoUntil && Date.now() > autoUntil) { autoUntil = 0; tick(true); } }, 500);
+    jumpBtn.addEventListener('click', function () {
+      autoUntil = 0; lastScrollWord = -2;
+      if (active >= 0) scrollToWord(words[active], true);
+      jumpBtn.classList.remove('show');
+    });
+
+    /* tap a word (strip or full view) or a line to seek */
+    function seekTap(e) {
+      if (!words.length) return;
+      var w = e.target.closest('.w'), t = null;
+      if (w) t = starts[+w.dataset.i];
+      else { var ln = e.target.closest('.ln'); var f = ln && ln.querySelector('.w'); if (f) t = starts[+f.dataset.i]; }
+      if (t == null) return;
+      autoUntil = 0; lastScrollWord = -2;
+      try { audio.currentTime = Math.max(0, t + LAG + 0.01); } catch (err) { return; }
+      if (audio.paused || audio.ended) audio.play().catch(function () {});
+      tick(true);
+    }
+    bodyEl.addEventListener('click', seekTap);
+    stripTxt.addEventListener('click', seekTap);
+
+    function setExpanded(v) {
+      expanded = v;
+      syncVisibility();
+    }
+    toggleBtn.addEventListener('click', function () { if (cardLoaded()) setExpanded(!expanded); });
+    closeBtn.addEventListener('click', function () { setExpanded(false); });
+    window.__lyrics = { state: function () { return { cardId: cardId, active: active, n: words.length, expanded: expanded,
+      stripShown: strip.classList.contains('show'), fullShown: sheet.classList.contains('show'),
+      stripText: curLayer ? curLayer.textContent : null, stripKey: curKey, stripSec: stripSec.textContent,
+      stripCur: curLayer && curLayer.querySelector('.w.cur') ? curLayer.querySelector('.w.cur').textContent : null,
+      stripLines: curLayer ? Math.round(curLayer.getBoundingClientRect().height / (parseFloat(getComputedStyle(stripTxt).lineHeight) || 30)) : null,
+      text: active >= 0 ? words[active].textContent : null, start: active >= 0 ? starts[active] : null }; } };
+  })();
+  </script>
   </script>
 </body>
 </html>
