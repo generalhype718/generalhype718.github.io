@@ -1,0 +1,54 @@
+/* Shared CFI Toolkit home control. Identical on every page. */
+a.cfi-home,
+a.cfi-home:hover,
+a.cfi-home:visited,
+a.cfi-home:active {
+  position: fixed !important;
+  z-index: 2147483000 !important;
+  top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+  left: calc(env(safe-area-inset-left, 0px) + 8px) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  box-sizing: border-box !important;
+  min-height: 48px !important;
+  min-width: 48px !important;
+  margin: 0 !important;
+  padding: 8px 14px 8px 12px !important;
+  border: 2px solid #f3f7f4 !important;
+  border-radius: 999px !important;
+  background: #143028 !important;
+  color: #f3f7f4 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+  font: 700 16px/1.1 system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  letter-spacing: 0.01em !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  -webkit-tap-highlight-color: transparent;
+}
+a.cfi-home:active {
+  transform: scale(0.98);
+}
+a.cfi-home:focus-visible {
+  outline: 3px solid #7dcea0 !important;
+  outline-offset: 2px !important;
+}
+body {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 64px) !important;
+}
+/* Hide page content that scrolls into the strip beside the home button. */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 2147482999;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: calc(env(safe-area-inset-top, 0px) + 60px);
+  background-color: inherit;
+  pointer-events: none;
+}

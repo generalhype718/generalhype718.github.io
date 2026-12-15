@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Presentations">
 <title>Presentations | CFI Toolkit</title>
+<link rel="stylesheet" href="../toolkit-home.css">
 <style>
 [hidden] { display:none !important; }
 :root{
@@ -100,12 +101,13 @@ details.teach p{margin:2px 0 8px;font-size:1rem}
 .foot ul{padding-left:20px;color:var(--muted);font-size:.92rem}
 .legend{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:.92rem;color:var(--muted)}
 button.link{background:none;border:0;color:var(--green);text-decoration:underline;font:inherit;cursor:pointer;min-height:44px;padding:0 4px}
-@media (min-width:1100px){.toolbar{position:sticky;top:0}}
+@media (min-width:1100px){.toolbar{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 64px);z-index:30}}
 [hidden] { display:none !important; }
 @media (max-width:520px){:root{font-size:17px}.top h1{font-size:1.7rem}.card{padding:14px 14px 12px}.k{min-width:56px}}
 </style>
 </head>
 <body>
+<a class="cfi-home" href="https://generalhype718.github.io/">⌂ Toolkit</a>
 <header class="top"><div class="top-inner">
   <a class="back" href="/">&larr; CFI Toolkit</a>
   <p class="kicker">CFI-ASEL checkride</p>
