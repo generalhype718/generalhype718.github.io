@@ -39,6 +39,7 @@
       const u=new URL(input);
       if(u.protocol!=="https:"||u.username||u.password||u.port)return null;
       if(u.hostname==="drive.google.com"&&/^\/file\/d\/[\w-]{15,}\/view\/?$/.test(u.pathname))return u.origin+u.pathname;
+      if(u.hostname==="generalhype718.github.io"&&/^\/audio\/[\w.\/-]*$/.test(u.pathname)&&!u.pathname.includes("..")&&!u.search)return u.origin+u.pathname;
       if(u.hostname==="docs.google.com"&&/^\/(?:document|presentation)\/d\/[\w-]{15,}\/edit\/?$/.test(u.pathname)){
         return u.origin+u.pathname+(/^#slide=id\.[\w-]+$/.test(u.hash)?u.hash:"");
       }

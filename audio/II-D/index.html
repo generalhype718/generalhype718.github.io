@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#143028">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="II-D Listen">
+<title>II-D Principles of Flight · Six-box method · Listen | CFI Toolkit</title>
+<link rel="stylesheet" href="../../toolkit-home.css">
+<style>
+[hidden]{display:none !important}
+:root{color-scheme:light;--bg:#f4f0e6;--paper:#fffdf8;--ink:#1b140c;--muted:#3d342b;--line:#cfc3b2;--green:#143028;--green-ink:#f3f7f4;
+font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;font-size:20px;line-height:1.4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(720px,100% - 28px);margin:8px auto 0}
+h1{font-size:1.8rem;line-height:1.15;margin:6px 0}
+.kicker{letter-spacing:.08em;text-transform:uppercase;margin:0;font:700 .75rem system-ui,-apple-system,sans-serif;color:var(--muted)}
+.preview{display:inline-block;background:#f6e8bd;color:#4a3600;border-radius:999px;padding:3px 10px;font:700 .75rem system-ui,-apple-system,sans-serif;margin-left:8px;vertical-align:middle}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.panel p{margin:6px 0}
+button{font:700 1.05rem system-ui,-apple-system,sans-serif;border-radius:14px;border:2px solid var(--green);background:var(--paper);color:var(--green);cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #2f7a5f;outline-offset:2px}
+.start{display:block;width:100%;min-height:76px;font-size:1.4rem;background:var(--green);color:var(--green-ink)}
+.slides{list-style:none;padding:0;margin:8px 0 0}
+.slides li button{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center;min-height:52px;text-align:left;margin:0 0 8px;padding:8px 14px;border-color:var(--line);color:var(--ink);background:var(--paper)}
+.slides .len{font:600 .85rem system-ui,-apple-system,sans-serif;color:var(--muted);white-space:nowrap}
+
+/* player (same look as FOI Drive mode) */
+#player{position:fixed;inset:0;z-index:2147483100;background:var(--green);color:var(--green-ink);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 66px) 16px 0}
+#player{padding-left:0;padding-right:0}
+#pStage{flex:0 0 auto;padding:4px 16px 8px;border-bottom:1px solid rgba(243,247,244,.2);position:relative;z-index:2;background:var(--green);overflow:hidden}
+#pBody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px calc(132px + env(safe-area-inset-bottom,0px));background:var(--green)}
+body.player-open a.cfi-home{z-index:2147483300 !important}
+.d-top{font:700 .85rem system-ui,-apple-system,sans-serif;opacity:.9;display:flex;justify-content:space-between;gap:8px}
+.slideimg{display:block;width:auto;max-width:100%;height:auto;max-height:25vh;margin:6px auto 6px;border-radius:8px;background:#fff;cursor:zoom-in}
+#zoom{position:fixed;inset:0;z-index:2147483400;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 6px calc(env(safe-area-inset-bottom,0px) + 8px)}
+#zoom img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:6px}
+#zoomX{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;width:52px;height:52px;border-radius:50%;font-size:1.4rem;background:#f3f7f4;color:#143028;border:2px solid #f3f7f4;padding:0}
+#pStage.compact .slideimg{max-height:15vh}
+#pStage.compact .short{max-height:11vh}
+.short{background:#1b3b31;border:1px solid rgba(243,247,244,.25);border-radius:12px;padding:6px 10px 0;margin:0;font-size:.95rem;line-height:1.3;max-height:17vh;overflow:auto;-webkit-overflow-scrolling:touch}
+#pBody{-webkit-mask-image:linear-gradient(to bottom, transparent 0, transparent 6px, #000 28px);mask-image:linear-gradient(to bottom, transparent 0, transparent 6px, #000 28px)}
+.short{-webkit-mask-image:linear-gradient(to bottom, #000 calc(100% - 14px), transparent 100%);mask-image:linear-gradient(to bottom, #000 calc(100% - 14px), transparent 100%)}
+#pBody::before{content:'';display:block;position:sticky;top:0;height:26px;margin-bottom:-26px;background:var(--green);z-index:3;pointer-events:none}
+.short .sh{font:800 .78rem system-ui,-apple-system,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f6e8bd;margin:0 0 4px}
+.short p{margin:0 0 .3em}
+.short p:last-child{margin-bottom:6px}
+.short b{font:800 .8em system-ui,-apple-system,sans-serif;letter-spacing:.06em;color:#f6e8bd;margin-right:.35em}
+.sect{font:800 .78rem system-ui,-apple-system,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f6e8bd;margin:14px 0 2px}
+.d-lyr{margin:4px 0 6px;font-size:clamp(1.35rem,5.6vw,1.9rem);line-height:1.45}
+.d-lyr .dl{margin:0 0 .5em}
+.d-lyr .dl .lab{display:inline-block;font:800 .62em system-ui,-apple-system,sans-serif;letter-spacing:.08em;color:#143028;background:#f6e8bd;border-radius:6px;padding:2px 7px;margin-right:.45em;vertical-align:.12em}
+.d-lyr .k-title{font-weight:800;font-size:1.08em}
+.d-lyr .k-say{font-style:italic}
+.d-lyr .w{border-radius:7px;padding:1px 3px;margin:0 -1px;color:rgba(243,247,244,.62);transition:color .12s}
+.d-lyr .w.r{color:#f3f7f4}
+.d-lyr .w.cur{background:#ffd75e;color:#1b140c;box-shadow:0 0 0 3px #c9971f;font-style:normal}
+.d-resume{display:block;width:100%;min-height:84px;margin:8px 0 10px;border-radius:18px;border:3px solid #f6e8bd;background:#f6e8bd;color:#3a2a00;font:800 1.4rem/1.25 system-ui,-apple-system,sans-serif}
+.d-ctl{position:fixed;left:0;right:0;bottom:0;z-index:2147483200;display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:6px;padding:10px 10px calc(12px + env(safe-area-inset-bottom,0px));background:var(--green);border-top:1px solid rgba(243,247,244,.25);touch-action:manipulation}
+.d-ctl button{min-height:88px;padding:4px 2px;font-size:1rem;line-height:1.15;background:#f3f7f4;color:var(--green);border-color:#f3f7f4;min-width:0}
+.d-ctl button[disabled]{opacity:.45}
+.done{font-size:1.4rem;font-weight:700;margin:20px 0}
+</style>
+</head>
+<body>
+<a class="cfi-home" href="https://generalhype718.github.io/">⌂ Toolkit</a>
+<main id="home">
+  <p class="kicker">II-D · Six-box method<span class="preview">Preview</span></p>
+  <h1>Principles of Flight · Six-box method</h1>
+  <div class="panel">
+    <p>One box per slide, top left to bottom right. Each slide shows that box from the board, its key words, and the spoken explanation, highlighted as it is spoken. Tap the picture to enlarge it.</p>
+    <p class="sans" style="font-size:.9rem;color:var(--muted)" id="total"></p>
+    <button class="start" id="startBtn">▶ Start listening</button>
+  </div>
+  <div class="panel"><b>Boxes</b><ul class="slides" id="slideList"></ul></div>
+</main>
+
+<div id="player" hidden role="dialog" aria-label="Listen">
+  <div id="pStage"></div>
+  <div id="pBody"></div>
+  <div class="d-ctl">
+    <button id="bBack" onclick="goBack()">‹<br>Back</button>
+    <button id="bPlay" onclick="toggle()">❚❚<br>Pause</button>
+    <button id="bRep" onclick="repeat()">↻<br>Repeat</button>
+    <button id="bNext" onclick="goNext()">›<br>Next</button>
+    <button id="bClose" onclick="closePlayer()">✕<br>Close</button>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const LAG = 0.1;   // edge-tts word offsets lead the audible onset by about 0.1 s (same as FOI Drive mode)
+const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+let IDX = null, P = null, AU = null, unlocked = false, wake = null;
+const CLIPS = {};
+
+function fmt(s){ s = Math.round(s); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+fetch('audio/index.json').then(r => r.json()).then(j => {
+  IDX = j;
+  $('#total').textContent = j.slides.length + ' parts · ' + fmt(j.total) + ' total';
+  $('#slideList').innerHTML = j.slides.map((s, i) => '<li><button onclick="openPlayer(' + i + ')"><span><b>' + esc(s.label) + '</b> · ' + esc(s.name) + '</span><span class="len">' + fmt(s.dur) + '</span></button></li>').join('');
+}).catch(() => { $('#total').textContent = 'Could not load the lesson audio list.'; });
+
+function audioEl(){
+  if (AU) return AU;
+  AU = new Audio(); AU.preload = 'auto';
+  AU.setAttribute('playsinline', ''); AU.setAttribute('webkit-playsinline', '');
+  return AU;
+}
+function unlockAudio(){
+  const a = audioEl();
+  if (unlocked) return;
+  unlocked = true;
+  try { a.src = SILENT; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch(e){}
+}
+function loadClip(id){
+  if (CLIPS[id]) return Promise.resolve(CLIPS[id]);
+  return fetch('audio/' + id + '.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => { CLIPS[id] = j; return j; }).catch(() => null);
+}
+async function keepAwake(){ try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch(e){} }
+function releaseWake(){ try { wake && wake.release(); } catch(e){} wake = null; }
+
+/* ---------- Media Session (lock screen / car) ---------- */
+function setMedia(){
+  if (!('mediaSession' in navigator) || !P || !IDX) return;
+  const s = IDX.slides[P.pos];
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({title: s.label + ' · ' + s.name,
+      artist: 'II-D Principles of Flight · Six-box method', album: 'CFI Toolkit',
+      artwork: [{src: new URL(s.img, location.href).href, sizes: '1008x1327', type: 'image/webp'}]});
+  } catch(e){}
+}
+function mediaState(s){ try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = s; } catch(e){} }
+if ('mediaSession' in navigator) {
+  const set = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch(e){} };
+  set('play', () => { if (P && P.paused) toggle(); });
+  set('pause', () => { if (P && !P.paused) toggle(); });
+  set('previoustrack', () => { if (P) goBack(); });
+  set('nexttrack', () => { if (P) goNext(); });
+  set('stop', () => { if (P) closePlayer(); });
+}
+
+/* ---------- open / close ---------- */
+function openPlayer(i){
+  unlockAudio();
+  $('#player').hidden = false; document.body.classList.add('player-open');
+  P = {pos: i || 0, paused: false, stalled: false, stallMsg: '', run: 0, state: 'run', words: [], spans: [], active: -1, data: null, fallback: false, cur: null};
+  keepAwake();
+  playSlide();
+}
+function closePlayer(){
+  stopAll();
+  $('#player').hidden = true; document.body.classList.remove('player-open');
+  P = null; releaseWake();
+  try { if ('mediaSession' in navigator) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; } } catch(e){}
+}
+function stopAll(){
+  if (P) { P.run++; if (P.cur) P.cur.cancel(); P.cur = null; }
+  if (AU) { try { AU.pause(); } catch(e){} }
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e){}
+}
+
+/* ---------- render ---------- */
+function render(){
+  const body = $('#pBody'); if (!P || !IDX) return;
+  if (P.state === 'done') {
+    $('#pStage').hidden = true; $('#pStage').innerHTML = '';
+    body.innerHTML = '<div class="d-top"><span>II-D · Listen</span></div><div class="done">Finished. All ' + IDX.slides.length + ' parts played.</div>'
+      + '<p>Tap Repeat to hear the last slide again, Back to go to the previous slide, or Close.</p>';
+    buttons(); return;
+  }
+  const s = IDX.slides[P.pos];
+  let h = '<div class="d-top"><span>II-D · ' + esc(s.label) + ' · ' + esc(s.name) + ' · ' + (P.pos + 1) + ' / ' + IDX.slides.length + '</span><span>' + (P.paused && !P.stalled ? 'Paused' : '') + '</span></div>'
+    + (P.paused ? '<button class="d-resume" onclick="toggle()">' + (P.stalled ? '⚠ ' + esc(P.stallMsg) + '<br>' : '') + 'Tap to resume</button>' : '')
+    + '<img class="slideimg" id="slideImg" src="' + esc(s.img) + '" alt="Slide ' + esc(s.label) + ': ' + esc(s.name) + '">'
+    + '<div class="short"><div class="sh">Key words</div>' + s.short.map(b => '<p>• ' + esc(b.text) + '</p>').join('') + '</div>';
+  $('#pStage').hidden = false;
+  $('#pStage').innerHTML = h;
+  body.innerHTML = '<div class="sect">Explanation · listen and follow</div><div class="d-lyr" id="lyr"></div>';
+  $('#pStage').classList.toggle('compact', !!P.paused);
+  renderLyrics();
+  buttons();
+}
+function buttons(){
+  const b = $('#bPlay');
+  if (!P) return;
+  if (P.state === 'done') b.innerHTML = '▶<br>Play';
+  else if (P.paused) b.innerHTML = '▶<br>Play';
+  else b.innerHTML = '❚❚<br>Pause';
+  $('#bNext').disabled = false;
+}
+function renderLyrics(){
+  const box = $('#lyr'); if (!box || !P) return;
+  if (!P.data) {
+    box.innerHTML = P.fallback && P.say ? P.say.split('\n').map(t => '<p class="dl">' + esc(t) + '</p>').join('') : '';
+    P.spans = []; P.words = []; return;
+  }
+  let h = '', words = [];
+  P.data.lines.forEach(ln => {
+    h += '<p class="dl k-' + ln.k + '">' + (ln.label ? '<span class="lab">' + esc(ln.label) + '</span>' : '');
+    ln.w.forEach((w, i) => {
+      h += '<span class="w" data-i="' + words.length + '" data-t="' + w[1] + '">' + esc(w[0]) + '</span>' + (i < ln.w.length - 1 ? ' ' : '');
+      words.push(w[1]);
+    });
+    h += '</p>';
+  });
+  box.innerHTML = h;
+  P.words = words; P.active = -1;
+  P.spans = Array.from(box.querySelectorAll('.w'));
+}
+function lyrFind(starts, t){
+  let lo = 0, hi = starts.length - 1, r = -1;
+  while (lo <= hi) { const mid = (lo + hi) >> 1; if (starts[mid] <= t) { r = mid; lo = mid + 1; } else hi = mid - 1; }
+  return r;
+}
+function lyrTick(t, force){
+  if (!P || !P.spans || !P.spans.length) return;
+  const idx = lyrFind(P.words, t - LAG);
+  if (idx !== P.active) {
+    const sp = P.spans;
+    if (idx > P.active) { for (let i = Math.max(P.active, 0); i < idx; i++) { sp[i].classList.add('r'); sp[i].classList.remove('cur'); } }
+    else { for (let i = idx + 1; i <= P.active; i++) { sp[i].classList.remove('r'); sp[i].classList.remove('cur'); } }
+    if (P.active >= 0 && sp[P.active]) sp[P.active].classList.remove('cur');
+    if (idx >= 0) { sp[idx].classList.remove('r'); sp[idx].classList.add('cur'); }
+    P.active = idx;
+    if (idx >= 0) lyrScroll(sp[idx], force);
+  }
+}
+function lyrScroll(el, force){
+  const body = $('#pBody'); if (!body || !el) return;
+  const b = body.getBoundingClientRect(), r = el.getBoundingClientRect();
+  if (!force && r.top >= b.top + b.height * 0.15 && r.bottom <= b.top + b.height * 0.70) return;
+  const top = body.scrollTop + (r.top - b.top) - b.height * 0.40;
+  try { body.scrollTo({top: Math.max(0, top), behavior: force ? 'auto' : 'smooth'}); } catch(e) { body.scrollTop = Math.max(0, top); }
+}
+function lyrAllRead(){ if (P && P.spans) P.spans.forEach(s => { s.classList.remove('cur'); s.classList.add('r'); }); }
+
+/* ---------- playback ---------- */
+function stall(msg){ if (!P) return; P.paused = true; P.stalled = true; P.stallMsg = msg; render(); mediaState('paused'); }
+
+function playClip(id, run){
+  return new Promise(async res => {
+    const data = await loadClip(id);
+    if (!P || run !== P.run) return res('cancel');
+    const s = IDX.slides[P.pos];
+    P.data = data; P.fallback = false;
+    render();
+    const a = audioEl();
+    let done = false, started = false, failed = false, timer = null, raf = 0;
+    let lastT = -1, lastMove = Date.now();
+    const t0 = Date.now(); let pausedMs = 0, pausedAt = 0;
+    const dur = data && data.dur ? data.dur : 0;
+    const cur = {
+      cancel(){ if (done) return; cleanup(); fin('cancel'); },
+      resume(){
+        if (done) return;
+        if (failed) { failed = false; try { a.currentTime = 0; } catch(e){} }
+        const p = a.play(); if (p && p.catch) p.catch(err => { if (err && err.name === 'NotAllowedError') fail('blocked'); });
+      }
+    };
+    const onEnded = () => { if (!done) { lyrAllRead(); cleanup(); fin('ok'); } };
+    const onError = () => { if (!done) { cleanup(true); fin('missing'); } };
+    const onPlaying = () => { started = true; lastMove = Date.now(); mediaState('playing'); };
+    const onPause = () => {
+      if (done || a.ended) return;
+      if (P && P.paused) return;
+      fail('interrupted');
+    };
+    function fail(why){
+      if (done || failed) return;
+      failed = true;
+      try { a.pause(); } catch(e){}
+      if (!P || run !== P.run) { cleanup(); return fin('cancel'); }
+      stall(why === 'blocked' ? 'Tap to start the audio.' : 'The audio stopped or didn’t start.');
+    }
+    function fin(st){ if (done) return; done = true; res(st); }
+    function cleanup(keepSrc){
+      clearTimeout(timer); if (raf) cancelAnimationFrame(raf); raf = 0;
+      a.removeEventListener('ended', onEnded); a.removeEventListener('error', onError); a.removeEventListener('playing', onPlaying); a.removeEventListener('pause', onPause);
+      if (P && P.cur === cur) P.cur = null;
+      if (!keepSrc) { try { a.pause(); } catch(e){} }
+    }
+    function loop(){ if (done) return; if (!a.paused) lyrTick(a.currentTime, false); raf = requestAnimationFrame(loop); }
+    function watch(){
+      if (done) return;
+      if (!P || run !== P.run) { cleanup(); return fin('cancel'); }
+      if (failed) { timer = setTimeout(watch, 250); return; }
+      if (P.paused) { pausedAt = pausedAt || Date.now(); timer = setTimeout(watch, 200); return; }
+      if (pausedAt) { pausedMs += Date.now() - pausedAt; pausedAt = 0; lastMove = Date.now(); }
+      const now = Date.now();
+      if (a.currentTime !== lastT) { lastT = a.currentTime; lastMove = now; if (a.currentTime > 0) started = true; }
+      const el = now - t0 - pausedMs;
+      const limit = (dur ? dur * 1000 : 30000) + 10000;
+      if ((!started && now - lastMove > 8000) || (started && !a.paused && now - lastMove > 6000) || el > limit) { fail('timeout'); timer = setTimeout(watch, 250); return; }
+      timer = setTimeout(watch, 250);
+    }
+    while (P && run === P.run && P.paused) await new Promise(r => setTimeout(r, 150));
+    if (!P || run !== P.run) return res('cancel');
+    P.cur = cur;
+    setMedia();
+    a.addEventListener('ended', onEnded); a.addEventListener('error', onError); a.addEventListener('playing', onPlaying); a.addEventListener('pause', onPause);
+    try { a.pause(); } catch(e){}
+    a.src = 'audio/' + id + '.mp3';
+    try { a.currentTime = 0; } catch(e){}
+    const p = a.play();
+    if (p && p.catch) p.catch(err => {
+      if (done) return;
+      if (err && err.name === 'NotAllowedError') fail('blocked');
+      else if (err && err.name === 'AbortError') { /* replaced */ }
+      else fail('error');
+    });
+    raf = requestAnimationFrame(loop);
+    timer = setTimeout(watch, 250);
+  });
+}
+/* speechSynthesis fallback only if the MP3 fails to load */
+function speakFallback(text, run){
+  return new Promise(res => {
+    if (!('speechSynthesis' in window)) return res('ok');
+    let u; try { u = new SpeechSynthesisUtterance(text); } catch(e) { return res('ok'); }
+    u.lang = 'en-US'; u.rate = 0.95;
+    let done = false; const fin = st => { if (done) return; done = true; res(st); };
+    const cur = {cancel: () => { try { speechSynthesis.cancel(); } catch(e){} fin('cancel'); }, resume(){}};
+    P.cur = cur;
+    u.onend = () => fin('ok'); u.onerror = () => fin('ok');
+    try { speechSynthesis.speak(u); } catch(e) { fin('ok'); }
+  });
+}
+
+async function playSlide(){
+  if (!P || !IDX) { if (P) setTimeout(playSlide, 100); return; }
+  const run = ++P.run;
+  P.state = 'run';
+  const s = IDX.slides[P.pos];
+  P.data = null; render();
+  $('#pBody').scrollTop = 0;
+  // preload next slide image
+  if (IDX.slides[P.pos + 1]) { const im = new Image(); im.src = IDX.slides[P.pos + 1].img; }
+  let st = await playClip(s.clip, run);
+  if (!P || run !== P.run) return;
+  if (st === 'missing') {
+    const d = await loadClip(s.clip);
+    P.data = d; P.fallback = true; P.say = d ? d.lines.map(l => (l.label ? l.label + ': ' : '') + l.w.map(w => w[0]).join(' ')).join('\n') : '';
+    render();
+    st = await speakFallback(d ? d.say : '', run);
+    if (!P || run !== P.run) return;
+  }
+  if (st === 'cancel') return;
+  // auto-advance
+  if (P.pos + 1 < IDX.slides.length) { P.pos++; playSlide(); }
+  else { P.state = 'done'; P.paused = false; render(); mediaState('paused'); releaseWake(); }
+}
+
+/* ---------- controls ---------- */
+function toggle(){
+  if (!P) return;
+  if (P.state === 'done') { unlockAudio(); P.pos = IDX.slides.length - 1; P.paused = false; keepAwake(); playSlide(); return; }
+  if (P.paused) {
+    unlockAudio();
+    P.paused = false; P.stalled = false; P.stallMsg = '';
+    if (P.cur) P.cur.resume();
+    keepAwake();
+  } else {
+    P.paused = true;
+    if (AU) { try { AU.pause(); } catch(e){} }
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e){}
+    mediaState('paused');
+  }
+  render();
+  if (P.data && AU && !AU.ended) lyrTick(AU.currentTime, true);
+}
+function restartAt(pos, keepPaused){
+  if (!P) return;
+  stopAll();
+  const wasPaused = keepPaused && P.paused;
+  P.pos = Math.max(0, Math.min(IDX.slides.length - 1, pos));
+  P.paused = wasPaused; P.stalled = false; P.stallMsg = ''; P.state = 'run';
+  keepAwake();
+  playSlide();
+}
+function goBack(){ if (!P || !IDX) return; restartAt(P.state === 'done' ? IDX.slides.length - 1 : P.pos - 1, true); }
+function goNext(){
+  if (!P || !IDX) return;
+  if (P.pos + 1 >= IDX.slides.length && P.state !== 'done') { stopAll(); P.state = 'done'; P.paused = false; render(); return; }
+  restartAt(P.pos + 1, true);
+}
+function repeat(){ if (!P || !IDX) return; restartAt(P.state === 'done' ? IDX.slides.length - 1 : P.pos, false); }
+
+$('#startBtn').addEventListener('click', () => openPlayer(0));
+// Coming back to the page: keep the screen awake again.
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && P && !P.paused) keepAwake(); });
+</script>
+<div id="zoom" hidden role="dialog" aria-label="Slide enlarged"><img id="zoomImg" alt=""><button id="zoomX" aria-label="Close enlarged slide">✕</button></div>
+<script>
+function openZoom(){ const im = document.querySelector('#slideImg'); if (!im) return; const z = document.querySelector('#zoom'); document.querySelector('#zoomImg').src = im.src; document.querySelector('#zoomImg').alt = im.alt; z.hidden = false; }
+function closeZoom(){ document.querySelector('#zoom').hidden = true; }
+document.addEventListener('click', e => {
+  if (e.target && e.target.id === 'slideImg') { openZoom(); return; }
+  const z = document.querySelector('#zoom');
+  if (!z.hidden && z.contains(e.target) && e.target.id !== 'zoomX') { closeZoom(); return; }
+  if (e.target && (e.target.id === 'zoomX')) closeZoom();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeZoom(); });
+</script>
+</body>
+</html>
