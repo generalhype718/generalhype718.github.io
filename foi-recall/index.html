@@ -108,10 +108,29 @@ ol.ans.wb li .wbnote{grid-column:1 / -1;margin-top:2px}
 body.drive-open a.cfi-home{z-index:2147483300}
 .d-resume{display:block;width:100%;min-height:96px;margin:6px 0 14px;border-radius:18px;border:3px solid #f6e8bd;background:#f6e8bd;color:#3a2a00;font:800 1.5rem/1.25 system-ui,-apple-system,sans-serif;touch-action:manipulation}
 .d-row button{touch-action:manipulation}
+/* Drive: recorded voice + word tracking */
+.d-cue-sm{font:700 1.05rem/1.3 system-ui,-apple-system,sans-serif;opacity:.85;margin:6px 0 4px}
+.d-lyr{margin:10px 0 6px;font-size:clamp(1.55rem,7vw,2.2rem);line-height:1.45}
+.d-lyr .dl{margin:0 0 .45em}
+.d-lyr .k-task{font:700 .8em/1.35 system-ui,-apple-system,sans-serif;opacity:.9}
+.d-lyr .k-topic{font-weight:800;font-size:1.12em}
+.d-lyr .k-letters{font-weight:800;font-size:1.2em;letter-spacing:.04em;color:#f6e8bd}
+.d-lyr .w{border-radius:7px;padding:1px 3px;margin:0 -1px;color:rgba(243,247,244,.62);transition:color .12s}
+.d-lyr .w.r{color:#f3f7f4}
+.d-lyr .w.cur{background:#ffd75e;color:#1b140c;box-shadow:0 0 0 3px #c9971f}
+.d-lyr .k-letters .w{color:rgba(246,232,189,.6)}
+.d-lyr .k-letters .w.r{color:#f6e8bd}
+.d-lyr .k-letters .w.cur{color:#1b140c}
+.d-res .shaded{opacity:.55}
+
+/* four buttons: Back, Pause/Resume, Repeat, Close */
+.d-ctl{grid-template-columns:repeat(4, minmax(0, 1fr));gap:8px;padding-left:12px;padding-right:12px}
+.d-ctl button{padding-left:4px;padding-right:4px;font-size:1.05rem;min-width:0}
+
 </style></head><body>
 <a class="cfi-home" href="https://generalhype718.github.io/">⌂ Toolkit</a>
 <div class="wrap"><main id="main"></main></div>
-<div id="drive" hidden role="dialog" aria-label="Drive mode"><div class="d-mid" id="dBody"></div><div class="d-ctl"><button id="dStart" onclick="driveToggle()">▶<br>Start</button><button onclick="driveRepeat()">↻<br>Repeat</button><button onclick="closeDrive()">✕<br>Close</button></div></div>
+<div id="drive" hidden role="dialog" aria-label="Drive mode"><div class="d-mid" id="dBody"></div><div class="d-ctl"><button id="dBack" onclick="driveBack()">‹<br>Back</button><button id="dStart" onclick="driveToggle()">▶<br>Start</button><button onclick="driveRepeat()">↻<br>Repeat</button><button onclick="closeDrive()">✕<br>Close</button></div></div>
 <script>const DATA={"tasks": {"A": "Human Behavior and Effective Communication", "B": "Learning Process", "C": "Course Development, Lesson Plans, and Classroom Training Techniques", "D": "Student Evaluation, Assessment, and Testing", "E": "Elements of Effective Teaching in a Professional Environment", "F": "Elements of Effective Teaching that Include Risk Management and Accident Prevention"}, "groups": [{"id": "foi-01", "task": "A", "title": "Maslow’s Hierarchy of Needs", "acr": "PS BECS", "items": [{"l": "P", "t": "Physiological Needs", "m": "Basic physical needs such as food, water, rest, and comfort affect readiness to learn.", "shaded": false}, {"l": "S", "t": "Safety and Security", "m": "A learner needs to feel secure in the learning environment and in flight.", "shaded": false}, {"l": "B", "t": "(Love and) Belongingness", "m": "Feeling accepted and connected helps the learner participate rather than feel isolated.", "shaded": false}, {"l": "E", "t": "(Self)-Esteem", "m": "Self-respect and respect from others support confidence and willingness to solve problems.", "shaded": false}, {"l": "C", "t": "Cognitive and Aesthetic", "m": "The learner wants to understand why things happen and find interest or value in what is being learned.", "shaded": false}, {"l": "S", "t": "Self-Actualization", "m": "Developing one’s potential is the goal; an instructor supports the learner’s growth rather than doing it for them.", "shaded": false}], "note": "Unmet needs can interfere with learning, but every lower need does not have to be fully satisfied before learning can occur.", "aih": null}, {"id": "foi-02", "task": "A", "title": "Defense Mechanisms", "acr": "DR DR FCPR", "items": [{"l": "D", "t": "Denial", "m": "Refusing to accept an uncomfortable fact or responsibility.", "shaded": false}, {"l": "R", "t": "Repression", "m": "Unconsciously keeping a distressing experience out of awareness; this differs from deliberately trying not to think about it.", "shaded": false}, {"l": "D", "t": "Displacement", "m": "Redirecting frustration toward a less threatening person or object.", "shaded": false}, {"l": "R", "t": "Rationalization", "m": "Offering a plausible excuse to protect oneself from an uncomfortable explanation.", "shaded": false}, {"l": "F", "t": "Fantasy", "m": "Escaping into imagined success instead of engaging with the present problem.", "shaded": false}, {"l": "C", "t": "Compensation", "m": "Emphasizing a strength to offset a weakness or disappointing performance.", "shaded": false}, {"l": "P", "t": "Projection", "m": "Assigning one’s own fault or responsibility to someone else.", "shaded": false}, {"l": "R", "t": "Reaction Formation", "m": "Expressing an attitude opposite to an underlying feeling as a defense.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-03", "task": "A", "title": "Learner Emotional Reactions", "acr": "WIPAA", "items": [{"l": "W", "t": "Worry or lack of interest", "m": "Worries or low interest compete with attention; connect the lesson to a clear goal and give useful progress feedback.", "shaded": false}, {"l": "I", "t": "Impatience", "m": "A learner may want the final achievement without seeing why the earlier steps matter; explain the sequence and milestones.", "shaded": false}, {"l": "P", "t": "Physical discomfort, illness, fatigue, and dehydration", "m": "Physical limitations reduce learning effectiveness; check readiness and adjust the lesson as needed.", "shaded": false}, {"l": "A", "t": "Anxiety and stress", "m": "Uncertainty and high demands can interfere with performance; set expectations and build confidence without adding pressure.", "shaded": false}, {"l": "A", "t": "Apathy due to inadequate instruction", "m": "Poor or unreliable instruction can reduce engagement; admit knowledge gaps and follow through with accurate information.", "shaded": false}], "note": "", "aih": {"level": "check", "label": "AIH lists one more", "note": "The AIH’s list of obstacles to learning also includes feelings of unfair treatment. WIPAA leaves it out, so add it when you list them on the oral."}}, {"id": "foi-04", "task": "A", "title": "Abnormal Reactions to Stress", "acr": "PRE SIM", "items": [{"l": "P", "t": "Painstaking self-control", "m": "An unusually rigid effort to control oneself may signal difficulty coping.", "shaded": false}, {"l": "R", "t": "Rapid changes in emotions", "m": "Rapid emotional shifts may make it harder to remain engaged in the task.", "shaded": false}, {"l": "E", "t": "Extreme over-cooperation", "m": "Unusually excessive agreement or cooperation may hide difficulty coping or communicating needs.", "shaded": false}, {"l": "S", "t": "Severe anger", "m": "Intense anger can interfere with learning and effective communication.", "shaded": false}, {"l": "I", "t": "Inappropriate laughter or singing", "m": "Laughter or singing that is inappropriate to the situation may be a stress response.", "shaded": false}, {"l": "M", "t": "Marked changes in mood", "m": "A marked change from the learner’s usual mood deserves attention and a calm discussion.", "shaded": false}], "note": "", "aih": {"level": "ok", "label": "All six are in the AIH", "note": "Your packet only explains some of these, but the AIH itself describes all six as abnormal reactions to stress: painstaking self-control, rapid changes in emotion, extreme over-cooperation, severe anger, inappropriate laughter or singing, and marked changes in mood from one lesson to the next. Safe to use all six."}}, {"id": "foi-05", "task": "A", "title": "Basic Elements of Communication", "acr": "SSR", "items": [{"l": "S", "t": "Source", "m": "The person or object sending the message.", "shaded": false}, {"l": "S", "t": "Symbols", "m": "The words, pictures, gestures, or other signs used to convey meaning.", "shaded": false}, {"l": "R", "t": "Receiver", "m": "The person interpreting the message; receiving words does not guarantee understanding.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-06", "task": "A", "title": "Barriers to Effective Communication", "acr": "COILE", "items": [{"l": "C", "t": "Confusion between the symbol and the symbolized object", "m": "A symbol or word can have a different meaning to the receiver than to the sender.", "shaded": false}, {"l": "O", "t": "Overuse of abstractions", "m": "A broad instruction can leave too much to interpretation; make the intended action specific.", "shaded": false}, {"l": "I", "t": "Interference", "m": "Noise, distractions, or competing information can disrupt the message.", "shaded": false}, {"l": "L", "t": "Lack of common experience", "m": "An experienced instructor may assume background knowledge the learner does not yet have.", "shaded": false}, {"l": "E", "t": "External factors", "m": "Conditions outside the message, such as a noisy or distracting setting, can make communication harder.", "shaded": false}], "note": "", "aih": {"level": "flag", "label": "“E” is not in the AIH", "note": "The AIH lists four barriers: lack of common experience, confusion between the symbol and the symbolized object, overuse of abstractions, and interference. “External factors” is only a memory hook. In the AIH, noise and distractions fall under interference. On the oral, say four barriers."}}, {"id": "foi-07", "task": "A", "title": "Developing Communication Skills", "acr": "LIQIR", "items": [{"l": "L", "t": "Listening", "m": "Listen actively to understand, rather than merely waiting to speak.", "shaded": false}, {"l": "I", "t": "Instructional Communication", "m": "Present confidently and clearly, using useful stories or demonstrations to engage the learner.", "shaded": false}, {"l": "Q", "t": "Questioning", "m": "Use questions to find out how well the learner understands.", "shaded": false}, {"l": "I", "t": "Instructional Enhancement", "m": "Improve subject knowledge and teaching ability so explanations become clearer and more effective.", "shaded": false}, {"l": "R", "t": "Role-Playing", "m": "Practice an exchange by temporarily acting out the relevant roles.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-08", "task": "B", "title": "Learning Theory", "acr": "BICC", "items": [{"l": "B", "t": "Behaviorism", "m": "Learning is described through observable behavior and the effects of rewards or consequences.", "shaded": false}, {"l": "I", "t": "Information Processing Theory", "m": "The learner receives, processes, stores, retrieves, and uses information.", "shaded": false}, {"l": "C", "t": "Cognitive Theory", "m": "Learning involves internal mental processes such as understanding, problem solving, and decision making.", "shaded": false}, {"l": "C", "t": "Constructivism", "m": "Learners build new understanding on prior knowledge and experience.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-09", "task": "B", "title": "Factors that Affect Perception", "acr": "G-STEP", "items": [{"l": "G", "t": "Goals and Values", "m": "Personal goals and beliefs influence which information seems important.", "shaded": false}, {"l": "S", "t": "Self-Concept", "m": "The learner’s view of their own ability affects confidence and openness to learning.", "shaded": false}, {"l": "T", "t": "Time and Opportunity", "m": "Learning requires adequate time and opportunities to encounter and practice the material.", "shaded": false}, {"l": "E", "t": "Element of Threat", "m": "A perceived threat can narrow attention toward that threat.", "shaded": false}, {"l": "P", "t": "Physical Organism", "m": "Physical condition affects the ability to take in information through the senses.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-10", "task": "B", "title": "The Laws of Learning", "acr": "REEPIR", "items": [{"l": "R", "t": "Readiness", "m": "The learner must be mentally, physically, and emotionally ready to engage.", "shaded": false}, {"l": "E", "t": "Exercise", "m": "Practice strengthens learning, especially when it is correct and purposeful.", "shaded": false}, {"l": "E", "t": "Effect", "m": "Satisfying or positive learning experiences strengthen learning.", "shaded": false}, {"l": "P", "t": "Primacy", "m": "What is learned first can leave a particularly strong impression.", "shaded": false}, {"l": "I", "t": "Intensity", "m": "An engaging, meaningful experience is more memorable than a dull presentation.", "shaded": false}, {"l": "R", "t": "Recency", "m": "Recently practiced or reviewed material is easier to recall.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-11", "task": "B", "title": "Acquiring Knowledge", "acr": "MUC", "items": [{"l": "M", "t": "Memorization", "m": "Retain facts or information so they can be recalled.", "shaded": false}, {"l": "U", "t": "Understanding", "m": "Organize information into an explanation of how or why it works.", "shaded": false}, {"l": "C", "t": "Concept Learning", "m": "Recognize common features and form a general idea that applies to more than one example.", "shaded": false}], "note": "The scan appears to print “Concerst Learning.” This trainer uses “Concept Learning”; confirm this spelling correction with your instructor.", "aih": {"level": "ok", "label": "Handout matches the AIH", "note": "The AIH uses memorization, understanding, and concept learning, so your handout matches it. The packet’s “Application” is the odd one out."}}, {"id": "foi-12", "task": "B", "title": "Domains of Learning", "acr": "CAP", "items": [{"l": "C", "t": "Cognitive", "m": "The knowledge and thinking side of learning.", "shaded": false}, {"l": "A", "t": "Affective", "m": "The attitudes, values, and feelings side of learning.", "shaded": false}, {"l": "P", "t": "Psychomotor", "m": "The physical skill and coordination side of learning.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-13", "task": "B", "title": "Cognitive Domain", "acr": "RUAC", "items": [{"l": "R", "t": "Rote", "m": "Repeat information from memory without necessarily understanding why.", "shaded": false}, {"l": "U", "t": "Understanding", "m": "Explain the meaning and reasoning behind the information.", "shaded": false}, {"l": "A", "t": "Application", "m": "Use the knowledge to solve a problem or complete a task.", "shaded": false}, {"l": "C", "t": "Correlation", "m": "Connect knowledge with other learning and transfer it to a different situation.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-14", "task": "B", "title": "Affective Domain", "acr": "ARVOI", "items": [{"l": "A", "t": "Awareness", "m": "Notice or become receptive to the idea.", "shaded": false}, {"l": "R", "t": "Response", "m": "Participate or respond to the idea.", "shaded": false}, {"l": "V", "t": "Value", "m": "Recognize its worth and choose to support it.", "shaded": false}, {"l": "O", "t": "Organizing", "m": "Arrange values into a consistent set of priorities.", "shaded": false}, {"l": "I", "t": "Integration", "m": "Make the value part of sustained, consistent behavior.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-15", "task": "B", "title": "Psychomotor Domain", "acr": "OIPH", "items": [{"l": "O", "t": "Observation", "m": "Watch the skill being demonstrated.", "shaded": false}, {"l": "I", "t": "Imitation", "m": "Attempt to reproduce the demonstrated action.", "shaded": false}, {"l": "P", "t": "Practice", "m": "Repeat the skill with feedback to improve consistency.", "shaded": false}, {"l": "H", "t": "Habit", "m": "Perform the learned skill with increasing consistency and less conscious effort.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-16", "task": "B", "title": "Acquiring Skill Knowledge", "acr": "CAA", "items": [{"l": "C", "t": "Cognitive Stage", "m": "Learn and think through the basic knowledge and steps of the skill.", "shaded": false}, {"l": "A", "t": "Association Stage", "m": "Perform the skill with conscious effort and use feedback to assess and improve it.", "shaded": false}, {"l": "A", "t": "Automatic Response Stage", "m": "Perform the practiced skill with less conscious effort, leaving attention available for other tasks.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-17", "task": "B", "title": "Characteristics of Learning", "acr": "PEAM", "items": [{"l": "P", "t": "Purposeful", "m": "The learner works toward a goal that matters to them.", "shaded": false}, {"l": "E", "t": "Experience", "m": "Knowledge or behavior changes through experiences.", "shaded": false}, {"l": "A", "t": "Active Process", "m": "The learner must participate mentally or physically rather than merely be present.", "shaded": false}, {"l": "M", "t": "Multifaceted", "m": "A lesson can develop knowledge, skills, attitudes, and habits together.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-18", "task": "B", "title": "Types of Practice", "acr": "DBR", "items": [{"l": "D", "t": "Deliberate", "m": "Practice with a specific goal, a plan, and focused feedback.", "shaded": false}, {"l": "B", "t": "Blocked", "m": "Repeat the same skill or task in a block to build consistency.", "shaded": false}, {"l": "R", "t": "Random", "m": "Mix different skills or tasks so the learner must retrieve and select the appropriate response.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-19", "task": "B", "title": "Scenario Based Training", "acr": "HIC", "items": [{"l": "H", "t": "Has a clear set of objectives", "m": "State what the scenario is intended to teach or evaluate.", "shaded": false}, {"l": "I", "t": "Is tailored to the needs of the learner", "m": "Set the complexity and demands to match the learner’s experience and needs.", "shaded": false}, {"l": "C", "t": "Capitalizes on the subtle differences of the local environment", "m": "Use the features and constraints of the training environment to make the situation meaningful.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-20", "task": "B", "title": "Reducing Errors", "acr": "DR CULT", "items": [{"l": "D", "t": "Developing Routines", "m": "Use consistent, appropriate routines so important steps are less easily missed.", "shaded": false}, {"l": "R", "t": "Raising Awareness", "m": "Recognize situations that increase the chance of error.", "shaded": false}, {"l": "C", "t": "Checking for Errors", "m": "Deliberately verify work and look for deviations.", "shaded": false}, {"l": "U", "t": "Using Reminders", "m": "Use suitable aids such as checklists, notes, timers, or reference markers.", "shaded": false}, {"l": "L", "t": "Learning and Practicing", "m": "Build correct performance through instruction and supervised practice.", "shaded": false}, {"l": "T", "t": "Taking Time", "m": "Avoid rushing; allow enough time to think and complete the task carefully.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-21", "task": "B", "title": "Types of Memory", "acr": "SSL", "items": [{"l": "S", "t": "Sensory", "m": "Briefly register incoming information through the senses.", "shaded": false}, {"l": "S", "t": "Short-Term", "m": "Hold a limited amount of information temporarily for immediate use.", "shaded": false}, {"l": "L", "t": "Long-Term", "m": "Retain information over longer periods so it can be retrieved later.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-22", "task": "B", "title": "Forgetting", "acr": "RIFRS", "items": [{"l": "R", "t": "Retrieval Failure", "m": "The information cannot be accessed when needed.", "shaded": false}, {"l": "I", "t": "Interference", "m": "Other learned information competes with the information being recalled.", "shaded": false}, {"l": "F", "t": "Fading", "m": "Information becomes harder to recall when it is not used.", "shaded": false}, {"l": "R", "t": "Repression", "m": "A distressing experience is kept out of awareness unconsciously.", "shaded": false}, {"l": "S", "t": "Suppression", "m": "A person consciously tries not to think about an experience.", "shaded": false}], "note": "", "aih": {"level": "check", "label": "AIH counts four theories", "note": "The AIH lists four theories of forgetting: retrieval failure, fading, interference, and repression or suppression, which it treats as one item. Your acronym splits repression and suppression into two letters. That’s fine for memory, but say four theories if asked."}}, {"id": "foi-23", "task": "B", "title": "Retention of Learning", "acr": "MR LAMP", "items": [{"l": "M", "t": "Meaningful repetition aids recall", "m": "Revisit material meaningfully rather than repeating words without understanding.", "shaded": false}, {"l": "R", "t": "Recall is promoted by association", "m": "Connect new information with something already known.", "shaded": false}, {"l": "L", "t": "Learning with all senses is most effective", "m": "Use appropriate combinations of seeing, hearing, and doing.", "shaded": false}, {"l": "A", "t": "(Favorable) attitudes aid retention", "m": "A constructive willingness to learn supports engagement.", "shaded": false}, {"l": "M", "t": "Mnemonics", "m": "Use a memory aid to organize and retrieve the material.", "shaded": false}, {"l": "P", "t": "Praise stimulates remembering", "m": "Give specific, earned positive feedback that reinforces effective performance.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-24", "task": "C", "title": "Essential Teaching Skills", "acr": "PAMS", "items": [{"l": "P", "t": "People Skills", "m": "Understand and communicate with the learner as an individual.", "shaded": false}, {"l": "A", "t": "Assessment Skills", "m": "Evaluate the learner’s development and identify useful next steps.", "shaded": false}, {"l": "M", "t": "Management Skills", "m": "Plan, organize, and lead training effectively.", "shaded": false}, {"l": "S", "t": "Subject Matter Expertise", "m": "Know the subject well enough to explain it accurately and answer or research questions.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-25", "task": "C", "title": "Essential Parts to a Lesson Plan", "acr": "OEEILC", "items": [{"l": "O", "t": "Objective", "m": "State what the learner should achieve.", "shaded": false}, {"l": "E", "t": "Elements", "m": "List the content or parts of the lesson.", "shaded": false}, {"l": "E", "t": "Equipment", "m": "Identify the materials and resources needed.", "shaded": false}, {"l": "I", "t": "Instructor’s Actions", "m": "Plan what the instructor will explain, demonstrate, or supervise.", "shaded": false}, {"l": "L", "t": "Learner’s Actions", "m": "Plan what the learner will do to practice and demonstrate learning.", "shaded": false}, {"l": "C", "t": "Completion Standards", "m": "State how satisfactory achievement will be recognized.", "shaded": false}], "note": "", "aih": {"level": "check", "label": "AIH formats add a schedule", "note": "Lesson plan formats in the AIH also include a schedule (time for each part), and they call “Elements” the lesson content. Mention the schedule on the oral even though OEEILC skips it."}}, {"id": "foi-26", "task": "C", "title": "Organization of Material", "acr": "IDC", "items": [{"l": "I", "t": "Introduction", "m": "Gain attention, establish relevance, and preview what is coming.", "shaded": false}, {"l": "D", "t": "Development", "m": "Present and practice the main content in a logical sequence.", "shaded": false}, {"l": "C", "t": "Conclusion", "m": "Review the important points and relate them back to the objective.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-27", "task": "C", "title": "Introduction", "acr": "AMO", "items": [{"l": "A", "t": "Attention", "m": "Capture the learner’s interest with something relevant.", "shaded": false}, {"l": "M", "t": "Motivation", "m": "Explain why the lesson matters to the learner’s goals.", "shaded": false}, {"l": "O", "t": "Overview", "m": "Preview the content and structure of the lesson.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-28", "task": "C", "title": "Training Delivery Methods", "acr": "LGCDD", "items": [{"l": "L", "t": "Lecture", "m": "Present information to learners, especially when introducing material.", "shaded": false}, {"l": "G", "t": "Guided Discussion", "m": "Use questions to draw out and develop the learner’s understanding.", "shaded": false}, {"l": "C", "t": "Cooperative or Group Learning", "m": "Have learners work together on a shared learning task.", "shaded": false}, {"l": "D", "t": "Demonstration/Performance Method", "m": "Explain and demonstrate a skill, then supervise learner performance and evaluate it.", "shaded": false}, {"l": "D", "t": "Drill and Practice", "m": "Use appropriate repetition to strengthen knowledge or skill.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-29", "task": "C", "title": "Types of Lectures", "acr": "IBFIT", "items": [{"l": "I", "t": "Illustrated Talk", "m": "Explain while using relevant visual aids.", "shaded": false}, {"l": "B", "t": "Briefing", "m": "Give a concise presentation of information needed for a particular activity.", "shaded": false}, {"l": "F", "t": "Formal", "m": "A formal speech: a structured presentation with little or no learner participation.", "shaded": false}, {"l": "I", "t": "Informal", "m": "A lecture with active learner participation. The AIH treats formal vs. informal as a contrast in participation, not a separate lecture type.", "shaded": false}, {"l": "T", "t": "Teaching", "m": "Present material while actively inviting learner participation.", "shaded": false}], "note": "", "aih": {"level": "flag", "label": "“Informal” is not a lecture type", "note": "The AIH names four kinds of lecture: illustrated talk, briefing, formal speech, and teaching lecture. “Informal” isn’t a fifth type. The AIH separately contrasts formal lectures (little or no learner participation) with informal ones (active learner participation). The teaching lecture is the one instructors use most."}}, {"id": "foi-30", "task": "C", "title": "Characteristics of an Effective Question", "acr": "HICS RR", "items": [{"l": "H", "t": "Has a specific purpose", "m": "Ask for a reason tied to the learning objective.", "shaded": false}, {"l": "I", "t": "Is clear in meaning", "m": "Use wording the learner can interpret clearly.", "shaded": false}, {"l": "C", "t": "Contains a single idea", "m": "Focus on one idea at a time.", "shaded": false}, {"l": "S", "t": "Stimulates thought", "m": "Require the learner to think rather than merely guess.", "shaded": false}, {"l": "R", "t": "Requires definite answers", "m": "Make the expected response sufficiently definite to assess understanding.", "shaded": false}, {"l": "R", "t": "Relates to previously covered information", "m": "Build on relevant information the learner has already encountered.", "shaded": false}], "note": "", "aih": {"level": "ok", "label": "Matches AIH guidance", "note": "The packet doesn’t list HICS RR, but these six traits of an effective question match the AIH’s guidance on questioning."}}, {"id": "foi-31", "task": "C", "title": "Demonstration-Performance Method", "acr": "EDLIE", "items": [{"l": "E", "t": "Explanation", "m": "Explain the objective, relevant concepts, and intended performance.", "shaded": false}, {"l": "D", "t": "Demonstration", "m": "Show the skill so the learner has a clear model.", "shaded": false}, {"l": "L", "t": "Learner Performs", "m": "Let the learner attempt the skill.", "shaded": false}, {"l": "I", "t": "Instructor Supervises", "m": "Observe and guide the performance, maintaining appropriate supervision.", "shaded": false}, {"l": "E", "t": "Evaluation", "m": "Compare performance with the objective and identify improvements.", "shaded": false}], "note": "", "aih": null}, {"id": "cgos", "task": "C", "title": "Guidelines for Use of Instructional Aids", "acr": "CGOS", "items": [{"l": "C", "t": "Clearly establish the lesson objective", "m": "", "shaded": false}, {"l": "G", "t": "Gather necessary data by researching the support material", "m": "", "shaded": false}, {"l": "O", "t": "Organize the material into an outline or lesson plan", "m": "", "shaded": false}, {"l": "S", "t": "Select the ideas to be supported with instructional aids", "m": "", "shaded": false}], "note": "On your FOI Acronym Match sheet (Task C). Not in the old FOI Daily Recall app.", "aih": null}, {"id": "foi-32", "task": "C", "title": "Characteristics of a Good Scenario", "acr": "IWDSS", "items": [{"l": "I", "t": "Is not a test", "m": "Use the situation as a learning experience, not merely a trap to score.", "shaded": false}, {"l": "W", "t": "Will not have one right answer", "m": "Allow consideration of more than one reasonable response.", "shaded": false}, {"l": "D", "t": "Does not offer an obvious answer", "m": "Require thought rather than making the solution immediately obvious.", "shaded": false}, {"l": "S", "t": "Should not promote errors", "m": "Design the exercise to develop good judgment rather than rehearse unsafe errors.", "shaded": false}, {"l": "S", "t": "Should promote situational awareness and opportunities for decision-making", "m": "Have the learner notice relevant conditions, evaluate options, and make decisions.", "shaded": false}], "note": "", "aih": {"level": "ok", "label": "Matches the AIH", "note": "The packet only partly covers this, but these five traits of a good scenario match the AIH’s description."}}, {"id": "foi-33", "task": "D", "title": "General Characteristics of Effective Assessment", "acr": "FAST COCO", "items": [{"l": "F", "t": "Flexible", "m": "Fit the assessment to the learner and the occasion.", "shaded": false}, {"l": "A", "t": "Acceptable", "m": "Build enough trust and credibility for the learner to accept the feedback.", "shaded": false}, {"l": "S", "t": "Specific", "m": "Give clear, concrete guidance.", "shaded": false}, {"l": "T", "t": "Thoughtful", "m": "Consider the learner’s feelings without ridicule.", "shaded": false}, {"l": "C", "t": "Comprehensive", "m": "Cover relevant strengths as well as weaknesses.", "shaded": false}, {"l": "O", "t": "Objective", "m": "Judge the performance against appropriate standards rather than personal preference.", "shaded": false}, {"l": "C", "t": "Constructive", "m": "Explain how to improve the deficient areas.", "shaded": false}, {"l": "O", "t": "Organized", "m": "Present the assessment in a logical order.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-34", "task": "D", "title": "Characteristics of a Traditional Assessment", "acr": "DR COVU", "items": [{"l": "D", "t": "Discrimination", "m": "Distinguish between learners who know the material and those who do not.", "shaded": false}, {"l": "R", "t": "Reliability", "m": "", "shaded": true}, {"l": "C", "t": "Comprehensiveness", "m": "Sample a representative range of the material being assessed.", "shaded": false}, {"l": "O", "t": "Objectivity", "m": "Allow consistent grading rather than dependence on the grader’s preferences.", "shaded": false}, {"l": "V", "t": "Validity", "m": "Measure the lesson objective it is intended to measure.", "shaded": false}, {"l": "U", "t": "Usability", "m": "Be practical to administer, read, and grade.", "shaded": false}], "note": "", "aih": {"level": "check", "label": "Shaded line is in the AIH", "note": "Your handout shades out Reliability, but the AIH lists six traits of a good traditional assessment: reliability, validity, usability, objectivity, comprehensiveness, and discrimination. Know reliability for the oral, even though the drills skip it."}}, {"id": "foi-35", "task": "D", "title": "Authentic Assessment", "acr": "4 R’s", "items": [{"l": "R", "t": "Replay", "m": "Reconstruct the sequence of events verbally: what happened?", "shaded": false}, {"l": "R", "t": "Reconstruct", "m": "Consider what could have been done differently.", "shaded": false}, {"l": "R", "t": "Reflect", "m": "Explain what the experience means and what was learned.", "shaded": false}, {"l": "R", "t": "Redirect", "m": "Connect the lesson to future situations and improved choices.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-36", "task": "D", "title": "Characteristics of Effective Questioning", "acr": "AB CAP", "items": [{"l": "A", "t": "Apply to the subject of instruction", "m": "", "shaded": true}, {"l": "B", "t": "Brief and concise", "m": "Use only the words needed to ask clearly.", "shaded": false}, {"l": "C", "t": "Center on one idea", "m": "Ask about one idea rather than multiple unrelated issues.", "shaded": false}, {"l": "A", "t": "Adapt to learner ability", "m": "Match the question to the learner’s experience and level.", "shaded": false}, {"l": "P", "t": "Present a challenge", "m": "Require meaningful thought at an appropriate difficulty.", "shaded": false}], "note": "", "aih": {"level": "check", "label": "Shaded line is in the AIH", "note": "Your handout shades out “Apply to the subject of instruction,” but the AIH includes it. Know it for the oral, even though the drills skip it."}}, {"id": "foi-37", "task": "D", "title": "Types of Questions to Avoid", "acr": "POT BIT", "items": [{"l": "P", "t": "Puzzle", "m": "A question with pieces that must be untangled before its meaning is clear.", "shaded": false}, {"l": "O", "t": "Oversize", "m": "A question so broad that the requested answer is poorly defined.", "shaded": false}, {"l": "T", "t": "Toss-up", "m": "A question that invites a guess between alternatives without showing reasoning.", "shaded": false}, {"l": "B", "t": "Bewilderment", "m": "A confusing or hard-to-understand question.", "shaded": false}, {"l": "I", "t": "Irrelevant", "m": "A question unrelated to the learning objective.", "shaded": false}, {"l": "T", "t": "Trick", "m": "A deliberately misleading question.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-38", "task": "D", "title": "Types of Critique", "acr": "ILSISW", "items": [{"l": "I", "t": "Instructor/Learner", "m": "The instructor leads a discussion in which learners contribute feedback.", "shaded": false}, {"l": "L", "t": "Learner-Led", "m": "A learner leads the critique, with instructor structure when needed.", "shaded": false}, {"l": "S", "t": "Small Group", "m": "Small groups analyze performance and report their findings.", "shaded": false}, {"l": "I", "t": "Individual learner critique by another learner", "m": "", "shaded": true}, {"l": "S", "t": "Self", "m": "The learner evaluates their own performance.", "shaded": false}, {"l": "W", "t": "Written", "m": "Feedback is recorded so it can be reviewed later.", "shaded": false}], "note": "“Learner-Lead” in the handout is displayed as “Learner-Led.”", "aih": {"level": "check", "label": "Shaded line is in the AIH", "note": "Your handout shades out “individual learner critique by another learner,” but the AIH lists it as a critique method. Know it for the oral, even though the drills skip it."}}, {"id": "foi-39", "task": "E", "title": "Responsibilities of Aviation Instructors", "acr": "HEMPSS", "items": [{"l": "H", "t": "Helping learners learn", "m": "Make learning meaningful, engaging, and useful.", "shaded": false}, {"l": "E", "t": "Emphasizing the positive", "m": "Reinforce effective performance and keep the learning experience constructive.", "shaded": false}, {"l": "M", "t": "Minimizing learner frustration", "m": "Identify avoidable frustrations and support steady progress.", "shaded": false}, {"l": "P", "t": "Providing adequate instruction", "m": "Adapt instruction to the learner’s needs while maintaining accuracy.", "shaded": false}, {"l": "S", "t": "Standards of performance", "m": "Teach and assess against established expectations rather than accepting inadequate performance.", "shaded": false}, {"l": "S", "t": "(Ensuring aviation) safety", "m": "Keep safety central to the way training is planned and conducted.", "shaded": false}], "note": "", "aih": {"level": "flag", "label": "Last “S” is not on the AIH list", "note": "The AIH lists five main responsibilities: helping learners learn, providing adequate instruction, demanding adequate standards of performance, emphasizing the positive, and minimizing learner frustrations. The final S, “ensuring aviation safety,” is your handout’s addition. Safety runs through the whole AIH, but it isn’t one of those five."}}, {"id": "foi-40", "task": "E", "title": "Minimizing Learner Frustrations", "acr": "MACKBAG", "items": [{"l": "M", "t": "Motivate learners", "m": "Connect the work to goals that matter to the learner.", "shaded": false}, {"l": "A", "t": "Approach learners as individuals", "m": "Adapt to the individual’s experience, needs, and personality.", "shaded": false}, {"l": "C", "t": "Criticize constructively", "m": "Critique the performance with a useful route to improvement.", "shaded": false}, {"l": "K", "t": "Keep learners informed", "m": "Tell learners how they are progressing.", "shaded": false}, {"l": "B", "t": "Be consistent", "m": "Use consistent expectations and behavior.", "shaded": false}, {"l": "A", "t": "Admit errors", "m": "Acknowledge your own errors honestly.", "shaded": false}, {"l": "G", "t": "Give credit when due", "m": "Recognize genuine achievement with specific praise.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-41", "task": "E", "title": "Additional Flight Instructor Responsibilities", "acr": "PEEP PASS", "items": [{"l": "P", "t": "Pilot Supervision", "m": "Maintain appropriate oversight of training and student activity.", "shaded": false}, {"l": "E", "t": "Evaluation of learner piloting ability", "m": "Base readiness decisions on demonstrated ability.", "shaded": false}, {"l": "E", "t": "Endorsements for flight instruction", "m": "Treat training endorsements as serious responsibilities grounded in the applicable requirements.", "shaded": false}, {"l": "P", "t": "Practical test recommendations", "m": "Recommend a practical test based on readiness and competence.", "shaded": false}, {"l": "P", "t": "Pilot proficiency", "m": "Maintain and encourage actual competence, not merely minimum currency.", "shaded": false}, {"l": "A", "t": "Additional training and endorsements", "m": "Identify needed further training and applicable endorsements.", "shaded": false}, {"l": "S", "t": "See and avoid responsibility", "m": "Maintain appropriate vigilance for other traffic during instruction.", "shaded": false}, {"l": "S", "t": "Learner’s pre-solo flight thought process", "m": "Help the learner develop sound judgment and preparation before independent flight.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-42", "task": "E", "title": "Professionalism", "acr": "SAD PP", "items": [{"l": "S", "t": "Sincerity", "m": "Be straightforward and honest.", "shaded": false}, {"l": "A", "t": "Acceptance of the learner", "m": "Respect the learner as a person without ridicule.", "shaded": false}, {"l": "D", "t": "Demeanor", "m": "Use an attitude and behavior that support a professional learning environment.", "shaded": false}, {"l": "P", "t": "Personal appearance and habits", "m": "Maintain appropriate cleanliness, presentation, and habits.", "shaded": false}, {"l": "P", "t": "Proper language", "m": "Use clear, respectful, descriptive language.", "shaded": false}], "note": "", "aih": {"level": "check", "label": "AIH lists more traits", "note": "The AIH’s picture of a professional instructor also includes safety practices and accident prevention, plus self-improvement. SAD PP covers the other five traits."}}, {"id": "foi-43", "task": "E", "title": "Evaluation of Learner Ability", "acr": "DKC", "items": [{"l": "D", "t": "Demonstrated ability", "m": "Assess what the learner actually demonstrates against established standards.", "shaded": false}, {"l": "K", "t": "Keeping the learner informed", "m": "Provide progress feedback and explain the next learning needs.", "shaded": false}, {"l": "C", "t": "Correction of learner errors", "m": "Help the learner recognize and correct mistakes while preserving safety.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-44", "task": "F", "title": "Principles of Risk Management", "acr": "AMAI", "items": [{"l": "A", "t": "Accept no unnecessary risk", "m": "Avoid exposure to risk that is not needed to achieve the objective.", "shaded": false}, {"l": "M", "t": "Make risk decisions at the appropriate level", "m": "Place the risk decision with the person who has the responsibility and authority to make it.", "shaded": false}, {"l": "A", "t": "Accept risk when benefits outweigh the costs", "m": "Weigh the expected benefit against the risk and its consequences.", "shaded": false}, {"l": "I", "t": "Integrate risk management into planning at all levels", "m": "Include risk management throughout planning rather than adding it only at the end.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-45", "task": "F", "title": "Three-P Model for ADM", "acr": "3 P’s", "items": [{"l": "P", "t": "Perceive", "m": "Notice the relevant conditions or hazards.", "shaded": false}, {"l": "P", "t": "Process", "m": "Analyze their significance and the available choices.", "shaded": false}, {"l": "P", "t": "Perform", "m": "Act on the chosen response and keep monitoring the situation.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-46", "task": "F", "title": "DECIDE Model (ADM)", "acr": "DECIDE", "items": [{"l": "D", "t": "Detect", "m": "Recognize that a change or problem exists.", "shaded": false}, {"l": "E", "t": "Estimate", "m": "Determine the need to respond.", "shaded": false}, {"l": "C", "t": "Choose", "m": "Select a desirable outcome.", "shaded": false}, {"l": "I", "t": "Identify", "m": "Identify actions that could achieve that outcome.", "shaded": false}, {"l": "D", "t": "Do", "m": "Carry out the selected action.", "shaded": false}, {"l": "E", "t": "Evaluate", "m": "Check whether the action worked and reassess if needed.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-47", "task": "F", "title": "Identify Hazards: PAVE", "acr": "PAVE", "items": [{"l": "P", "t": "Pilot", "m": "Consider personal readiness, qualifications, and proficiency.", "shaded": false}, {"l": "A", "t": "Aircraft", "m": "Consider the aircraft’s condition, equipment, and suitability.", "shaded": false}, {"l": "V", "t": "Environment", "m": "Consider weather, terrain, airspace, airports, and other operating conditions.", "shaded": false}, {"l": "E", "t": "External Pressures", "m": "Identify demands or expectations that might distort the decision.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-48", "task": "F", "title": "Identify Hazards: IMSAFE", "acr": "IMSAFE", "items": [{"l": "I", "t": "Illness", "m": "Consider how illness affects personal readiness.", "shaded": false}, {"l": "M", "t": "Medication", "m": "Consider whether medication or its effects impair readiness.", "shaded": false}, {"l": "S", "t": "Stress", "m": "Consider the effect of current stress on attention and performance.", "shaded": false}, {"l": "A", "t": "Alcohol", "m": "Consider alcohol and its effects on fitness.", "shaded": false}, {"l": "F", "t": "Fatigue", "m": "Consider whether tiredness limits alertness or performance.", "shaded": false}, {"l": "E", "t": "Emotion/Eating", "m": "Consider emotional state and basic needs such as adequate food.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-49", "task": "F", "title": "Identify Hazards: Five-P Check", "acr": "5 P’s", "items": [{"l": "P", "t": "Plan", "m": "Review the route, weather, fuel plan, timing, and other planning information.", "shaded": false}, {"l": "P", "t": "Plane", "m": "Review aircraft condition, capabilities, equipment, and relevant limitations.", "shaded": false}, {"l": "P", "t": "Pilot", "m": "Review the pilot’s readiness and workload.", "shaded": false}, {"l": "P", "t": "Passengers", "m": "Consider passenger needs, understanding, and possible pressures.", "shaded": false}, {"l": "P", "t": "Programming", "m": "Plan how and when to manage avionics and other programmed systems.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-50", "task": "F", "title": "Assess Risk: CARE", "acr": "CARE", "items": [{"l": "C", "t": "Consequences", "m": "Consider the possible results and costs of a decision.", "shaded": false}, {"l": "A", "t": "Alternatives", "m": "Identify other available courses of action.", "shaded": false}, {"l": "R", "t": "Reality", "m": "Assess the actual conditions and capabilities rather than the desired picture.", "shaded": false}, {"l": "E", "t": "External Factors", "m": "Recognize influences outside the immediate task that can affect judgment.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-51", "task": "F", "title": "Assess Risk: FRAT", "acr": "FRAT", "items": [{"l": "F", "t": "Flight", "m": "The intended flight is the situation being evaluated.", "shaded": false}, {"l": "R", "t": "Risk", "m": "The assessment considers exposure to possible harm or loss.", "shaded": false}, {"l": "A", "t": "Assessment", "m": "Identify and evaluate the relevant risk factors.", "shaded": false}, {"l": "T", "t": "Tool", "m": "Use a structured aid to support judgment; the tool does not remove the need to think.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-52", "task": "F", "title": "Mitigate Risk", "acr": "TEAM", "items": [{"l": "T", "t": "Transfer", "m": "Shift an activity or part of the exposure to a more appropriate person or arrangement; accountability is not simply discarded.", "shaded": false}, {"l": "E", "t": "Eliminate", "m": "Remove the hazard or exposure, for example by not undertaking the activity.", "shaded": false}, {"l": "A", "t": "Accept", "m": "Deliberately decide to proceed with the understood remaining risk.", "shaded": false}, {"l": "M", "t": "Mitigate", "m": "Reduce the likelihood or severity of harm.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-53", "task": "F", "title": "Likelihood of Event", "acr": "PORI", "items": [{"l": "P", "t": "Probable", "m": "The event is expected to occur or is comparatively likely.", "shaded": false}, {"l": "O", "t": "Occasional", "m": "The event may occur sometimes.", "shaded": false}, {"l": "R", "t": "Remote", "m": "The event is unlikely but still possible.", "shaded": false}, {"l": "I", "t": "Improbable", "m": "The event is very unlikely.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-54", "task": "F", "title": "Assessing Risk / Severity", "acr": "CCMN", "items": [{"l": "C", "t": "Catastrophic", "m": "The most severe category of consequences.", "shaded": false}, {"l": "C", "t": "Critical", "m": "A very serious level of harm or loss.", "shaded": false}, {"l": "M", "t": "Marginal", "m": "A more limited but meaningful level of harm or loss.", "shaded": false}, {"l": "N", "t": "Negligible", "m": "A minimal level of harm or loss.", "shaded": false}], "note": "", "aih": null}, {"id": "foi-55", "task": "F", "title": "Hazardous Attitudes", "acr": "AMIIR", "items": [{"l": "A", "t": "Anti-authority", "m": "Resisting rules or direction: counter with respect for rules and their purpose.", "shaded": false}, {"l": "M", "t": "Macho", "m": "Trying to prove oneself by taking chances: counter with recognition that unnecessary risk proves nothing useful.", "shaded": false}, {"l": "I", "t": "Invulnerability", "m": "Believing bad outcomes happen only to other people: counter with “It could happen to me.”", "shaded": false}, {"l": "I", "t": "Impulsivity", "m": "Acting without thinking: counter with “Not so fast—think.”", "shaded": false}, {"l": "R", "t": "Resignation", "m": "Giving up on influencing the outcome: counter with “I can make a difference.”", "shaded": false}], "note": "", "aih": null}], "z2hSentence": "Real Pilots eXplore Bravo, Then Pass Checkrides Frequently, Earning Ratings, Homework & More", "z2h": [{"l": "R", "w": "Real", "t": "Ride (before the practical test)", "rows": [{"a": "A.1", "r": "14 CFR 61.39(a)(6)(i) and (ii)", "d": "Prerequisites for the practical test (the ride)"}, {"a": "A.2", "r": "14 CFR 61.39(a)(6)(iii)", "d": "Review of deficiencies on the knowledge test"}]}, {"l": "P", "w": "Pilots", "t": "Pre-solo", "rows": [{"a": "A.3", "r": "14 CFR 61.87(b)", "d": "Pre-solo written (knowledge test)"}, {"a": "A.4", "r": "14 CFR 61.87(c)(1) and (2)", "d": "Pre-solo flight training"}, {"a": "A.5", "r": "14 CFR 61.87(o)", "d": "Night solo — 90 days from last night training"}, {"a": "A.6", "r": "14 CFR 61.87(n)", "d": "Initial solo (first 90-day period)"}, {"a": "A.7", "r": "14 CFR 61.87(p)", "d": "Recurring solo (each additional 90-day period)"}]}, {"l": "X", "w": "eXplore", "t": "Solo trips and cross-country", "rows": [{"a": "A.8", "r": "14 CFR 61.93(b)(1)", "d": "Solo TOLs at another airport within 25 NM"}, {"a": "A.9", "r": "14 CFR 61.93(c)(1) and (2)", "d": "Solo XC — category and make/model"}, {"a": "A.10", "r": "14 CFR 61.93(c)(3)", "d": "Each solo XC — duty desk"}, {"a": "A.11", "r": "14 CFR 61.93(b)(2)", "d": "Repeated solo XC not more than 50 NM"}]}, {"l": "B", "w": "Bravo", "t": "Bravo airspace", "rows": [{"a": "A.12", "r": "14 CFR 61.95(a)", "d": "Solo flight in Class B airspace"}, {"a": "A.13", "r": "14 CFR 61.95(b) and 91.131(b)(1)", "d": "Solo to, from, or at a Class B airport"}]}, {"l": "T", "w": "Then", "t": "TSA citizenship proof", "rows": [{"a": "A.14", "r": "49 CFR 1552.7(a) and 1552.15(c)", "d": "U.S. citizenship (passport, or birth certificate & photo ID). Keep copies or the endorsement for 5 years (1552.15(e))."}]}, {"l": "P", "w": "Pass", "t": "Private", "rows": [{"a": "A.36", "r": "14 CFR 61.35(a)(1), 61.103(d), and 61.105", "d": "Private knowledge test"}, {"a": "A.37", "r": "14 CFR 61.103(f), 61.107(b), and 61.109", "d": "Private practical test (plus A.1, and A.2 if required)"}]}, {"l": "C", "w": "Checkrides", "t": "Commercial", "rows": [{"a": "A.38", "r": "14 CFR 61.35(a)(1), 61.123(c), and 61.125", "d": "Commercial knowledge test"}, {"a": "A.39", "r": "14 CFR 61.123(e), 61.127, and 61.129", "d": "Commercial practical test (plus A.1, and A.2 if required)"}]}, {"l": "F", "w": "Frequently", "t": "Flight review and WINGS", "rows": [{"a": "A.69", "r": "14 CFR 61.56(a) and (c)", "d": "Flight review complete"}, {"a": "A.70", "r": "14 CFR 61.56(e)", "d": "WINGS phase complete"}]}, {"l": "E", "w": "Earning", "t": "Endorsements", "rows": [{"a": "A.72", "r": "14 CFR 61.31(e)", "d": "Complex airplane — to act as PIC"}, {"a": "A.73", "r": "14 CFR 61.31(f)", "d": "High-performance airplane — to act as PIC"}, {"a": "A.74", "r": "14 CFR 61.31(g)", "d": "High-altitude pressurized aircraft — to act as PIC"}, {"a": "A.75", "r": "14 CFR 61.31(i)", "d": "Tailwheel airplane — to act as PIC"}, {"a": "A.76", "r": "14 CFR 61.31(d)(2)", "d": "Solo in a different category/class (no rating held)"}]}, {"l": "R", "w": "Ratings", "t": "Retest and additional rating", "rows": [{"a": "A.77", "r": "14 CFR 61.49", "d": "Retest after failing a knowledge or practical test"}, {"a": "A.78", "r": "14 CFR 61.63(b) or (c)", "d": "Additional category/class rating (other than ATP)"}]}, {"l": "H", "w": "Homework", "t": "Home study", "rows": [{"a": "A.86", "r": "14 CFR 61.35(a)(1)", "d": "Home study for the airman knowledge test (AKT)"}]}, {"l": "M", "w": "More", "t": "Miscellaneous", "rows": [{"a": "—", "r": "14 CFR 61.23 → 61.3", "d": "Medical — 61.23 (requirement and duration); 61.3 (includes medical)"}, {"a": "—", "r": "14 CFR 61.83–61.85", "d": "IACRA — 61.83 eligibility; 61.85 (Form 8710-1)"}]}], "timeline": [{"n": 1, "t": "Get ready", "d": "TSA check, student certificate, medical"}, {"n": 2, "t": "First solo", "d": "Fly alone near home airport (16+)"}, {"n": 3, "t": "Solo trips", "d": "Fly alone to other airports"}, {"n": 4, "t": "Private Pilot", "d": "Fly friends for fun (17+)"}, {"n": 5, "t": "Commercial Pilot", "d": "Can get paid to fly (18+)"}, {"n": 6, "t": "Flight Instructor", "d": "Teach others to fly (CFI)"}], "actions": [{"n": 1, "t": "TSA: verify U.S. citizenship (A.14)"}, {"n": 2, "t": "IACRA application for student pilot certificate"}, {"n": 3, "t": "Medical certificate"}, {"n": 4, "t": "A.3 Pre-solo aeronautical knowledge"}, {"n": 5, "t": "A.4 Pre-solo flight training"}, {"n": 6, "t": "A.6 Solo flight (first 90-calendar-day period)"}, {"n": 7, "t": "A.7 Solo flight (each additional 90-calendar-day period)"}, {"n": 8, "t": "A.9 Solo cross-country flight training"}, {"n": 9, "t": "A.10 Solo cross-country flight (each flight)"}], "board": [{"k": "T", "h": "T", "rows": [{"r": "1552.7A", "l": "Proof of citizenship", "sr": "1552 point 7 paragraph a"}, {"r": "1552.15", "l": "Sign records", "n": "The reg is 49 CFR 1552.15, “Recordkeeping.” Its paragraph (c) covers the records (copies, or the endorsement) showing U.S. citizenship was verified under 1552.7(a); records are kept 5 years, 1552.15(e). The board writes no paragraph letter.", "sr": "1552 point 15", "sl": "sign records"}]}, {"k": "I", "h": "I", "rows": [{"r": "Iacca 61.83, 61.85", "l": "Eligibility", "n": "61.83 is “Eligibility requirements for student pilots,” but 61.85 is “Application,” not eligibility. “Iacca” is how IACRA is written on the board.", "sr": "IACRA, 61 point 83, 61 point 85"}]}, {"k": "M", "h": "M", "rows": [{"r": "61.23", "l": "medical"}]}, {"k": "presolo", "h": "Pre-solo", "rows": [{"r": "61.87(b)", "l": "Pre solo knowledge"}, {"r": "61.87(c)", "l": "Training Per(D)", "n": "“Per(D)” fits the reg: 61.87(d) lists the maneuvers and procedures for pre-solo flight training, and 61.87(c) requires that training and demonstrated proficiency before solo.", "sl": "training per d"}, {"r": "61.87(o)", "l": "Night Endorsement"}, {"r": "61.87(n)", "l": "Initial Solo (90 days)"}, {"r": "61.87(p)", "l": "Proceeding (90 days)", "n": "AC 61-65K A.7 and your memory guide call 61.87(p) the solo endorsement for each additional 90-day period: the endorsement is updated every 90 days thereafter. 61.87(p) itself is headed “Limitations on flight instructors authorizing solo flight.”"}]}, {"k": "xc", "h": "Solo XC", "rows": [{"r": "61.93(b)(2)", "l": "Tols less than 25nm", "n": "The reg puts solo takeoffs and landings at another airport within 25 NM in 61.93(b)(1) (AC 61-65K A.8). 61.93(b)(2) is the repeated solo cross-country route within 50 NM, which is the last line of this group."}, {"r": "61.93(c)(1,2)", "l": "Cat/class / more than 50nm", "n": "61.93(c)(1) is the solo cross-country endorsement for the category, and (c)(2) is for the make and model (AC 61-65K A.9), so “Cat/class” reads closer to “category and make/model.”", "sr": "61 point 93 paragraph c 1 and 2", "sl": "cat, class, more than 50 nautical miles"}, {"r": "61.93(c)(3)", "l": "Each XC flight", "n": "61.93(c)(3) is the endorsement for each solo cross-country flight, made after the instructor reviews that flight’s planning (AC 61-65K A.10)."}, {"r": "61.93(b)(2)", "l": "less than 50NM"}]}, {"k": "par", "h": "PAR", "rows": [{"r": "61.35(A)(1)", "l": "Hame Study", "sl": "home study"}, {"r": "61.103(D)", "l": "Eligibility"}, {"r": "61.105", "l": "Knowledge"}]}, {"k": "ppl", "h": "PPL", "rows": [{"r": "61.103(F)", "l": "Eligibility"}, {"r": "61.107(B)", "l": "Proficiency"}, {"r": "61.109", "l": "Experience"}]}, {"k": "cax", "h": "CAX", "rows": [{"r": "61.35(A)(1)", "l": "Home Study"}, {"r": "61.123(C)", "l": "Eligibility"}, {"r": "61.125", "l": "Aeronautical Knowledge"}]}, {"k": "cpl", "h": "CPL", "rows": [{"r": "61.123(E)", "l": "Eligibility"}, {"r": "61.127", "l": "Flight Proficiency"}, {"r": "61.129", "l": "Aeronautical Experience"}]}, {"k": "ride", "h": "Flight review · 61.39", "rows": [{"r": "61.56", "l": "Flight Review"}, {"r": "(a)(6)(i)(ii) 61.39", "l": "Prerequisite", "n": "On the board the paragraph letters are written in front of the section number. In regulation form this is 61.39(a)(6)(i) and (ii), prerequisites for practical tests (AC 61-65K A.1).", "sr": "paragraph a 6, i and double i, 61 point 39"}, {"r": "iii 61.39", "l": "Review Deficiency", "n": "On the board only “iii” is written in front of 61.39. In regulation form this is 61.39(a)(6)(iii), the review of knowledge-test deficiencies (AC 61-65K A.2).", "sr": "triple i, 61 point 39"}]}, {"k": "addons", "h": "Add-ons", "rows": [{"r": "61.31(E)", "l": "Complex"}, {"r": "61.31(F)", "l": "High performance"}, {"r": "61.31(G)", "l": "High Altitude"}, {"r": "61.31(I)", "l": "Tail wheel"}, {"r": "61.31(D)(2)", "l": "Solo class/cat"}]}], "boardNote": "Transcribed from your CFI’s whiteboard as written, including its handwriting and capitalization. Small notes show where the regulation or AC 61-65K words it differently; the board version stays as the answer."};</script>
 <script>
 const D = DATA;
@@ -372,27 +391,68 @@ function boardRefHTML(){
 loadP();
 render();
 </script>
-<script>/* ---------- Drive mode (hands-free, no microphone, ungraded) ----------
-   Flow per cue: speak the cue -> thinking pause (5-20 s, default 9) -> speak the full answer, one line per utterance -> next cue.
-   Speech and timers stay in step: if an utterance errors, or neither starts nor ends within its watchdog time, Drive pauses
-   and shows "Tap to resume" instead of moving on silently. */
+<script>/* ---------- Drive mode (hands-free, no microphone, ungraded, pre-recorded Andrew voice + word tracking) ----------
+   Flow per cue: play the cue clip -> thinking pause (5-20 s, default 9) -> play the answer clips (one line/chunk each) -> next cue.
+   Audio: one reused <audio> element plays audio/<clip>.mp3; audio/<clip>.json holds the word timings; audio/index.json maps each prompt to its clips.
+   If a clip's MP3 fails to load, that clip is spoken with speechSynthesis instead.
+   Audio and timers stay in step: if a clip errors, stalls, never starts, or runs past its length, Drive pauses and shows "Tap to resume". */
 const canSpeak = 'speechSynthesis' in window;
 let DV = null, wake = null, driveScope = 'all', driveMock = false;
+const AUDIO_BASE = new URL('audio/', document.baseURI).href;
+let AU = null, audioUnlocked = false, AUDIO_INDEX = null, indexPromise = null;
+const CLIP_CACHE = {};
+const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+
+function audioEl(){
+  if (AU) return AU;
+  AU = new Audio();
+  AU.preload = 'auto';
+  AU.setAttribute('playsinline', '');
+  AU.setAttribute('webkit-playsinline', '');
+  return AU;
+}
+/* iOS only allows audio to start from a tap. Call this inside the Start / Resume tap: it plays a silent clip on the shared element. */
+function unlockAudio(){
+  const a = audioEl();
+  if (audioUnlocked) return;
+  audioUnlocked = true;            // only ever once, from the Start tap
+  if (DV && DV.state === 'run') return;   // never replace a loaded clip (Resume tap)
+  try {
+    a.src = SILENT;
+    const p = a.play();
+    if (p && p.then) p.then(() => { audioUnlocked = true; }).catch(() => {});
+    else audioUnlocked = true;
+  } catch(e){}
+  loadIndex();
+}
+function loadIndex(){
+  if (!indexPromise) indexPromise = fetch(AUDIO_BASE + 'index.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => { AUDIO_INDEX = j; return j; }).catch(() => { indexPromise = null; return null; });
+  return indexPromise;
+}
+function loadClip(id){
+  if (CLIP_CACHE[id]) return Promise.resolve(CLIP_CACHE[id]);
+  return fetch(AUDIO_BASE + id + '.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => { CLIP_CACHE[id] = j; return j; }).catch(() => null);
+}
 
 function openDrive(){
   $('#drive').hidden = false;
   document.body.classList.add('drive-open');
-  DV = {state:'setup', q:[], pos:0, paused:false, run:0, phase:'', count:null, stalled:false, stallMsg:'', cur:null, waiters:[]};
+  DV = {state:'setup', q:[], pos:0, paused:false, run:0, phase:'', count:null, stalled:false, stallMsg:'', cur:null,
+        lyr:null, lyrPhase:'', ansClips:[], ansDone:-1, cueClip:null};
+  loadIndex();
   driveUI(); driveButtons();
 }
-function closeDrive(){ stopDrive(); $('#drive').hidden = true; document.body.classList.remove('drive-open'); render(); }
+function closeDrive(){ stopDrive(); $('#drive').hidden = true; document.body.classList.remove('drive-open'); clearMedia(); render(); }
 function stopDrive(){
   if (!DV) return;
   DV.run++; DV.paused = false; DV.stalled = false;
+  stopAudio();
   cancelSpeech();
-  DV.waiters.splice(0).forEach(w => w(false));
   releaseWake();
 }
+function stopAudio(){ if (!AU) return; try { AU.pause(); } catch(e){} }
 function cancelSpeech(){ if (!canSpeak) return; try { speechSynthesis.cancel(); } catch(e){} }
 async function keepAwake(){ try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); } } catch(e){} }
 function releaseWake(){ try { wake && wake.release(); } catch(e){} wake = null; }
@@ -401,7 +461,8 @@ function releaseWake(){ try { wake && wake.release(); } catch(e){} wake = null; 
 function driveAutoPause(msg){
   if (!DV || $('#drive').hidden || DV.state !== 'run' || DV.paused) return;
   DV.paused = true; DV.stalled = true; DV.stallMsg = msg;
-  cancelSpeech();
+  stopAudio(); cancelSpeech();
+  if (DV.cur && DV.cur.hold) DV.cur.hold();
   driveUI(); driveButtons();
 }
 document.addEventListener('visibilitychange', () => {
@@ -413,7 +474,172 @@ window.addEventListener('pagehide', () => driveAutoPause('Drive paused while the
 function pauseSecs(){ let v = 9; try { v = +localStorage.getItem(KEY+'-pause') || 9; } catch(e){} return Math.min(20, Math.max(5, v)); }
 function setPause(d){ const v = Math.min(20, Math.max(5, pauseSecs() + d)); try { localStorage.setItem(KEY+'-pause', v); } catch(e){} const el = $('#dPauseLen'); if (el) el.textContent = v + ' s'; }
 
-/* Resolves 'ok' | 'error' | 'timeout' | 'cancel'. Never hangs: a watchdog ends it if onend/onerror never fire. */
+/* ---------- Media Session (lock screen / alongside navigation) ---------- */
+function setMedia(title){
+  if (!('mediaSession' in navigator)) return;
+  try {
+    const icon = new URL('icon-512.png', document.baseURI).href;
+    navigator.mediaSession.metadata = new MediaMetadata({title: title || 'Drive mode', artist: 'FOI & Endorsements · Drive mode', album: 'CFI Toolkit',
+      artwork: [{src: icon, sizes: '512x512', type: 'image/png'}]});
+  } catch(e){}
+}
+function mediaState(s){ try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = s; } catch(e){} }
+function clearMedia(){ try { if ('mediaSession' in navigator) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; } } catch(e){} }
+if ('mediaSession' in navigator) {
+  const set = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch(e){} };
+  set('play', () => { if (DV && !$('#drive').hidden && DV.state === 'run' && DV.paused) driveToggle(); });
+  set('pause', () => { if (DV && !$('#drive').hidden && DV.state === 'run' && !DV.paused) driveToggle(); });
+}
+
+/* ---------- word tracking (same idea as the maneuvers lyrics strip) ---------- */
+const LAG = 0.1;   // edge-tts word offsets lead the audible onset by about 0.1 s
+function lyrSetClip(id, data, fallbackText){
+  if (!DV) return;
+  DV.lyr = {id, data, words: [], active: -1, fallbackText};
+  DV.lyrPhase = DV.phase;
+  renderLyrics();
+}
+function renderLyrics(){
+  const box = $('#dLyr'); if (!box || !DV) return;
+  const L = DV.lyr;
+  if (!L) { box.innerHTML = ''; return; }
+  if (!L.data) { box.innerHTML = '<p class="dl k-line">' + esc(L.fallbackText || '') + '</p>'; L.words = []; return; }
+  let h = '';
+  const words = [];
+  L.data.lines.forEach(ln => {
+    h += '<p class="dl k-' + ln.k + '">';
+    ln.w.forEach((w, i) => {
+      h += '<span class="w" data-i="' + words.length + '" data-t="' + w[1] + '">' + esc(w[0]) + '</span>' + (i < ln.w.length - 1 ? ' ' : '');
+      words.push(w[1]);
+    });
+    h += '</p>';
+  });
+  box.innerHTML = h;
+  L.words = words; L.active = -1;
+  L.spans = Array.from(box.querySelectorAll('.w'));
+}
+function lyrFind(starts, t){
+  let lo = 0, hi = starts.length - 1, r = -1;
+  while (lo <= hi) { const mid = (lo + hi) >> 1; if (starts[mid] <= t) { r = mid; lo = mid + 1; } else hi = mid - 1; }
+  return r;
+}
+function lyrTick(t, force){
+  const L = DV && DV.lyr; if (!L || !L.spans || !L.spans.length) return;
+  const idx = lyrFind(L.words, t - LAG);
+  if (idx !== L.active) {
+    const sp = L.spans;
+    if (idx > L.active) { for (let i = Math.max(L.active, 0); i < idx; i++) { sp[i].classList.add('r'); sp[i].classList.remove('cur'); } }
+    else { for (let i = idx + 1; i <= L.active; i++) { sp[i].classList.remove('r'); sp[i].classList.remove('cur'); } }
+    if (L.active >= 0 && sp[L.active]) sp[L.active].classList.remove('cur');
+    if (idx >= 0) { sp[idx].classList.remove('r'); sp[idx].classList.add('cur'); }
+    L.active = idx;
+    if (idx >= 0) lyrScroll(sp[idx], force);
+  }
+}
+function lyrScroll(el, force){
+  const body = $('#dBody'); if (!body || !el) return;
+  const b = body.getBoundingClientRect(), r = el.getBoundingClientRect();
+  if (!force && r.top >= b.top + b.height * 0.10 && r.bottom <= b.top + b.height * 0.70) return;
+  const top = body.scrollTop + (r.top - b.top) - b.height * 0.35;
+  try { body.scrollTo({top: Math.max(0, top), behavior: force ? 'auto' : 'smooth'}); } catch(e) { body.scrollTop = Math.max(0, top); }
+}
+function lyrAllRead(){ const L = DV && DV.lyr; if (L && L.spans) L.spans.forEach(s => { s.classList.remove('cur'); s.classList.add('r'); }); }
+
+/* ---------- playing one clip ----------
+   Resolves 'ok' | 'error' | 'timeout' | 'cancel' | 'missing'. Pauses in place (Pause keeps the position); a stall/error pauses Drive. */
+function playClip(id, fallbackText, run, label){
+  return new Promise(async res => {
+    if (!DV || run !== DV.run) return res('cancel');
+    const data = id ? await loadClip(id) : null;
+    if (!DV || run !== DV.run) return res('cancel');
+    if (!id) return res('missing');
+    const a = audioEl();
+    let done = false, started = false, failed = false, timer = null, raf = 0, pausedByUs = false;
+    let lastT = -1, lastMove = Date.now(), pausedMs = 0, pausedAt = 0;
+    const t0 = Date.now();
+    const dur = data && data.dur ? data.dur : 0;
+    const cur = {
+      kind: 'audio',
+      cancel(){ if (done) return; cleanup(); fin('cancel'); },
+      hold(){ /* paused by Drive: keep position */ pausedByUs = true; },
+      resume(){
+        if (done) return;
+        pausedByUs = false;
+        if (failed) { restart(); return; }
+        const p = a.play(); if (p && p.catch) p.catch(err => { if (err && err.name === 'NotAllowedError') fail('blocked'); });
+      },
+      restartFromPause: false
+    };
+    const onEnded = () => { if (!done) { lyrAllRead(); cleanup(); fin('ok'); } };
+    const onError = () => { if (!done && !failed) { failed = true; cleanup(true); fin('missing'); } };   // file failed -> fallback
+    const onPlaying = () => { started = true; lastMove = Date.now(); mediaState('playing'); };
+    const onPause = () => {
+      if (done) return;
+      if (DV && DV.paused) return;             // our own pause
+      if (a.ended) return;
+      // paused by something else (navigation voice prompt, headset, lock screen): hold and ask for a tap
+      fail('interrupted');
+    };
+    const onStalled = () => { /* watchdog below decides if it is really stuck */ };
+    function fail(why){
+      if (done || failed) return;
+      failed = true; pausedByUs = true;
+      try { a.pause(); } catch(e){}
+      if (!DV || run !== DV.run) { cleanup(); return fin('cancel'); }
+      DV.paused = true; DV.stalled = true;
+      DV.stallMsg = why === 'error' ? 'The audio had an error.' : why === 'blocked' ? 'Tap to start the audio.' : 'The audio stopped or didn’t start.';
+      cur.restartFromPause = why !== 'interrupted' ? false : false;
+      driveUI(); driveButtons(); mediaState('paused');
+    }
+    function restart(){ failed = false; try { a.currentTime = 0; } catch(e){} const p = a.play(); if (p && p.catch) p.catch(() => {}); lastMove = Date.now(); }
+    function fin(st){ if (done) return; done = true; res(st); }
+    function cleanup(keepSrc){
+      clearTimeout(timer); if (raf) cancelAnimationFrame(raf); raf = 0;
+      a.removeEventListener('ended', onEnded); a.removeEventListener('error', onError); a.removeEventListener('playing', onPlaying);
+      a.removeEventListener('pause', onPause); a.removeEventListener('stalled', onStalled);
+      if (DV && DV.cur === cur) DV.cur = null;
+      if (!keepSrc) { try { a.pause(); } catch(e){} }
+    }
+    function loop(){ if (done) return; if (!a.paused) lyrTick(a.currentTime, false); raf = requestAnimationFrame(loop); }
+    function watch(){
+      if (done) return;
+      if (!DV || run !== DV.run) { cleanup(); return fin('cancel'); }
+      if (failed) { timer = setTimeout(watch, 250); return; }
+      if (DV.paused) { pausedAt = pausedAt || Date.now(); timer = setTimeout(watch, 200); return; }
+      if (pausedAt) { pausedMs += Date.now() - pausedAt; pausedAt = 0; lastMove = Date.now(); }
+      const now = Date.now();
+      if (a.currentTime !== lastT) { lastT = a.currentTime; lastMove = now; if (a.currentTime > 0) started = true; }
+      const el = now - t0 - pausedMs;
+      const limit = (dur ? dur * 1000 : 20000) + 8000;
+      if ((!started && now - lastMove > 8000) || (started && !a.paused && now - lastMove > 6000) || el > limit) {
+        fail('timeout'); timer = setTimeout(watch, 250); return;
+      }
+      timer = setTimeout(watch, 250);
+    }
+    // wait until Drive is not paused before starting (e.g. paused during the fetch)
+    while (DV && run === DV.run && DV.paused) await new Promise(r => setTimeout(r, 150));
+    if (!DV || run !== DV.run) return res('cancel');
+    DV.cur = cur;
+    lyrSetClip(id, data, fallbackText);
+    setMedia(label);
+    a.addEventListener('ended', onEnded); a.addEventListener('error', onError); a.addEventListener('playing', onPlaying);
+    a.addEventListener('pause', onPause); a.addEventListener('stalled', onStalled);
+    try { a.pause(); } catch(e){}
+    a.src = AUDIO_BASE + id + '.mp3';
+    try { a.currentTime = 0; } catch(e){}
+    const p = a.play();
+    if (p && p.catch) p.catch(err => {
+      if (done) return;
+      if (err && err.name === 'NotAllowedError') fail('blocked');
+      else if (err && err.name === 'AbortError') { /* replaced by a newer clip */ }
+      else fail('error');
+    });
+    raf = requestAnimationFrame(loop);
+    timer = setTimeout(watch, 250);
+  });
+}
+
+/* speechSynthesis fallback (only if a clip file fails to load). Same watchdog idea as before. */
 function speakOne(text, run){
   return new Promise(res => {
     if (!canSpeak) return res('nospeech');
@@ -424,27 +650,25 @@ function speakOne(text, run){
     u.lang = 'en-US'; u.rate = 0.95;
     let done = false, started = false, timer = null;
     const fin = st => { if (done) return; done = true; clearTimeout(timer); if (DV && DV.cur === cur) DV.cur = null; res(st); };
-    const cur = {cancel: () => fin('cancel'), pausedAt: 0, pausedMs: 0};
+    const cur = {kind:'tts', cancel: () => fin('cancel'), hold(){}, resume(){}};
     DV.cur = cur;
     u.onstart = () => { started = true; };
     u.onend = () => fin('ok');
     u.onerror = e => { const er = e && e.error; fin(er === 'interrupted' || er === 'canceled' ? 'cancel' : 'error'); };
-    const limit = 6000 + text.length * 130;      // generous: slow voices still finish well inside this
-    const startLimit = 8000;                     // never started at all -> treat as stuck
-    const t0 = Date.now();
+    const limit = 6000 + text.length * 130, startLimit = 8000;
+    const t0 = Date.now(); let pausedAt = 0, pausedMs = 0;
     (function watch(){
       if (done) return;
       if (!DV || run !== DV.run) return fin('cancel');
-      if (DV.paused) { cur.pausedAt = cur.pausedAt || Date.now(); timer = setTimeout(watch, 200); return; }
-      if (cur.pausedAt) { cur.pausedMs += Date.now() - cur.pausedAt; cur.pausedAt = 0; }
-      const el = Date.now() - t0 - cur.pausedMs;
+      if (DV.paused) { pausedAt = pausedAt || Date.now(); timer = setTimeout(watch, 200); return; }
+      if (pausedAt) { pausedMs += Date.now() - pausedAt; pausedAt = 0; }
+      const el = Date.now() - t0 - pausedMs;
       if (el > limit || (!started && el > startLimit)) { cancelSpeech(); return fin('timeout'); }
       timer = setTimeout(watch, 250);
     })();
     try { speechSynthesis.speak(u); } catch(e) { fin('error'); }
   });
 }
-/* Wait while paused. Resolves false if the run was cancelled. */
 function whilePaused(run){
   return new Promise(res => {
     (function tick(){
@@ -466,20 +690,32 @@ function wait(ms, run){
     })();
   });
 }
-/* Speak a list of chunks in order. Returns true if all spoke (or speech isn't available), false if cancelled,
-   or 'stall' if speech failed (Drive is then paused with Tap to resume; on resume the failed chunk is spoken again). */
-async function speakAll(chunks, run){
-  for (let i = 0; i < chunks.length; i++) {
+function stallDrive(msg){
+  if (!DV) return;
+  DV.paused = true; DV.stalled = true; DV.stallMsg = msg;
+  driveUI(); driveButtons();
+}
+
+/* Play a list of clips in order: [{id, text}]. Returns true when all played, false if the run was cancelled. */
+async function playAll(clips, run, label){
+  for (let i = 0; i < clips.length; i++) {
+    if (clips[i].ansIndex != null) { DV.ansDone = clips[i].ansIndex; driveUI(); }
+    let tries = 0;
     while (true) {
       if (!(await whilePaused(run))) return false;
-      const st = await speakOne(chunks[i], run);
-      if (st === 'cancel') { if (!DV || run !== DV.run) return false; continue; }   // cancelled by Pause: wait, then say it again
+      let st = await playClip(clips[i].id, clips[i].text, run, label);
+      if (st === 'missing') {
+        // MP3 failed to load: fall back to the device voice for this clip
+        DV.lyr = {id: null, data: null, words: [], active: -1, fallbackText: clips[i].text}; renderLyrics();
+        st = await speakOne(clips[i].text, run);
+        if (st === 'nospeech') st = 'ok';
+      }
+      if (st === 'cancel') { if (!DV || run !== DV.run) return false; continue; }
       if (st === 'error' || st === 'timeout') {
         if (!DV || run !== DV.run) return false;
-        DV.paused = true; DV.stalled = true;
-        DV.stallMsg = st === 'timeout' ? 'The audio stopped or didn’t start.' : 'The audio had an error.';
-        driveUI(); driveButtons();
-        continue;                                                                   // loop waits for the tap, then retries this chunk
+        tries++;
+        stallDrive(st === 'timeout' ? 'The audio stopped or didn’t start.' : 'The audio had an error.');
+        continue;
       }
       break;
     }
@@ -488,14 +724,13 @@ async function speakAll(chunks, run){
 }
 
 const say = a => a.replace(/[^A-Za-z0-9]+/g,'').split('').join(' ').replace(/(\d) (?=\d)/g,'$1');
-/* whiteboard regs read as words: 61.87(b) -> 61 point 87 paragraph b */
 function regWords(x){
   if (x.sr) return x.sr;
   let r = String(x.k).replace(/\(([\w,]+)\)/, ' paragraph $1').replace(/\(([\w,]+)\)/g, ' $1').replace(/(\d)\.(\d+)([A-Za-z])\b/, '$1 point $2 paragraph $3').replace(/(\d)\.(\d+)/g, '$1 point $2');
   return r.replace(/paragraph ([A-Z])\b/g, (m,c) => 'paragraph ' + c.toLowerCase()).replace(/\s+/g,' ').trim();
 }
 const wbLabel = x => (x.sl || x.text).toLowerCase();
-/* Answer as short chunks: one line per utterance, so iOS doesn't cut off long answers. */
+/* Fallback texts (device voice), same as before. */
 function answerChunks(p){
   const a = answerOf(p).filter(x => !x.shaded);
   if (p.kind === 'tasklist') return ['The answer:'].concat(a.map(x => say(x.k) + ', ' + x.text + '.'));
@@ -513,53 +748,86 @@ function driveCueSpeech(p){
   if (p.kind === 'timeline' || p.kind === 'actions') return c.text + ' Say them in order.';
   return c.top.split(' · ').join('. ') + '. ' + c.text;
 }
+async function clipsFor(p){
+  const idx = AUDIO_INDEX || await loadIndex();
+  const e = idx && idx[p.id];
+  const ansText = answerChunks(p);
+  const cue = {id: e ? e.cue : null, text: driveCueSpeech(p)};
+  const ans = ansText.map((t, i) => ({id: e && e.ans[i] ? e.ans[i] : null, text: t, ansIndex: i}));
+  return {cue, ans};
+}
+function mediaLabel(p){
+  const c = cueOf(p);
+  return (driveMock === 'board' ? 'Whiteboard' : driveMock ? 'Mock' : 'Drive') + ' ' + (DV.pos + 1) + '/' + DV.q.length + ' · ' + (c.big && p.kind === 'letters' ? G[p.gid].title : c.top);
+}
 
 async function driveLoop(){
   const run = ++DV.run;
   keepAwake();
   while (DV && run === DV.run && DV.pos < DV.q.length) {
     const p = DV.q[DV.pos];
-    DV.phase = 'Cue'; driveUI();
-    if (!(await speakAll([driveCueSpeech(p)], run))) return;
+    const cl = await clipsFor(p);
+    if (!DV || run !== DV.run) return;
+    DV.ansClips = cl.ans; DV.ansDone = -1; DV.cueClip = cl.cue;
+    DV.phase = 'Cue'; DV.lyr = null; driveUI();
+    if (!(await playAll([cl.cue], run, mediaLabel(p)))) return;
     DV.phase = 'Your turn — say it to yourself'; DV.count = pauseSecs(); driveUI();
     const secs = pauseSecs();
     for (let s = secs; s > 0; s--) { DV.count = s; driveUI(); if (!(await wait(1000, run))) return; }
     DV.count = null;
     DV.phase = 'Correct answer'; driveUI();
-    if (!(await speakAll(answerChunks(p), run))) return;
+    if (!(await playAll(cl.ans, run, mediaLabel(p)))) return;
+    DV.ansDone = cl.ans.length;
     DV.pos++;
     if (!(await wait(700, run))) return;
   }
-  if (DV && run === DV.run) { DV.state = 'done'; DV.phase = 'Finished'; DV.paused = false; driveUI(); driveButtons(); releaseWake(); speakAll(['Finished.'], run); }
+  if (DV && run === DV.run) {
+    DV.state = 'done'; DV.phase = 'Finished'; DV.paused = false; driveUI(); driveButtons(); releaseWake();
+    playAll([{id: 'finished', text: 'Finished.'}], run, 'Finished');
+  }
 }
 
 function driveStart(mock){
+  unlockAudio();
   stopDrive();
   driveMock = mock;
   DV.state = 'run'; DV.q = mock === 'board' ? D.board.map(g => ({id:'wb:'+g.k, kind:'wb', bk:g.k, task:'Z', full:true})) : mock ? mockQueue() : practiceQueue(driveScope);
-  DV.pos = 0; DV.paused = false; DV.stalled = false;
+  DV.pos = 0; DV.paused = false; DV.stalled = false; DV.lyr = null;
   driveButtons();
   driveLoop();
 }
 function driveToggle(){
   if (!DV) return;
-  if (DV.state === 'setup') { driveStart(driveMock); return; }
+  if (DV.state === 'setup') { unlockAudio(); driveStart(driveMock); return; }
   if (DV.state === 'done') { DV.state = 'setup'; driveUI(); driveButtons(); return; }
   if (DV.paused) {
+    unlockAudio();
     DV.paused = false; DV.stalled = false; DV.stallMsg = '';
-    try { if (canSpeak && speechSynthesis.paused) speechSynthesis.resume(); } catch(e){}
+    const c = DV.cur;
+    if (c && c.kind === 'audio') c.resume();
+    driveUI(); driveButtons();
   } else {
     DV.paused = true;
-    cancelSpeech();                 // cancel, not pause(): iOS can get stuck paused. The current line is spoken again on resume.
-    if (DV.cur) DV.cur.cancel();
+    const c = DV.cur;
+    if (c && c.kind === 'audio') { c.hold(); stopAudio(); }
+    else { cancelSpeech(); if (c) c.cancel(); }     // fallback voice: the line is spoken again on resume
+    mediaState('paused');
   }
   driveUI(); driveButtons();
 }
 function driveRepeat(){
   if (!DV || DV.state !== 'run') return;
   const pos = DV.pos;
-  DV.run++; cancelSpeech(); if (DV.cur) DV.cur.cancel();
-  DV.paused = false; DV.stalled = false; DV.stallMsg = ''; DV.count = null;
+  DV.run++; stopAudio(); cancelSpeech(); if (DV.cur) DV.cur.cancel();
+  DV.paused = false; DV.stalled = false; DV.stallMsg = ''; DV.count = null; DV.lyr = null;
+  driveButtons();
+  DV.pos = pos; driveLoop();
+}
+function driveBack(){
+  if (!DV || DV.state !== 'run') return;
+  const pos = Math.max(0, DV.pos - 1);          // first item: just restart it
+  DV.run++; stopAudio(); cancelSpeech(); if (DV.cur) DV.cur.cancel();   // stops audio and cancels the thinking pause
+  DV.paused = false; DV.stalled = false; DV.stallMsg = ''; DV.count = null; DV.lyr = null;
   driveButtons();
   DV.pos = pos; driveLoop();
 }
@@ -574,7 +842,7 @@ function driveButtons(){
 function driveUI(){
   const box = $('#dBody'); if (!DV) return;
   if (DV.state === 'setup') {
-    box.innerHTML = '<div class="d-phase">Drive mode · hands-free</div><div class="d-cue">It speaks each cue, gives you time to answer out loud or to yourself, then says the full answer and moves on.</div>'
+    box.innerHTML = '<div class="d-phase">Drive mode · hands-free</div><div class="d-cue">It reads each cue, gives you time to answer out loud or to yourself, then reads the full answer and moves on.</div>'
       + '<p class="d-heard">No microphone is used. Keep the screen on and the app open.</p>'
       + '<div class="d-row"><span>Thinking pause</span><span><button onclick="setPause(-1)">−</button> <b id="dPauseLen">'+pauseSecs()+' s</b> <button onclick="setPause(1)">+</button></span></div>'
       + '<div class="d-row"><button style="flex:1" onclick="driveStart(false)">Start Drive</button></div>'
@@ -589,12 +857,25 @@ function driveUI(){
   }
   const p = DV.q[DV.pos]; const c = p ? cueOf(p) : {top:'', big:'', text:''};
   const showAns = DV.phase === 'Correct answer';
+  const lyr = DV.lyr;
   box.innerHTML = '<div class="d-top"><span>' + (driveMock === 'board' ? 'Whiteboard' : driveMock ? 'Mock' : 'Drive') + ' · ' + Math.min(DV.pos+1, DV.q.length) + ' / ' + DV.q.length + '</span><span>' + (DV.paused && !DV.stalled ? 'Paused' : '') + '</span></div>'
     + (DV.paused ? '<button class="d-resume" onclick="driveToggle()">' + (DV.stalled ? '⚠ ' + esc(DV.stallMsg) + '<br>' : '') + 'Tap to resume</button>' : '')
     + '<div class="d-phase">' + esc(DV.phase) + '</div>'
-    + '<div class="d-cue">' + esc(c.big || c.text) + '</div>' + (c.big ? '<p class="d-heard">' + esc(c.text) + '</p>' : '')
+    + '<div class="d-cue d-cue-sm">' + esc(c.top) + (c.big && p && p.kind !== 'wb' ? ' · ' + esc(c.big) : (c.big ? ' · ' + esc(c.big) : '')) + '</div>'
     + (DV.count != null && !DV.paused ? '<div class="d-count">' + DV.count + '</div>' : '')
-    + (showAns && p ? '<div class="d-res">' + answerOf(p).map(x => '<div><b>' + esc(x.k) + '</b> ' + esc(x.text) + '</div>').join('') + '</div>' : '');
+    + '<div class="d-lyr" id="dLyr" aria-live="off"></div>'
+    + (showAns && p ? '<div class="d-res">' + answerOf(p).map(x => '<div' + (x.shaded ? ' class="shaded"' : '') + '><b>' + esc(x.k) + '</b> ' + esc(x.text) + '</div>').join('') + '</div>' : '');
+  // show the current clip's words again and restore the highlight from the audio position
+  if (lyr) {
+    const belongs = DV.lyrPhase === DV.phase || (DV.phase.indexOf('Your turn') === 0 && DV.lyrPhase === 'Cue');
+    if (belongs) {
+      renderLyrics();
+      if (lyr.data) {
+        if (AU && DV.lyrPhase === DV.phase && !AU.ended) lyrTick(AU.currentTime, true);
+        else lyrAllRead();
+      }
+    }
+  }
 }
 </script>
 </body></html>
