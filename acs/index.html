@@ -1,127 +1,150 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#143028">
-  <meta name="description" content="ACS Reference: Area I FOI, Tasks A–F, annotated. Study hints on the ACS pages themselves.">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="CFI Toolkit">
-  <title>ACS Reference: Area I FOI, Tasks A–F, annotated</title>
-  <link rel="manifest" href="../manifest.webmanifest">
-  <link rel="apple-touch-icon" href="../icon-180.png">
-  <link rel="icon" type="image/png" href="../icon-192.png">
-  <link rel="stylesheet" href="../toolkit-home.css">
-  <style>
-    :root{
-      color-scheme:light;
-      --bg:#f4f0e6;
-      --paper:#fffdf8;
-      --ink:#1b140c;
-      --muted:#3d342b;
-      --line:#cfc3b2;
-      --green:#143028;
-      --green-ink:#f3f7f4;
-      --r:16px;
-      font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
-      font-size:18px;
-      line-height:1.45;
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#e9e9e9" id="tc">
+<title>ACS Reference: Area I FOI, Tasks A–E, annotated · FOI Acronyms</title>
+<link rel="preload" as="image" href="pages/acs-1.webp" type="image/webp">
+<link rel="preload" as="image" href="pages/acs-2.webp" type="image/webp">
+<link rel="preload" as="image" href="pages/acs-3.webp" type="image/webp">
+<link rel="preload" as="image" href="pages/acs-4.webp" type="image/webp">
+<link rel="preload" as="image" href="pages/acs-5.webp" type="image/webp">
+<link rel="preload" as="image" href="pages/acs-6.webp" type="image/webp">
+<style>
+:root{color-scheme:light;--bg:#f4f0e6;--paper:#fffdf8;--ink:#1b140c;--muted:#3d342b;--line:#cfc3b2;--green:#143028;--green-ink:#f3f7f4;--gold:#f6e8bd;--gold-ink:#4a3600;
+font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;font-size:20px;line-height:1.4;
+--top:calc(env(safe-area-inset-top,0px) + 64px);--bar:52px}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+a.cfi-home,a.cfi-home:visited{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:6px 12px 6px 10px;border:2px solid rgba(243,247,244,.8);border-radius:999px;background:#143028;color:#f3f7f4;font:700 15px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+#bar{position:fixed;z-index:50;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 60px);background:var(--green);color:var(--green-ink);display:flex;align-items:center;gap:10px;padding:env(safe-area-inset-top,0px) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px))}
+
+.jumps{display:flex;gap:6px;align-items:center;justify-content:center;flex:1 1 auto;min-width:0}
+.jumps .lbl{font:600 12px system-ui,-apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-right:2px}
+.jb{flex:0 1 46px;min-width:36px;height:42px;border-radius:10px;border:2px solid rgba(243,247,244,.55);background:transparent;color:var(--green-ink);font:800 18px system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.jb.on{background:var(--green-ink);color:var(--green);border-color:var(--green-ink)}
+.view{position:fixed;z-index:10;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+#acs{top:0;background:#e9e9e9}
+#ref{top:calc(env(safe-area-inset-top,0px) + 60px);background:var(--bg)}
+.view.off{visibility:hidden;pointer-events:none;z-index:5}
+.inner{width:min(820px,100%);margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 6px) 4px calc(12px + env(safe-area-inset-bottom))}
+#ref .inner{width:min(760px,calc(100% - 12px));padding:10px 0 calc(40px + env(safe-area-inset-bottom))}
+.pg{position:relative;margin:0 0 6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.pg img{display:block;width:100%;height:auto}
+.anchor{position:absolute;left:0;width:1px;height:1px}
+h2.area{margin:22px 0 10px;padding-bottom:4px;border-bottom:3px solid var(--green);font-size:1.3rem;line-height:1.2;scroll-margin-top:8px}
+h2.area:first-child{margin-top:4px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 14px;margin:0 0 14px}
+.ref h3{margin-top:4px;margin-bottom:0}
+.ref .acr{font:800 1.25rem system-ui,-apple-system,sans-serif;color:var(--green);letter-spacing:.05em}
+.ref dl{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:4px 8px;margin:8px 0 0}
+.ref dt{font-weight:800;color:var(--green)}
+.ref dd{margin:0}
+.ref dd small{display:block;color:var(--muted);font-size:.86rem}
+.note{margin:10px 0 0;padding:8px 10px;background:var(--gold);border-radius:10px;color:var(--gold-ink);font-size:.9rem}
+
+
+
+#toacs{flex:0 0 auto;min-height:44px;min-width:60px;padding:6px 14px;border-radius:999px;border:2px solid var(--green-ink);background:var(--green-ink);color:var(--green);font:800 16px/1.1 system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.mode-acs #bar{display:none}
+@media (max-width:480px){.jumps .lbl{display:none}a.cfi-home,a.cfi-home:visited{padding:6px 10px;font-size:14px}#bar{gap:6px}.jumps{gap:4px}}
+@media (max-width:350px){a.cfi-home .lbl-long{display:none}}
+</style></head>
+<body class="mode-acs">
+<nav id="bar" aria-label="FOI reference controls">
+  <a class="cfi-home" href="https://generalhype718.github.io/">⌂ <span class="lbl-long">Toolkit</span></a>
+  <div class="jumps"><span class="lbl">Task</span><button type="button" class="jb" data-jump="A" aria-label="Jump to Task A">A</button><button type="button" class="jb" data-jump="B" aria-label="Jump to Task B">B</button><button type="button" class="jb" data-jump="C" aria-label="Jump to Task C">C</button><button type="button" class="jb" data-jump="D" aria-label="Jump to Task D">D</button><button type="button" class="jb" data-jump="E" aria-label="Jump to Task E">E</button></div>
+  <button type="button" id="toacs" aria-label="Back to the ACS pages">ACS</button>
+</nav>
+<section class="view" id="acs" aria-label="Annotated FI ACS, FOI Tasks A–E"><div class="inner">
+<figure class="pg" data-page="1"><i class="anchor" id="acs-A" data-task="A" style="top:15.169%"></i><img src="pages/acs-1.webp" width="1870" height="2420" alt="Annotated Flight Instructor ACS, Area I FOI, page 1 of the A–F packet" decoding="sync"></figure><figure class="pg" data-page="2"><i class="anchor" id="acs-B" data-task="B" style="top:13.217%"></i><img src="pages/acs-2.webp" width="1870" height="2420" alt="Annotated Flight Instructor ACS, Area I FOI, page 2 of the A–F packet" decoding="sync"></figure><figure class="pg" data-page="3"><i class="anchor" id="acs-C" data-task="C" style="top:43.647%"></i><img src="pages/acs-3.webp" width="1870" height="2420" alt="Annotated Flight Instructor ACS, Area I FOI, page 3 of the A–F packet" decoding="sync"></figure><figure class="pg" data-page="4"><i class="anchor" id="acs-D" data-task="D" style="top:66.248%"></i><img src="pages/acs-4.webp" width="1870" height="2420" alt="Annotated Flight Instructor ACS, Area I FOI, page 4 of the A–F packet" decoding="sync"></figure><figure class="pg" data-page="5"><i class="anchor" id="acs-E" data-task="E" style="top:42.005%"></i><img src="pages/acs-5.webp" width="1870" height="2420" alt="Annotated Flight Instructor ACS, Area I FOI, page 5 of the A–F packet" decoding="sync"></figure><figure class="pg" data-page="6"><img src="pages/acs-6.webp" width="1870" height="354" alt="Annotated Flight Instructor ACS, Area I FOI, page 6 of the A–F packet" decoding="sync"></figure>
+</div></section>
+<section class="view off" id="ref" aria-label="FOI Acronym Reference, Tasks A–E" aria-hidden="true"><div class="inner">
+<h2 class="area" id="ref-A" data-task="A">Task A · Human Behavior and Effective Communication</h2><article class="card ref" data-id="foi-01"><div class="acr">PS BECS</div><h3>Maslow’s Hierarchy of Needs</h3><dl><dt>P</dt><dd>Physiological Needs<small>Basic physical needs such as food, water, rest, and comfort affect readiness to learn.</small></dd><dt>S</dt><dd>Safety and Security<small>A learner needs to feel secure in the learning environment and in flight.</small></dd><dt>B</dt><dd>(Love and) Belongingness<small>Feeling accepted and connected helps the learner participate rather than feel isolated.</small></dd><dt>E</dt><dd>(Self)-Esteem<small>Self-respect and respect from others support confidence and willingness to solve problems.</small></dd><dt>C</dt><dd>Cognitive and Aesthetic<small>The learner wants to understand why things happen and find interest or value in what is being learned.</small></dd><dt>S</dt><dd>Self-Actualization<small>Developing one’s potential is the goal; an instructor supports the learner’s growth rather than doing it for them.</small></dd></dl><p class="note">Unmet needs can interfere with learning, but every lower need does not have to be fully satisfied before learning can occur.</p></article><article class="card ref" data-id="foi-02"><div class="acr">DR DR FCPR</div><h3>Defense Mechanisms</h3><dl><dt>D</dt><dd>Denial<small>Refusing to accept an uncomfortable fact or responsibility.</small></dd><dt>R</dt><dd>Repression<small>Unconsciously keeping a distressing experience out of awareness; this differs from deliberately trying not to think about it.</small></dd><dt>D</dt><dd>Displacement<small>Redirecting frustration toward a less threatening person or object.</small></dd><dt>R</dt><dd>Rationalization<small>Offering a plausible excuse to protect oneself from an uncomfortable explanation.</small></dd><dt>F</dt><dd>Fantasy<small>Escaping into imagined success instead of engaging with the present problem.</small></dd><dt>C</dt><dd>Compensation<small>Emphasizing a strength to offset a weakness or disappointing performance.</small></dd><dt>P</dt><dd>Projection<small>Assigning one’s own fault or responsibility to someone else.</small></dd><dt>R</dt><dd>Reaction Formation<small>Expressing an attitude opposite to an underlying feeling as a defense.</small></dd></dl></article><article class="card ref" data-id="foi-03"><div class="acr">WIPAA</div><h3>Learner Emotional Reactions</h3><dl><dt>W</dt><dd>Worry or lack of interest<small>Worries or low interest compete with attention; connect the lesson to a clear goal and give useful progress feedback.</small></dd><dt>I</dt><dd>Impatience<small>A learner may want the final achievement without seeing why the earlier steps matter; explain the sequence and milestones.</small></dd><dt>P</dt><dd>Physical discomfort, illness, fatigue, and dehydration<small>Physical limitations reduce learning effectiveness; check readiness and adjust the lesson as needed.</small></dd><dt>A</dt><dd>Anxiety and stress<small>Uncertainty and high demands can interfere with performance; set expectations and build confidence without adding pressure.</small></dd><dt>A</dt><dd>Apathy due to inadequate instruction<small>Poor or unreliable instruction can reduce engagement; admit knowledge gaps and follow through with accurate information.</small></dd></dl><p class="note">AIH lists one more: The AIH’s list of obstacles to learning also includes feelings of unfair treatment. WIPAA leaves it out, so add it when you list them on the oral.</p></article><article class="card ref" data-id="foi-04"><div class="acr">PRE SIM</div><h3>Abnormal Reactions to Stress</h3><dl><dt>P</dt><dd>Painstaking self-control<small>An unusually rigid effort to control oneself may signal difficulty coping.</small></dd><dt>R</dt><dd>Rapid changes in emotions<small>Rapid emotional shifts may make it harder to remain engaged in the task.</small></dd><dt>E</dt><dd>Extreme over-cooperation<small>Unusually excessive agreement or cooperation may hide difficulty coping or communicating needs.</small></dd><dt>S</dt><dd>Severe anger<small>Intense anger can interfere with learning and effective communication.</small></dd><dt>I</dt><dd>Inappropriate laughter or singing<small>Laughter or singing that is inappropriate to the situation may be a stress response.</small></dd><dt>M</dt><dd>Marked changes in mood<small>A marked change from the learner’s usual mood deserves attention and a calm discussion.</small></dd></dl></article><article class="card ref" data-id="foi-05"><div class="acr">SSR</div><h3>Basic Elements of Communication</h3><dl><dt>S</dt><dd>Source<small>The person or object sending the message.</small></dd><dt>S</dt><dd>Symbols<small>The words, pictures, gestures, or other signs used to convey meaning.</small></dd><dt>R</dt><dd>Receiver<small>The person interpreting the message; receiving words does not guarantee understanding.</small></dd></dl></article><article class="card ref" data-id="foi-06"><div class="acr">COILE</div><h3>Barriers to Effective Communication</h3><dl><dt>C</dt><dd>Confusion between the symbol and the symbolized object<small>A symbol or word can have a different meaning to the receiver than to the sender.</small></dd><dt>O</dt><dd>Overuse of abstractions<small>A broad instruction can leave too much to interpretation; make the intended action specific.</small></dd><dt>I</dt><dd>Interference<small>Noise, distractions, or competing information can disrupt the message.</small></dd><dt>L</dt><dd>Lack of common experience<small>An experienced instructor may assume background knowledge the learner does not yet have.</small></dd><dt>E</dt><dd>External factors<small>Conditions outside the message, such as a noisy or distracting setting, can make communication harder.</small></dd></dl><p class="note">“E” is not in the AIH: The AIH lists four barriers: lack of common experience, confusion between the symbol and the symbolized object, overuse of abstractions, and interference. “External factors” is only a memory hook. In the AIH, noise and distractions fall under interference. On the oral, say four barriers.</p></article><article class="card ref" data-id="foi-07"><div class="acr">LIQIR</div><h3>Developing Communication Skills</h3><dl><dt>L</dt><dd>Listening<small>Listen actively to understand, rather than merely waiting to speak.</small></dd><dt>I</dt><dd>Instructional Communication<small>Present confidently and clearly, using useful stories or demonstrations to engage the learner.</small></dd><dt>Q</dt><dd>Questioning<small>Use questions to find out how well the learner understands.</small></dd><dt>I</dt><dd>Instructional Enhancement<small>Improve subject knowledge and teaching ability so explanations become clearer and more effective.</small></dd><dt>R</dt><dd>Role-Playing<small>Practice an exchange by temporarily acting out the relevant roles.</small></dd></dl></article><h2 class="area" id="ref-B" data-task="B">Task B · Learning Process</h2><article class="card ref" data-id="foi-08"><div class="acr">BICC</div><h3>Learning Theory</h3><dl><dt>B</dt><dd>Behaviorism<small>Learning is described through observable behavior and the effects of rewards or consequences.</small></dd><dt>I</dt><dd>Information Processing Theory<small>The learner receives, processes, stores, retrieves, and uses information.</small></dd><dt>C</dt><dd>Cognitive Theory<small>Learning involves internal mental processes such as understanding, problem solving, and decision making.</small></dd><dt>C</dt><dd>Constructivism<small>Learners build new understanding on prior knowledge and experience.</small></dd></dl></article><article class="card ref" data-id="foi-09"><div class="acr">G-STEP</div><h3>Factors that Affect Perception</h3><dl><dt>G</dt><dd>Goals and Values<small>Personal goals and beliefs influence which information seems important.</small></dd><dt>S</dt><dd>Self-Concept<small>The learner’s view of their own ability affects confidence and openness to learning.</small></dd><dt>T</dt><dd>Time and Opportunity<small>Learning requires adequate time and opportunities to encounter and practice the material.</small></dd><dt>E</dt><dd>Element of Threat<small>A perceived threat can narrow attention toward that threat.</small></dd><dt>P</dt><dd>Physical Organism<small>Physical condition affects the ability to take in information through the senses.</small></dd></dl></article><article class="card ref" data-id="foi-10"><div class="acr">REEPIR</div><h3>The Laws of Learning</h3><dl><dt>R</dt><dd>Readiness<small>The learner must be mentally, physically, and emotionally ready to engage.</small></dd><dt>E</dt><dd>Exercise<small>Practice strengthens learning, especially when it is correct and purposeful.</small></dd><dt>E</dt><dd>Effect<small>Satisfying or positive learning experiences strengthen learning.</small></dd><dt>P</dt><dd>Primacy<small>What is learned first can leave a particularly strong impression.</small></dd><dt>I</dt><dd>Intensity<small>An engaging, meaningful experience is more memorable than a dull presentation.</small></dd><dt>R</dt><dd>Recency<small>Recently practiced or reviewed material is easier to recall.</small></dd></dl></article><article class="card ref" data-id="foi-11"><div class="acr">MUC</div><h3>Acquiring Knowledge</h3><dl><dt>M</dt><dd>Memorization<small>Retain facts or information so they can be recalled.</small></dd><dt>U</dt><dd>Understanding<small>Organize information into an explanation of how or why it works.</small></dd><dt>C</dt><dd>Concept Learning<small>Recognize common features and form a general idea that applies to more than one example.</small></dd></dl><p class="note">The scan appears to print “Concerst Learning.” This trainer uses “Concept Learning”; confirm this spelling correction with your instructor.</p></article><article class="card ref" data-id="foi-12"><div class="acr">CAP</div><h3>Domains of Learning</h3><dl><dt>C</dt><dd>Cognitive<small>The knowledge and thinking side of learning.</small></dd><dt>A</dt><dd>Affective<small>The attitudes, values, and feelings side of learning.</small></dd><dt>P</dt><dd>Psychomotor<small>The physical skill and coordination side of learning.</small></dd></dl></article><article class="card ref" data-id="foi-13"><div class="acr">RUAC</div><h3>Cognitive Domain</h3><dl><dt>R</dt><dd>Rote<small>Repeat information from memory without necessarily understanding why.</small></dd><dt>U</dt><dd>Understanding<small>Explain the meaning and reasoning behind the information.</small></dd><dt>A</dt><dd>Application<small>Use the knowledge to solve a problem or complete a task.</small></dd><dt>C</dt><dd>Correlation<small>Connect knowledge with other learning and transfer it to a different situation.</small></dd></dl></article><article class="card ref" data-id="foi-14"><div class="acr">ARVOI</div><h3>Affective Domain</h3><dl><dt>A</dt><dd>Awareness<small>Notice or become receptive to the idea.</small></dd><dt>R</dt><dd>Response<small>Participate or respond to the idea.</small></dd><dt>V</dt><dd>Value<small>Recognize its worth and choose to support it.</small></dd><dt>O</dt><dd>Organizing<small>Arrange values into a consistent set of priorities.</small></dd><dt>I</dt><dd>Integration<small>Make the value part of sustained, consistent behavior.</small></dd></dl></article><article class="card ref" data-id="foi-15"><div class="acr">OIPH</div><h3>Psychomotor Domain</h3><dl><dt>O</dt><dd>Observation<small>Watch the skill being demonstrated.</small></dd><dt>I</dt><dd>Imitation<small>Attempt to reproduce the demonstrated action.</small></dd><dt>P</dt><dd>Practice<small>Repeat the skill with feedback to improve consistency.</small></dd><dt>H</dt><dd>Habit<small>Perform the learned skill with increasing consistency and less conscious effort.</small></dd></dl></article><article class="card ref" data-id="foi-16"><div class="acr">CAA</div><h3>Acquiring Skill Knowledge</h3><dl><dt>C</dt><dd>Cognitive Stage<small>Learn and think through the basic knowledge and steps of the skill.</small></dd><dt>A</dt><dd>Association Stage<small>Perform the skill with conscious effort and use feedback to assess and improve it.</small></dd><dt>A</dt><dd>Automatic Response Stage<small>Perform the practiced skill with less conscious effort, leaving attention available for other tasks.</small></dd></dl></article><article class="card ref" data-id="foi-17"><div class="acr">PEAM</div><h3>Characteristics of Learning</h3><dl><dt>P</dt><dd>Purposeful<small>The learner works toward a goal that matters to them.</small></dd><dt>E</dt><dd>Experience<small>Knowledge or behavior changes through experiences.</small></dd><dt>A</dt><dd>Active Process<small>The learner must participate mentally or physically rather than merely be present.</small></dd><dt>M</dt><dd>Multifaceted<small>A lesson can develop knowledge, skills, attitudes, and habits together.</small></dd></dl></article><article class="card ref" data-id="foi-18"><div class="acr">DBR</div><h3>Types of Practice</h3><dl><dt>D</dt><dd>Deliberate<small>Practice with a specific goal, a plan, and focused feedback.</small></dd><dt>B</dt><dd>Blocked<small>Repeat the same skill or task in a block to build consistency.</small></dd><dt>R</dt><dd>Random<small>Mix different skills or tasks so the learner must retrieve and select the appropriate response.</small></dd></dl></article><article class="card ref" data-id="foi-19"><div class="acr">HIC</div><h3>Scenario Based Training</h3><dl><dt>H</dt><dd>Has a clear set of objectives<small>State what the scenario is intended to teach or evaluate.</small></dd><dt>I</dt><dd>Is tailored to the needs of the learner<small>Set the complexity and demands to match the learner’s experience and needs.</small></dd><dt>C</dt><dd>Capitalizes on the subtle differences of the local environment<small>Use the features and constraints of the training environment to make the situation meaningful.</small></dd></dl></article><article class="card ref" data-id="foi-20"><div class="acr">DR CULT</div><h3>Reducing Errors</h3><dl><dt>D</dt><dd>Developing Routines<small>Use consistent, appropriate routines so important steps are less easily missed.</small></dd><dt>R</dt><dd>Raising Awareness<small>Recognize situations that increase the chance of error.</small></dd><dt>C</dt><dd>Checking for Errors<small>Deliberately verify work and look for deviations.</small></dd><dt>U</dt><dd>Using Reminders<small>Use suitable aids such as checklists, notes, timers, or reference markers.</small></dd><dt>L</dt><dd>Learning and Practicing<small>Build correct performance through instruction and supervised practice.</small></dd><dt>T</dt><dd>Taking Time<small>Avoid rushing; allow enough time to think and complete the task carefully.</small></dd></dl></article><article class="card ref" data-id="foi-21"><div class="acr">SSL</div><h3>Types of Memory</h3><dl><dt>S</dt><dd>Sensory<small>Briefly register incoming information through the senses.</small></dd><dt>S</dt><dd>Short-Term<small>Hold a limited amount of information temporarily for immediate use.</small></dd><dt>L</dt><dd>Long-Term<small>Retain information over longer periods so it can be retrieved later.</small></dd></dl></article><article class="card ref" data-id="foi-22"><div class="acr">RIFRS</div><h3>Forgetting</h3><dl><dt>R</dt><dd>Retrieval Failure<small>The information cannot be accessed when needed.</small></dd><dt>I</dt><dd>Interference<small>Other learned information competes with the information being recalled.</small></dd><dt>F</dt><dd>Fading<small>Information becomes harder to recall when it is not used.</small></dd><dt>R</dt><dd>Repression<small>A distressing experience is kept out of awareness unconsciously.</small></dd><dt>S</dt><dd>Suppression<small>A person consciously tries not to think about an experience.</small></dd></dl><p class="note">AIH counts four theories: The AIH lists four theories of forgetting: retrieval failure, fading, interference, and repression or suppression, which it treats as one item. Your acronym splits repression and suppression into two letters. That’s fine for memory, but say four theories if asked.</p></article><article class="card ref" data-id="foi-23"><div class="acr">MR LAMP</div><h3>Retention of Learning</h3><dl><dt>M</dt><dd>Meaningful repetition aids recall<small>Revisit material meaningfully rather than repeating words without understanding.</small></dd><dt>R</dt><dd>Recall is promoted by association<small>Connect new information with something already known.</small></dd><dt>L</dt><dd>Learning with all senses is most effective<small>Use appropriate combinations of seeing, hearing, and doing.</small></dd><dt>A</dt><dd>(Favorable) attitudes aid retention<small>A constructive willingness to learn supports engagement.</small></dd><dt>M</dt><dd>Mnemonics<small>Use a memory aid to organize and retrieve the material.</small></dd><dt>P</dt><dd>Praise stimulates remembering<small>Give specific, earned positive feedback that reinforces effective performance.</small></dd></dl></article><h2 class="area" id="ref-C" data-task="C">Task C · Course Development, Lesson Plans, and Classroom Training Techniques</h2><article class="card ref" data-id="foi-24"><div class="acr">PAMS</div><h3>Essential Teaching Skills</h3><dl><dt>P</dt><dd>People Skills<small>Understand and communicate with the learner as an individual.</small></dd><dt>A</dt><dd>Assessment Skills<small>Evaluate the learner’s development and identify useful next steps.</small></dd><dt>M</dt><dd>Management Skills<small>Plan, organize, and lead training effectively.</small></dd><dt>S</dt><dd>Subject Matter Expertise<small>Know the subject well enough to explain it accurately and answer or research questions.</small></dd></dl></article><article class="card ref" data-id="foi-25"><div class="acr">OEEILC</div><h3>Essential Parts to a Lesson Plan</h3><dl><dt>O</dt><dd>Objective<small>State what the learner should achieve.</small></dd><dt>E</dt><dd>Elements<small>List the content or parts of the lesson.</small></dd><dt>E</dt><dd>Equipment<small>Identify the materials and resources needed.</small></dd><dt>I</dt><dd>Instructor’s Actions<small>Plan what the instructor will explain, demonstrate, or supervise.</small></dd><dt>L</dt><dd>Learner’s Actions<small>Plan what the learner will do to practice and demonstrate learning.</small></dd><dt>C</dt><dd>Completion Standards<small>State how satisfactory achievement will be recognized.</small></dd></dl><p class="note">AIH formats add a schedule: Lesson plan formats in the AIH also include a schedule (time for each part), and they call “Elements” the lesson content. Mention the schedule on the oral even though OEEILC skips it.</p></article><article class="card ref" data-id="foi-26"><div class="acr">IDC</div><h3>Organization of Material</h3><dl><dt>I</dt><dd>Introduction<small>Gain attention, establish relevance, and preview what is coming.</small></dd><dt>D</dt><dd>Development<small>Present and practice the main content in a logical sequence.</small></dd><dt>C</dt><dd>Conclusion<small>Review the important points and relate them back to the objective.</small></dd></dl></article><article class="card ref" data-id="foi-27"><div class="acr">AMO</div><h3>Introduction</h3><dl><dt>A</dt><dd>Attention<small>Capture the learner’s interest with something relevant.</small></dd><dt>M</dt><dd>Motivation<small>Explain why the lesson matters to the learner’s goals.</small></dd><dt>O</dt><dd>Overview<small>Preview the content and structure of the lesson.</small></dd></dl></article><article class="card ref" data-id="foi-28"><div class="acr">LGCDD</div><h3>Training Delivery Methods</h3><dl><dt>L</dt><dd>Lecture<small>Present information to learners, especially when introducing material.</small></dd><dt>G</dt><dd>Guided Discussion<small>Use questions to draw out and develop the learner’s understanding.</small></dd><dt>C</dt><dd>Cooperative or Group Learning<small>Have learners work together on a shared learning task.</small></dd><dt>D</dt><dd>Demonstration/Performance Method<small>Explain and demonstrate a skill, then supervise learner performance and evaluate it.</small></dd><dt>D</dt><dd>Drill and Practice<small>Use appropriate repetition to strengthen knowledge or skill.</small></dd></dl></article><article class="card ref" data-id="foi-29"><div class="acr">IBFIT</div><h3>Types of Lectures</h3><dl><dt>I</dt><dd>Illustrated Talk<small>Explain while using relevant visual aids.</small></dd><dt>B</dt><dd>Briefing<small>Give a concise presentation of information needed for a particular activity.</small></dd><dt>F</dt><dd>Formal<small>A formal speech: a structured presentation with little or no learner participation.</small></dd><dt>I</dt><dd>Informal<small>A lecture with active learner participation. The AIH treats formal vs. informal as a contrast in participation, not a separate lecture type.</small></dd><dt>T</dt><dd>Teaching<small>Present material while actively inviting learner participation.</small></dd></dl><p class="note">“Informal” is not a lecture type: The AIH names four kinds of lecture: illustrated talk, briefing, formal speech, and teaching lecture. “Informal” isn’t a fifth type. The AIH separately contrasts formal lectures (little or no learner participation) with informal ones (active learner participation). The teaching lecture is the one instructors use most.</p></article><article class="card ref" data-id="foi-30"><div class="acr">HICS RR</div><h3>Characteristics of an Effective Question</h3><dl><dt>H</dt><dd>Has a specific purpose<small>Ask for a reason tied to the learning objective.</small></dd><dt>I</dt><dd>Is clear in meaning<small>Use wording the learner can interpret clearly.</small></dd><dt>C</dt><dd>Contains a single idea<small>Focus on one idea at a time.</small></dd><dt>S</dt><dd>Stimulates thought<small>Require the learner to think rather than merely guess.</small></dd><dt>R</dt><dd>Requires definite answers<small>Make the expected response sufficiently definite to assess understanding.</small></dd><dt>R</dt><dd>Relates to previously covered information<small>Build on relevant information the learner has already encountered.</small></dd></dl></article><article class="card ref" data-id="foi-31"><div class="acr">EDLIE</div><h3>Demonstration-Performance Method</h3><dl><dt>E</dt><dd>Explanation<small>Explain the objective, relevant concepts, and intended performance.</small></dd><dt>D</dt><dd>Demonstration<small>Show the skill so the learner has a clear model.</small></dd><dt>L</dt><dd>Learner Performs<small>Let the learner attempt the skill.</small></dd><dt>I</dt><dd>Instructor Supervises<small>Observe and guide the performance, maintaining appropriate supervision.</small></dd><dt>E</dt><dd>Evaluation<small>Compare performance with the objective and identify improvements.</small></dd></dl></article><article class="card ref" data-id="cgos"><div class="acr">CGOS</div><h3>Guidelines for Use of Instructional Aids</h3><dl><dt>C</dt><dd>Clearly establish the lesson objective</dd><dt>G</dt><dd>Gather necessary data by researching the support material</dd><dt>O</dt><dd>Organize the material into an outline or lesson plan</dd><dt>S</dt><dd>Select the ideas to be supported with instructional aids</dd></dl><p class="note">On your FOI Acronym Match sheet (Task C). Not in the old FOI Daily Recall app.</p></article><article class="card ref" data-id="foi-32"><div class="acr">IWDSS</div><h3>Characteristics of a Good Scenario</h3><dl><dt>I</dt><dd>Is not a test<small>Use the situation as a learning experience, not merely a trap to score.</small></dd><dt>W</dt><dd>Will not have one right answer<small>Allow consideration of more than one reasonable response.</small></dd><dt>D</dt><dd>Does not offer an obvious answer<small>Require thought rather than making the solution immediately obvious.</small></dd><dt>S</dt><dd>Should not promote errors<small>Design the exercise to develop good judgment rather than rehearse unsafe errors.</small></dd><dt>S</dt><dd>Should promote situational awareness and opportunities for decision-making<small>Have the learner notice relevant conditions, evaluate options, and make decisions.</small></dd></dl></article><h2 class="area" id="ref-D" data-task="D">Task D · Student Evaluation, Assessment, and Testing</h2><article class="card ref" data-id="foi-33"><div class="acr">FAST COCO</div><h3>General Characteristics of Effective Assessment</h3><dl><dt>F</dt><dd>Flexible<small>Fit the assessment to the learner and the occasion.</small></dd><dt>A</dt><dd>Acceptable<small>Build enough trust and credibility for the learner to accept the feedback.</small></dd><dt>S</dt><dd>Specific<small>Give clear, concrete guidance.</small></dd><dt>T</dt><dd>Thoughtful<small>Consider the learner’s feelings without ridicule.</small></dd><dt>C</dt><dd>Comprehensive<small>Cover relevant strengths as well as weaknesses.</small></dd><dt>O</dt><dd>Objective<small>Judge the performance against appropriate standards rather than personal preference.</small></dd><dt>C</dt><dd>Constructive<small>Explain how to improve the deficient areas.</small></dd><dt>O</dt><dd>Organized<small>Present the assessment in a logical order.</small></dd></dl></article><article class="card ref" data-id="foi-34"><div class="acr">DR COVU</div><h3>Characteristics of a Traditional Assessment</h3><dl><dt>D</dt><dd>Discrimination<small>Distinguish between learners who know the material and those who do not.</small></dd><dt>R</dt><dd style="opacity:.55">Reliability (shaded)</dd><dt>C</dt><dd>Comprehensiveness<small>Sample a representative range of the material being assessed.</small></dd><dt>O</dt><dd>Objectivity<small>Allow consistent grading rather than dependence on the grader’s preferences.</small></dd><dt>V</dt><dd>Validity<small>Measure the lesson objective it is intended to measure.</small></dd><dt>U</dt><dd>Usability<small>Be practical to administer, read, and grade.</small></dd></dl><p class="note">Shaded line is in the AIH: Your handout shades out Reliability, but the AIH lists six traits of a good traditional assessment: reliability, validity, usability, objectivity, comprehensiveness, and discrimination. Know reliability for the oral, even though the drills skip it.</p></article><article class="card ref" data-id="foi-35"><div class="acr">4 R’s</div><h3>Authentic Assessment</h3><dl><dt>R</dt><dd>Replay<small>Reconstruct the sequence of events verbally: what happened?</small></dd><dt>R</dt><dd>Reconstruct<small>Consider what could have been done differently.</small></dd><dt>R</dt><dd>Reflect<small>Explain what the experience means and what was learned.</small></dd><dt>R</dt><dd>Redirect<small>Connect the lesson to future situations and improved choices.</small></dd></dl></article><article class="card ref" data-id="foi-36"><div class="acr">AB CAP</div><h3>Characteristics of Effective Questioning</h3><dl><dt>A</dt><dd style="opacity:.55">Apply to the subject of instruction (shaded)</dd><dt>B</dt><dd>Brief and concise<small>Use only the words needed to ask clearly.</small></dd><dt>C</dt><dd>Center on one idea<small>Ask about one idea rather than multiple unrelated issues.</small></dd><dt>A</dt><dd>Adapt to learner ability<small>Match the question to the learner’s experience and level.</small></dd><dt>P</dt><dd>Present a challenge<small>Require meaningful thought at an appropriate difficulty.</small></dd></dl><p class="note">Shaded line is in the AIH: Your handout shades out “Apply to the subject of instruction,” but the AIH includes it. Know it for the oral, even though the drills skip it.</p></article><article class="card ref" data-id="foi-37"><div class="acr">POT BIT</div><h3>Types of Questions to Avoid</h3><dl><dt>P</dt><dd>Puzzle<small>A question with pieces that must be untangled before its meaning is clear.</small></dd><dt>O</dt><dd>Oversize<small>A question so broad that the requested answer is poorly defined.</small></dd><dt>T</dt><dd>Toss-up<small>A question that invites a guess between alternatives without showing reasoning.</small></dd><dt>B</dt><dd>Bewilderment<small>A confusing or hard-to-understand question.</small></dd><dt>I</dt><dd>Irrelevant<small>A question unrelated to the learning objective.</small></dd><dt>T</dt><dd>Trick<small>A deliberately misleading question.</small></dd></dl></article><article class="card ref" data-id="foi-38"><div class="acr">ILSISW</div><h3>Types of Critique</h3><dl><dt>I</dt><dd>Instructor/Learner<small>The instructor leads a discussion in which learners contribute feedback.</small></dd><dt>L</dt><dd>Learner-Led<small>A learner leads the critique, with instructor structure when needed.</small></dd><dt>S</dt><dd>Small Group<small>Small groups analyze performance and report their findings.</small></dd><dt>I</dt><dd style="opacity:.55">Individual learner critique by another learner (shaded)</dd><dt>S</dt><dd>Self<small>The learner evaluates their own performance.</small></dd><dt>W</dt><dd>Written<small>Feedback is recorded so it can be reviewed later.</small></dd></dl><p class="note">“Learner-Lead” in the handout is displayed as “Learner-Led.”</p><p class="note">Shaded line is in the AIH: Your handout shades out “individual learner critique by another learner,” but the AIH lists it as a critique method. Know it for the oral, even though the drills skip it.</p></article><h2 class="area" id="ref-E" data-task="E">Task E · Elements of Effective Teaching in a Professional Environment</h2><article class="card ref" data-id="foi-39"><div class="acr">HEMPSS</div><h3>Responsibilities of Aviation Instructors</h3><dl><dt>H</dt><dd>Helping learners learn<small>Make learning meaningful, engaging, and useful.</small></dd><dt>E</dt><dd>Emphasizing the positive<small>Reinforce effective performance and keep the learning experience constructive.</small></dd><dt>M</dt><dd>Minimizing learner frustration<small>Identify avoidable frustrations and support steady progress.</small></dd><dt>P</dt><dd>Providing adequate instruction<small>Adapt instruction to the learner’s needs while maintaining accuracy.</small></dd><dt>S</dt><dd>Standards of performance<small>Teach and assess against established expectations rather than accepting inadequate performance.</small></dd><dt>S</dt><dd>(Ensuring aviation) safety<small>Keep safety central to the way training is planned and conducted.</small></dd></dl><p class="note">Last “S” is not on the AIH list: The AIH lists five main responsibilities: helping learners learn, providing adequate instruction, demanding adequate standards of performance, emphasizing the positive, and minimizing learner frustrations. The final S, “ensuring aviation safety,” is your handout’s addition. Safety runs through the whole AIH, but it isn’t one of those five.</p></article><article class="card ref" data-id="foi-40"><div class="acr">MACKBAG</div><h3>Minimizing Learner Frustrations</h3><dl><dt>M</dt><dd>Motivate learners<small>Connect the work to goals that matter to the learner.</small></dd><dt>A</dt><dd>Approach learners as individuals<small>Adapt to the individual’s experience, needs, and personality.</small></dd><dt>C</dt><dd>Criticize constructively<small>Critique the performance with a useful route to improvement.</small></dd><dt>K</dt><dd>Keep learners informed<small>Tell learners how they are progressing.</small></dd><dt>B</dt><dd>Be consistent<small>Use consistent expectations and behavior.</small></dd><dt>A</dt><dd>Admit errors<small>Acknowledge your own errors honestly.</small></dd><dt>G</dt><dd>Give credit when due<small>Recognize genuine achievement with specific praise.</small></dd></dl></article><article class="card ref" data-id="foi-41"><div class="acr">PEEP PASS</div><h3>Additional Flight Instructor Responsibilities</h3><dl><dt>P</dt><dd>Pilot Supervision<small>Maintain appropriate oversight of training and student activity.</small></dd><dt>E</dt><dd>Evaluation of learner piloting ability<small>Base readiness decisions on demonstrated ability.</small></dd><dt>E</dt><dd>Endorsements for flight instruction<small>Treat training endorsements as serious responsibilities grounded in the applicable requirements.</small></dd><dt>P</dt><dd>Practical test recommendations<small>Recommend a practical test based on readiness and competence.</small></dd><dt>P</dt><dd>Pilot proficiency<small>Maintain and encourage actual competence, not merely minimum currency.</small></dd><dt>A</dt><dd>Additional training and endorsements<small>Identify needed further training and applicable endorsements.</small></dd><dt>S</dt><dd>See and avoid responsibility<small>Maintain appropriate vigilance for other traffic during instruction.</small></dd><dt>S</dt><dd>Learner’s pre-solo flight thought process<small>Help the learner develop sound judgment and preparation before independent flight.</small></dd></dl></article><article class="card ref" data-id="foi-42"><div class="acr">SAD PP</div><h3>Professionalism</h3><dl><dt>S</dt><dd>Sincerity<small>Be straightforward and honest.</small></dd><dt>A</dt><dd>Acceptance of the learner<small>Respect the learner as a person without ridicule.</small></dd><dt>D</dt><dd>Demeanor<small>Use an attitude and behavior that support a professional learning environment.</small></dd><dt>P</dt><dd>Personal appearance and habits<small>Maintain appropriate cleanliness, presentation, and habits.</small></dd><dt>P</dt><dd>Proper language<small>Use clear, respectful, descriptive language.</small></dd></dl><p class="note">AIH lists more traits: The AIH’s picture of a professional instructor also includes safety practices and accident prevention, plus self-improvement. SAD PP covers the other five traits.</p></article><article class="card ref" data-id="foi-43"><div class="acr">DKC</div><h3>Evaluation of Learner Ability</h3><dl><dt>D</dt><dd>Demonstrated ability<small>Assess what the learner actually demonstrates against established standards.</small></dd><dt>K</dt><dd>Keeping the learner informed<small>Provide progress feedback and explain the next learning needs.</small></dd><dt>C</dt><dd>Correction of learner errors<small>Help the learner recognize and correct mistakes while preserving safety.</small></dd></dl></article>
+</div></section>
+<script>
+(function(){
+  var TASKS=['A','B','C','D','E'];
+  var V={acs:document.getElementById('acs'),ref:document.getElementById('ref')};
+  var cur='acs', saved={acs:{top:0,task:'A'},ref:{top:0,task:'A'}};
+  var toacs=document.getElementById('toacs'), tc=document.getElementById('tc');
+  function anchorTop(view,t){
+    var a=document.getElementById(view+'-'+t); if(!a) return 0;
+    var el=V[view];
+    return a.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop;
+  }
+  function taskOf(view){
+    var el=V[view], y=el.scrollTop+12, t='A';
+    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 2) {
+      // at the very bottom: the last task whose start is visible or passed
     }
-    *{box-sizing:border-box}
-    html{-webkit-text-size-adjust:100%}
-    body{
-      margin:0;
-      background:var(--bg);
-      color:var(--ink);
-      padding-bottom:calc(24px + env(safe-area-inset-bottom));
-    }
-    a{color:var(--green)}
-    .top{
-      background:var(--green);
-      color:var(--green-ink);
-      padding:calc(env(safe-area-inset-top) + 22px) 20px 20px;
-    }
-    .top-inner{width:min(720px,100%);margin:0 auto}
-    .kicker{
-      letter-spacing:.08em;
-      text-transform:uppercase;
-      margin:0 0 6px;
-      font-family:system-ui,-apple-system,sans-serif;
-      font-size:.75rem;
-      opacity:.8;
-    }
-    .top h1{margin:0;font-size:2rem;line-height:1.1}
-    .top p{margin:8px 0 0;opacity:.92}
-    .top a{color:var(--green-ink)}
-    main{width:min(720px,100% - 28px);margin:20px auto 0}
-    .card{
-      background:var(--paper);
-      border:1px solid var(--line);
-      border-radius:var(--r);
-      padding:20px 20px 18px;
-      margin:0 0 14px;
-    }
-    .card h2{margin:0 0 8px;font-size:1.35rem;line-height:1.2}
-    .card p{margin:0;color:var(--muted)}
-    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      min-height:48px;
-      padding:10px 18px;
-      border:2px solid var(--green);
-      background:var(--green);
-      color:var(--green-ink);
-      border-radius:12px;
-      text-decoration:none;
-      font:inherit;
-      cursor:pointer;
-    }
-    .btn.secondary{background:transparent;color:var(--green)}
-    .btn:active{transform:scale(.98)}
-    .note{color:var(--muted);margin:12px 0 0;font-size:.95rem}
-    .viewer{
-      width:100%;
-      min-height:min(80vh,900px);
-      height:80vh;
-      border:1px solid var(--line);
-      border-radius:12px;
-      background:#fff;
-    }
-    :focus-visible{outline:3px solid #326d75;outline-offset:2px}
-    @media(max-width:515px){.card{padding:15px}}
-  </style>
-</head>
-<body>
-  <a class="cfi-home" href="https://generalhype718.github.io/">⌂ Toolkit</a>
-  <header class="top">
-    <div class="top-inner">
-      <p class="kicker"><a href="/">Jeff's CFI Toolkit</a></p>
-      <h1>ACS Reference: Area I FOI, Tasks A–F, annotated</h1>
-      <p>The Flight Instructor Airplane ACS, Area I, with study hints stamped on the pages.</p>
-    </div>
-  </header>
-  <main>
-    <section class="card">
-      <h2>Open the annotated ACS</h2>
-      <p>Area I, Fundamentals of Instructing, Tasks A through F (ACS PDF pages 9–15).</p>
-      <div class="btns">
-        <a class="btn" href="FOI-ACS-Annotated-A-to-F.pdf">Open PDF</a>
-        <a class="btn secondary" href="FOI-ACS-Annotated-A-to-F.pdf" download="FOI-ACS-Annotated-A-to-F.pdf">Download PDF</a>
-      </div>
-      <p class="note">Annotations are study hints; the ACS text is FAA-S-ACS-25.</p>
-    </section>
-    <section class="card">
-      <h2>View in this page</h2>
-      <p>If the preview does not appear on an iPad, use Open or Download above.</p>
-      <object class="viewer" data="FOI-ACS-Annotated-A-to-F.pdf" type="application/pdf">
-        <iframe class="viewer" title="Annotated ACS, Area I FOI, Tasks A–F" src="FOI-ACS-Annotated-A-to-F.pdf"></iframe>
-        <p class="note">This device may not show the PDF here. <a href="FOI-ACS-Annotated-A-to-F.pdf">Open or download the PDF</a>.</p>
-      </object>
-    </section>
-  </main>
-</body>
-</html>
+    for (var i=0;i<TASKS.length;i++) if (anchorTop(view,TASKS[i]) <= y) t=TASKS[i];
+    return t;
+  }
+  function markBar(t){
+    var bs=document.querySelectorAll('.jb');
+    for (var i=0;i<bs.length;i++) bs[i].classList.toggle('on', bs[i].dataset.jump===t);
+  }
+  function show(v){
+    var o = v==='acs'?'ref':'acs';
+    V[v].classList.remove('off'); V[v].removeAttribute('aria-hidden');
+    V[o].classList.add('off'); V[o].setAttribute('aria-hidden','true');
+    cur=v;
+    document.body.classList.toggle('mode-acs', v==='acs');
+    document.body.classList.toggle('mode-ref', v==='ref');
+    tc.setAttribute('content', v==='acs' ? '#e9e9e9' : '#143028');
+  }
+  function toggle(){
+    var from=cur, to = from==='acs'?'ref':'acs';
+    var t=taskOf(from);
+    saved[from]={top:V[from].scrollTop, task:t};
+    show(to);
+    if (saved[to].task===t) setTop(V[to], saved[to].top);          // same task: exact spot back
+    else { setTop(V[to], Math.max(0, anchorTop(to,t)-6)); saved[to]={top:V[to].scrollTop, task:t}; } // sync to same task
+    markBar(t);
+  }
+  function setTop(el,y){ y=Math.round(y); if (Math.abs(el.scrollTop-y)>0.5) el.scrollTop=y; }
+  function jump(t){
+    setTop(V[cur], Math.max(0, anchorTop(cur,t)-6));
+    markBar(t);
+  }
+  window.__foi={toggle:toggle, jump:jump, taskOf:taskOf, state:function(){return {cur:cur, acs:V.acs.scrollTop, ref:V.ref.scrollTop, task:taskOf(cur)}}};
+  toacs.addEventListener('click', function(e){ e.preventDefault(); if (cur==='ref') toggle(); });
+  document.querySelector('.jumps').addEventListener('click', function(e){
+    var b=e.target.closest('.jb'); if(b) jump(b.dataset.jump);
+  });
+  // Single clean tap on content = toggle; scrolls/drags/pinches never trigger it.
+  ['acs','ref'].forEach(function(v){
+    var el=V[v], sx=0, sy=0, st=0, moved=false, multi=false, sTop=0;
+    el.addEventListener('pointerdown', function(e){ sx=e.clientX; sy=e.clientY; st=performance.now(); moved=false; multi=false; sTop=el.scrollTop; }, {passive:true});
+    el.addEventListener('pointermove', function(e){ if (Math.abs(e.clientX-sx)>10 || Math.abs(e.clientY-sy)>10) moved=true; }, {passive:true});
+    el.addEventListener('pointercancel', function(){ moved=true; }, {passive:true});
+    el.addEventListener('touchstart', function(e){ if (e.touches.length>1) multi=true; }, {passive:true});
+    el.addEventListener('pointerup', function(e){
+      if (v!==cur || moved || multi) return;
+      if (Math.abs(e.clientX-sx)>10 || Math.abs(e.clientY-sy)>10) return;
+      if (performance.now()-st > 500) return;
+      if (Math.abs(el.scrollTop-sTop) > 2) return;
+      if (e.target.closest('a,button')) return;
+      var sel=window.getSelection && window.getSelection(); if (sel && String(sel).length) return;
+      toggle();
+    }, {passive:true});
+    el.addEventListener('scroll', function(){ if (v===cur) markBar(taskOf(v)); }, {passive:true});
+  });
+  // decode images up front so the first switch never waits on decoding
+  var imgs=document.querySelectorAll('#acs img');
+  for (var i=0;i<imgs.length;i++) if (imgs[i].decode) imgs[i].decode().catch(function(){});
+  markBar('A');
+  // warm up: lay out the hidden Reference view and resolve styles for both modes before the first tap
+  function warm(){
+    anchorTop('ref','E'); anchorTop('acs','E');
+    document.body.classList.add('mode-ref'); void document.getElementById('bar').offsetHeight;
+    document.body.classList.remove('mode-ref');
+    V.ref.classList.remove('off'); void V.ref.offsetHeight; V.ref.classList.add('off');
+
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ requestAnimationFrame(warm); });
+  else window.addEventListener('load', warm);
+  window.addEventListener('load', function(){ setTimeout(warm, 50); });
+})();
+</script>
+</body></html>
