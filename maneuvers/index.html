@@ -208,6 +208,11 @@
     }
     .notes { margin: 0; padding-left: 1.15rem; color: var(--muted); font-size: .9rem; }
     .notes li { margin: 4px 0; }
+    .wb-cues { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin-top: 10px; font-family: system-ui, -apple-system, sans-serif; }
+    .wb-cues a { display: flex; align-items: center; min-height: 48px; padding: 8px 12px; border: 2px solid #1f3a5f; border-radius: 12px; background: #fff; color: #1f3a5f; font-weight: 700; text-decoration: none; }
+    .wb-cues a.wb-all { background: #1f3a5f; color: #fff; }
+    .wb-link { margin: 10px 0 4px; font-family: system-ui, -apple-system, sans-serif; }
+    .wb-link a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 2px solid #1f3a5f; border-radius: 12px; color: #1f3a5f; font-weight: 700; text-decoration: none; background: #fff; }
     .primer {
       background: var(--paper);
       border: 1px solid var(--line);
@@ -350,6 +355,17 @@
       </dl>
       <p class="note">Pattern pages use a short version of the same five letters. Each card below has the words for that maneuver.</p>
       <p class="note">Archer III POH VB-2749, section 4 airspeed list: best angle of climb (Vx) 64 KIAS, best rate of climb (Vy) 76 KIAS.</p>
+    </section>
+    <section class="primer" id="whiteboard-cues">
+      <h2>FIA whiteboard cue sheets</h2>
+      <p class="note">One-page Ground Lesson on Maneuvers cues for the FIA missed codes: objective, CRAAC, Archer III setup, whiteboard draw, ACS standards, common errors, and a check question.</p>
+      <div class="wb-cues">
+        <a class="wb-all" href="whiteboard-cues/FIA-Maneuver-Whiteboard-Cues-4Pack.pdf">All 4 cue sheets (4-page PDF)</a>
+        <a href="whiteboard-cues/VIII-D-Whiteboard-Cue.pdf">VIII-D Straight Descents &amp; Descending Turns</a>
+        <a href="whiteboard-cues/IX-C-Whiteboard-Cue.pdf">IX-C Chandelles</a>
+        <a href="whiteboard-cues/IX-D-Whiteboard-Cue.pdf">IX-D Lazy Eights</a>
+        <a href="whiteboard-cues/IX-E-Whiteboard-Cue.pdf">IX-E Ground Reference Maneuvers</a>
+      </div>
     </section>
     <p id="empty">No maneuver matches that filter.</p>
     <div id="list">
@@ -679,6 +695,7 @@
       <ul class="std"><li>Roll out within ±10° of the 180° heading</li><li>Just above stall speed at the top</li></ul>
       
       <h4>Notes from the script</h4><ul class="notes"><li>POH VB-2749 and the Flight Instructor ACS do not state a chandelle entry speed. This card keeps the script’s Archer entry of 100 KIAS. A supplement line also says 105 knots; that number is not in the POH or the ACS.</li></ul>
+          <p class="wb-link"><a href="whiteboard-cues/IX-C-Whiteboard-Cue.pdf">Whiteboard cue sheet: IX-C Chandelles (PDF)</a></p>
     </article>
 <article id="lazy-eights" data-search="Lazy Eights Performance Maneuvers CFI ACS IX-D Supplement p. 54 “Today we’ll practice two symmetrical climbing and descending turns, smoothly varying pitch and bank and returning to entry altitude and airspeed at each 180-degree point.” Altitude Above 1,500 ft AGL Config Clean Airspeed 100 KIAS 45° point Max pitch up (about 15°), bank about 15° 90° point Pitch level, bank about 30° 135° point Lowest pitch, bank about 15° 180° point Wings and nose level at entry airspeed and altitude C Clearing turns “Clearing turns: two 90s.” R Reference “Reference: points at 45, 90, and 135, and my 180 reference [___].” A Altitude “Altitude: [___] MSL, above 1,500 feet above the ground.” A Airspeed “Airspeed: 100 knots, with the right RPM, not too high.” C Configuration “Configuration: clean.” “100 knots and I&#x27;m checking the RPM. Too much power and I&#x27;ll end high and fast.” “Gradual climbing turn. I&#x27;m aiming for about 15 degrees of pitch and 15 of bank at the 45 point. Those are rough numbers.” “I&#x27;m looking outside, not staring at the attitude indicator.” “Past 45, the nose starts back down toward the horizon.” “90 point: nose passing through level, bank at about 30.” “Nose keeps coming down while I shallow the bank.” “135 point: lowest pitch, bank about 15.” “I&#x27;m watching how much turn is left so wings and nose come level at 180, at 100 knots.” “It wants to speed up here, so I&#x27;m managing pitch and staying coordinated.” “180. Straight into the climbing turn the other way.” “No control pressure is ever constant in this one, so I&#x27;m working the rudder the whole time.” At each 180°: entry altitude ±100 ft, entry airspeed ±10 kt, and target heading ±10°. Steepest bank is about 30°. CFI tolerances above are from FAA-S-ACS-25, Task IX.D. The supplement also says pitch down to “roughly 12 or 15 degrees nose down from that highest setting.” POH VB-2749 and the Flight Instructor ACS do not state that nose-down angle, so it is unchanged. The tolerances above are ACS Task IX.D.">
       <header>
@@ -704,6 +721,7 @@
       <ul class="std"><li>At each 180°: entry altitude ±100 ft, entry airspeed ±10 kt, and target heading ±10°. Steepest bank is about 30°.</li></ul>
       
       <h4>Notes from the script</h4><ul class="notes"><li>CFI tolerances above are from FAA-S-ACS-25, Task IX.D.</li><li>The supplement also says pitch down to “roughly 12 or 15 degrees nose down from that highest setting.” POH VB-2749 and the Flight Instructor ACS do not state that nose-down angle, so it is unchanged. The tolerances above are ACS Task IX.D.</li></ul>
+          <p class="wb-link"><a href="whiteboard-cues/IX-D-Whiteboard-Cue.pdf">Whiteboard cue sheet: IX-D Lazy Eights (PDF)</a></p>
     </article>
 <h2 class="area" id="ground-reference-maneuvers">Ground Reference Maneuvers</h2>
 <article id="rectangular-course" data-search="Rectangular Course Ground Reference Maneuvers CFI ACS IX-E Supplement p. 56 “Today we’ll practice flying a rectangular ground track, adjusting heading and bank for wind while maintaining the same spacing from each side.” Altitude 600–1,000 ft AGL Config Clean Airspeed 90 KIAS Entry 45° to the downwind leg Distance About ½ mile: field edge about ⅔ out from the wing root, ⅓ in from the tip C Clearing turns “Clearing turns: two 90s, and I&#x27;ve got an emergency field.” R Reference “Reference: this rectangular field, and an aiming point off in the distance for each leg.” A Altitude “Altitude: [___] MSL, which is between 600 and 1,000 feet above the ground.” A Airspeed “Airspeed: 90 knots.” C Configuration “Configuration: clean.” “I picked an open rectangular field. It&#x27;s also a place to land if the engine quits this low.” “I&#x27;m entering at 45 degrees to the downwind leg at 90 knots.” “About half a mile out, the edge of the field sits about two-thirds out from the wing root.” “I pick an aiming point way out ahead. That shows me the drift.” “Abeam the corner, I start my turn. Same distance from the corner the whole way, using only bank.” “Drifting away from the corner? More bank. Drifting in? Less bank.” “I&#x27;m painting an arc on the ground and flying over those points.” “Now I&#x27;m parallel to this side. The wind&#x27;s pushing me out, so I crab into it.” “Every corner, same thing. Wind&#x27;s the whole reason we fly this one.” 600–1,000 ft AGL Altitude ±100 ft Airspeed ±10 knots ">
@@ -730,6 +748,7 @@
       <ul class="std"><li>600–1,000 ft AGL</li><li>Altitude ±100 ft</li><li>Airspeed ±10 knots</li></ul>
       
       
+          <p class="wb-link"><a href="whiteboard-cues/IX-E-Whiteboard-Cue.pdf">Whiteboard cue sheet: IX-E Ground Reference (PDF)</a></p>
     </article>
 <article id="s-turns" data-search="S-Turns Ground Reference Maneuvers CFI ACS IX-E Supplement p. 58 “Today we’ll practice flying equal semicircles on opposite sides of a straight ground reference, adjusting bank for wind and crossing the line wings level.” Altitude 600–1,000 ft AGL Config Clean Airspeed 90 KIAS Entry Perpendicular to a straight reference, on a downwind Crossing Wings level over the reference line C Clearing turns “Clearing turns: two 90s, and there&#x27;s an open field nearby.” R Reference “Reference: this straight road [power lines], with points to fly over for each half circle.” A Altitude “Altitude: [___] MSL, between 600 and 1,000 feet above the ground.” A Airspeed “Airspeed: 90 knots.” C Configuration “Configuration: clean.” “I need a straight line long enough for two half-circles. Power lines are great, with evenly spaced towers.” “I&#x27;m entering perpendicular to it, going downwind.” “Crossing the road, I start flying my imaginary arc on the ground to the next point.” “I&#x27;m not thinking about bank angle. I&#x27;m just flying over the points that make my arc.” “Over the road again, wings level.” “Now the other way. Same size half-circle, staying coordinated.” “Rolling out wings level over the road. That&#x27;s one S-turn.” “Afterward we talk about why the bank was steeper in some spots. That&#x27;s the wind.” 600–1,000 ft AGL Altitude ±100 ft Airspeed ±10 knots ">
       <header>
@@ -755,6 +774,7 @@
       <ul class="std"><li>600–1,000 ft AGL</li><li>Altitude ±100 ft</li><li>Airspeed ±10 knots</li></ul>
       
       
+          <p class="wb-link"><a href="whiteboard-cues/IX-E-Whiteboard-Cue.pdf">Whiteboard cue sheet: IX-E Ground Reference (PDF)</a></p>
     </article>
 <article id="turns-around-a-point" data-search="Turns Around a Point Ground Reference Maneuvers CFI ACS IX-E Supplement p. 60 “Today we’ll practice flying a constant-radius circle around a ground reference by varying bank as groundspeed changes, while holding altitude and airspeed.” Altitude 600–1,000 ft AGL Config Clean Airspeed 90 KIAS Entry On a downwind; start the bank when the point is abeam the wingtip Turns Two; the second one is graded C Clearing turns “Clearing turns: two 90s, and I have an emergency field picked.” R Reference “Reference: that [lone tree / intersection]. I can see it from all sides.” A Altitude “Altitude: [___] MSL, between 600 and 1,000 feet above the ground.” A Airspeed “Airspeed: 90 knots.” C Configuration “Configuration: clean.” “I want a point I can see from every angle. Not a neighborhood, not an antenna.” “I&#x27;m entering on a downwind, same distance as the corners on the rectangular course.” “Point&#x27;s abeam the wingtip, so I bank in.” “I&#x27;m picking points around it at the same distance and flying over them.” “Bank&#x27;s steepest right here on the entry, and it&#x27;ll be shallowest on the upwind side.” “Around we go. That&#x27;s one. The second one&#x27;s the one that counts.” “Same points, and now let&#x27;s talk about why the bank changed. It&#x27;s the groundspeed.” 600–1,000 ft AGL Altitude ±100 ft Airspeed ±10 knots ">
       <header>
@@ -780,6 +800,7 @@
       <ul class="std"><li>600–1,000 ft AGL</li><li>Altitude ±100 ft</li><li>Airspeed ±10 knots</li></ul>
       
       
+          <p class="wb-link"><a href="whiteboard-cues/IX-E-Whiteboard-Cue.pdf">Whiteboard cue sheet: IX-E Ground Reference (PDF)</a></p>
     </article>
 <article id="eights-on-pylons" data-search="Eights on Pylons Ground Reference Maneuvers CFI ACS IX-F Supplement p. 62 “Today we’ll practice keeping each pylon fixed on a line of sight along the wing by adjusting pivotal altitude as groundspeed changes.” Altitude Pivotal altitude (AGL) = groundspeed² ÷ 11.3 Example 100 kt groundspeed → about 885 ft AGL (add field elevation for MSL) Airspeed 100 KIAS (indicated, not groundspeed) Config Clean Pylons 15–25 seconds apart; more than 25 is too far Bank No more than 40° C Clearing turns “Clearing turns: two 90s, and there&#x27;s a field to land in.” R Reference “Reference: left pylon, right pylon, and a middle point. Rivet line on the wing for line of sight.” A Altitude “Altitude: pivotal altitude. At 100 knots groundspeed that&#x27;s about 885 above the ground, so [___] MSL.” A Airspeed “Airspeed: 100 knots indicated.” C Configuration “Configuration: clean.” “Pivotal altitude is groundspeed squared divided by 11.3. 100 knots is about 885 feet above the ground. I like a chart so I&#x27;m not doing math up here.” “Faster groundspeed, higher pivotal altitude. So my altitude changes with the wind.” “First pylon&#x27;s off my left wing, wind from the right. Abeam it, I start a timer, 15 to 25 seconds, and pick a middle point.” “Past the last pylon, a long, wide right teardrop back to the middle point. That gives me time to set 100 knots indicated and the RPM.” “Over the middle point. Pylon&#x27;s on the wing, so I start my pivot.” “Here I use pitch, not bank, to hold the pylon on my rivet line.” “Pylon sliding ahead of the line? I&#x27;m above pivotal altitude, so a little forward pressure.” “Pylon sliding behind the line? I&#x27;m below it, so a little back pressure.” “No rudder to hold it. That&#x27;s a slip or a skid this close to the ground.” “Middle point&#x27;s on the nose. Roll out, wings level, crab across.” “Other pylon on the wingtip, bank in, and same thing. Back to the middle point at about where I started.” Hold the pylon with the right pivotal altitude, no slips or skids No more than 40° of bank Wording conflict in the supplement: it says a pylon moving behind the wing reference means you&#x27;re above pivotal altitude. The Airplane Flying Handbook says the opposite (pylon moves ahead when you&#x27;re above, behind when you&#x27;re below). The supplement&#x27;s corrections (pylon forward → push, pylon back → pull) match the handbook, so the card follows the handbook. POH VB-2749 and the Flight Instructor ACS do not say which way the pylon moves.">
       <header>

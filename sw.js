@@ -1,6 +1,6 @@
 /* Scoped CFI Toolkit offline references. Only exact public shell paths or explicitly authorized media. */
 const PREFIX = 'cfi-toolkit-hub-';
-const VERSION = 'v17';
+const VERSION = 'v18';
 const CACHE = PREFIX + VERSION;
 const MEDIA = PREFIX + VERSION + '-ii-d';
 const SCOPE = new URL(self.registration.scope);
@@ -8,6 +8,9 @@ const SHELL = [
   '', 'index.html', 'resource-data.js', 'resource-search.js', 'keyword-search-v1.js',
   'offline-guide.html', 'icon-192.png', 'manifest.webmanifest', 'toolkit-home.css',
   'maneuvers/', 'maneuvers/index.html',
+  'maneuvers/whiteboard-cues/FIA-Maneuver-Whiteboard-Cues-4Pack.pdf', 'maneuvers/whiteboard-cues/VIII-D-Whiteboard-Cue.pdf',
+  'maneuvers/whiteboard-cues/IX-C-Whiteboard-Cue.pdf', 'maneuvers/whiteboard-cues/IX-D-Whiteboard-Cue.pdf',
+  'maneuvers/whiteboard-cues/IX-E-Whiteboard-Cue.pdf',
   'presentations/', 'presentations/index.html', 'presentations/task-index.js',
   'presentations/quick-cards.js', 'presentations/presentations.js', 'presentations/default-study-profile.json',
   'acs/', 'acs/index.html', 'acs/FOI-ACS-Annotated-A-to-F.pdf',
