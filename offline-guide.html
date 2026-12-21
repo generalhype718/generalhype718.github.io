@@ -1,13 +1,87 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Toolkit • Offline setup</title><link rel="stylesheet" href="toolkit-home.css"><style>body{max-width:50rem;margin:auto;padding:1.2rem;font:1.05rem/1.55 system-ui;color:#153429;background:#faf8f2}a{color:#164e44}li{margin:.5rem 0}</style></head>
-<body><a class="cfi-home" href="https://generalhype718.github.io/">⌂ Toolkit</a><a href="index.html">CFI Toolkit home</a><h1>Verify your offline reference set</h1>
-<p>The downloadable reference packet is a study backup, not live operational data or examiner approval. Do not assume that a Home Screen shortcut, a previously opened tab, or a file visible only in iCloud is available offline.</p>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CFI Toolkit · Offline setup</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{max-width:50rem;margin:auto;padding:1.15rem;font:1rem/1.55 system-ui;color:#153429;background:#faf8f2}a{color:#125844}li{margin:.45rem 0}h1,h2{line-height:1.2}section{margin:1.3rem 0;padding:1rem;background:#fff;border:1px solid #c5d3ca;border-radius:.8rem}section h2{margin:.12rem 0 .6rem}button{background:#164e44;color:#fff;font:inherit;font-weight:650;border:0;border-radius:.5rem;padding:.65rem .82rem;margin:.25rem .3rem .25rem 0;min-height:44px;cursor:pointer}button[disabled]{opacity:.55;cursor:wait}:focus-visible{outline:3px solid #594baa;outline-offset:3px}#status{padding:.75rem;background:#edf4ef;border-radius:.4rem}#cache-info:empty{display:none}small{display:block}
+</style></head>
+<body><a href="index.html">← CFI Toolkit home</a>
+<h1>Verify your offline reference set</h1>
+<p>Offline copies are for study, not a flight release or examiner approval. A Home Screen shortcut, an already-open page, or an iCloud thumbnail does not prove the files will open with the network off.</p>
+<section>
+<h2>1. Prepare this browser while online</h2>
+<p>The Toolkit, its built-in teaching cards, the FOI Decoder, Archer calculator, and the text/flashcard part of Daily Recall are the core study tools. The Principles of Flight II-D lesson has a separate optional download for its audio, captions, and pictures. Daily Recall's Drive audio is still online-only. External links, current weather, NOTAMs, and linked Google Drive lessons are not part of this cache.</p>
+<button id="prepare" type="button">Save study pages</button>
+<button id="audio" type="button">Save II-D audio and slides</button>
+<button id="check" type="button">Check what's saved</button>
+<p id="status" role="status" aria-live="polite">Cache has not been checked on this browser yet.</p>
+<ul id="cache-info"></ul>
+<noscript><p>With JavaScript off, use the separately saved PDF references below.</p></noscript>
+</section>
+<section>
+<h2>2. Keep independent PDFs on the iPad</h2>
+<p>This web page does not distribute the ZIP. If you already received a separate Toolkit reference ZIP, unzip it in Files, move it to <b>On My iPad</b>, and open <b>Start-Here.pdf</b> there. If you don't have that ZIP, use the links below while online and save the PDFs locally. Do not publish your personal records or lesson files.</p>
+<ul>
+<li><a href="https://www.faa.gov/training_testing/testing/acs/cfi_airplane_acs_25.pdf">FAA CFI Airplane ACS (PDF)</a></li>
+<li><a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_61-65K.pdf">FAA AC 61-65K endorsements (PDF)</a>; <a href="https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.current/documentNumber/61-65">check the current amendment</a></li>
+<li><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/aviation_instructors_handbook">FAA Aviation Instructor's Handbook (chapter PDFs)</a></li>
+<li><a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61">14 CFR Part 61</a>, <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91">Part 91</a>, <a href="https://www.faa.gov/air_traffic/publications/">AIM</a>, and <a href="https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd/">Chart Supplement</a> (save the pages you'll use)</li>
+<li>Add the approved POH/AFM, supplements, W&amp;B records and checklists for your actual aircraft. These are not included here.</li>
+</ul>
+</section>
+<section>
+<h2>3. Test in airplane mode on your actual device</h2>
 <ol>
-<li>Save the ZIP, unzip it in Files, and move the folder to <b>On My iPad</b>. If Files previews HTML without running its search, use <b>Start-Here.pdf</b> and open the cited source PDFs directly. Add them to Goodnotes or Books if that matches your setup.</li>
-<li>Download your approved tail-specific POH/AFM, supplements, relevant CFR extracts and essential checklists separately. Save the current AIM and chart pages needed for your exercise. Keep privately owned lesson materials and deficiency records out of public storage.</li>
-<li>Close Safari and your reader, switch on Airplane Mode, explicitly turn Wi-Fi off, and reopen the files. Check whether the contents are locally available, not just their thumbnails.</li>
-<li>Find CFI ACS Area X, night solo AC 61-65K A.5, retesting A.77, written-test deficiencies A.2, and AIH 2-12, 3-11, 4-2, 7-7 and 9-10, plus your approved POH checklist. Log the elapsed time and any missing documents. Reboot and repeat with network still off.</li>
-<li>Confirm allowed use with your evaluator. Bring a paper or local PDF backup, and verify current winds, forecasts, NOTAMs, charts, requirements and aircraft data online when appropriate before using anything for a flight.</li>
+<li>Open your study tools and source files while online first. Disable both Wi-Fi and cellular (Airplane Mode alone can leave Wi-Fi on). Close Safari and the PDF reader, then reopen in a fresh tab. Repeat after restarting the device with networking still off. Storage policies can remove browser caches.</li>
+<li>Try a FOI code and a Daily Recall flip; run a sample W&amp;B input change; open a second II-D slide and, if downloaded, play and seek in its audio. Switching tools in both directions catches cache conflicts.</li>
+<li>Open source files, not just their thumbnails. Look up ACS Area X, AC 61-65K A.5 and A.77, and your approved checklist. Record which routes worked and whether you got to the page fast enough. If anything fails, use the separately saved PDFs or print essential pages.</li>
 </ol>
-<p>Any software-assisted recommendation must be verified in current primary sources. Stop and use the approved checklist or sound flight judgment instead of searching while immediate action is needed.</p>
-</body></html>
+<p>Confirm acceptable material with your evaluator. Check current requirements and operational data before flight; the approved checklist and safe aircraft handling take priority over searching.</p>
+</section>
+<script>
+(function(){
+  const status=document.getElementById('status'), info=document.getElementById('cache-info');
+  const buttons=[...document.querySelectorAll('button')];
+  const labels={toolkit:'Toolkit and built-in teaching cards',recall:'Daily Recall text/flashcards',principles:'II-D lesson page',archer:'Archer calculator page',decoder:'FOI Decoder page'};
+  function busy(v){buttons.forEach(b=>b.disabled=v);}
+  function show(message){status.textContent=message;}
+  function paint(r){
+    info.replaceChildren();
+    for(const [key,label] of Object.entries(labels)){
+      const row=document.createElement('li'); row.textContent=label+': '+(r.groups[key]?'files found in this browser cache':'not confirmed in this browser cache'); info.append(row);
+    }
+    const m=document.createElement('li');
+    m.textContent='II-D audio, captions and pictures: '+r.mediaCount+' of '+r.mediaTotal+' media files found.';
+    info.append(m);
+    show('Cache checked. This is not an airplane-mode pass: reopen and use each tool with your device offline.');
+  }
+  async function worker(){
+    if(!('serviceWorker' in navigator) || !window.isSecureContext || !/^https?:$/.test(location.protocol)) throw Error('This browser cannot set up Toolkit caching here. Use the PDF references below.');
+    const reg=await navigator.serviceWorker.getRegistration(new URL('./',location.href)) || await navigator.serviceWorker.register('./sw.js');
+    if(reg.active) return reg.active;
+    const active=await Promise.race([navigator.serviceWorker.ready.then(r=>r.active),new Promise((_,reject)=>setTimeout(()=>reject(Error('The service worker is not active yet. Open the Toolkit online, wait a moment, then reload this guide.')),18000))]);
+    if(!active) throw Error('The service worker is not active yet. Reload online and try again.');
+    return active;
+  }
+  async function ask(type){
+    const sw=await worker();
+    return await new Promise((resolve,reject)=>{
+      const channel=new MessageChannel();
+      const timer=setTimeout(()=>{channel.port1.close();reject(Error(type==='cfi-offline-status'?'Cache status unavailable. Reopen the Toolkit online and reload this guide (an older cached copy may still be active).':'Cache preparation was not confirmed. Check what\x27s saved before relying on it.'));}, type==='cfi-offline-ii-d'?150000:type==='cfi-offline-prepare'?60000:7000);
+      channel.port1.onmessage=e=>{
+        clearTimeout(timer); channel.port1.close();
+        if(e.data?.groups) resolve(e.data);
+        else reject(Error(e.data?.error || 'This cache version could not be verified.'));
+      };
+      sw.postMessage({type},[channel.port2]);
+    });
+  }
+  function run(type,working){
+    busy(true); show(working);
+    ask(type).then(paint).catch(e=>{info.replaceChildren();show(e.message);}).finally(()=>busy(false));
+  }
+  document.getElementById('prepare').addEventListener('click',()=>run('cfi-offline-prepare','Saving the study pages. Keep this page open.'));
+  document.getElementById('audio').addEventListener('click',()=>run('cfi-offline-ii-d','Saving the II-D lesson media. Keep this page open; this can use mobile data.'));
+  document.getElementById('check').addEventListener('click',()=>run('cfi-offline-status','Checking browser storage…'));
+})();
+</script></body></html>

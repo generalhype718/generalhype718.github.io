@@ -104,12 +104,16 @@ button.link{background:none;border:0;color:var(--green);text-decoration:underlin
 @media (min-width:1100px){.toolbar{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 64px);z-index:30}}
 [hidden] { display:none !important; }
 @media (max-width:520px){:root{font-size:17px}.top h1{font-size:1.7rem}.card{padding:14px 14px 12px}.k{min-width:56px}}
+#private,#summary{scroll-margin-top:calc(env(safe-area-inset-top, 0px) + 16px)}
+#private > summary{min-height:44px;padding:8px 0;cursor:pointer}
+#private .return{display:inline-flex;min-height:44px;align-items:center;padding:0 4px}
+.card{scroll-margin-top:calc(env(safe-area-inset-top, 0px) + 16px)}
+@media (min-width:1100px){.card{scroll-margin-top:220px}}
 </style>
 </head>
 <body>
-<a class="cfi-home" href="https://generalhype718.github.io/">⌂ Toolkit</a>
 <header class="top"><div class="top-inner">
-  <a class="back" href="/">&larr; CFI Toolkit</a>
+  <a class="back" href="/" aria-label="CFI Toolkit home">&larr; CFI Toolkit</a>
   <p class="kicker">CFI-ASEL checkride</p>
   <h1>Presentations</h1>
   <p>Find the FAA standard, brief a lesson, and check what a learner can actually do. Quick cards are rehearsal aids, not approvals, aircraft checklists, or full slide decks.</p>
@@ -117,11 +121,12 @@ button.link{background:none;border:0;color:var(--green);text-decoration:underlin
 <main>
   <section class="panel" id="summary" aria-live="polite"></section>
   <details class="panel more" id="private">
-    <summary>Private study profile (this tab only)</summary>
+    <summary>Study profile</summary>
     <p>Lesson links load with this page. Choose a study profile JSON to replace them in this tab. The file is read in this tab's memory; it is not uploaded or put in the address bar. Refreshing restores the published lesson links. Use a trusted device and do not share a private file. Legacy decks flagged as obsolete are not opened here.</p>
     <label class="sel">Study profile JSON <input type="file" id="profile" accept=".json,application/json"></label>
     <button class="link" id="forget" type="button" disabled>Clear this tab’s private profile</button>
     <p id="profile-message" class="note" aria-live="polite">Loading lesson links.</p>
+    <p><a class="return" id="return-to-task" href="#summary">Back to rehearsal index</a></p>
   </details>
   <div class="toolbar">
     <details class="panel more"><summary>High-priority initial ASEL rehearsal routes</summary>

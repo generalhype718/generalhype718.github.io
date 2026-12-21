@@ -25,6 +25,7 @@
   let defaultProfile = null;
   let profileSource = "none";
   let profileEpoch = 0;
+  let lastTask = "";
   let marks = {};
   try { marks=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; } catch(e){}
   function saveMarks(){try{localStorage.setItem(KEY,JSON.stringify(marks));}catch(e){}}
@@ -94,7 +95,7 @@
     const p=profileFor(t.key);
     let h="";
     if(p.codes.length){h+='<div class="badges">'+p.codes.map(c=>'<span class="badge">'+esc(c.code)+(c.status?' · '+esc(c.status):'')+'</span>').join("")+"</div>";}
-    if(p.links.length){h+='<details class="teach" open><summary>Lesson files</summary><p>Check version and sharing before presenting.</p><ul>'+p.links.map(l=>'<li><a href="'+esc(l.url)+'" referrerpolicy="no-referrer" target="_blank" rel="noopener noreferrer">'+esc(l.label)+'</a></li>').join("")+'</ul></details>';}
+    if(p.links.length){h+='<details class="teach" data-panel="files" open><summary>Lesson files</summary><p>Check version and sharing before presenting.</p><ul>'+p.links.map(l=>'<li><a href="'+esc(l.url)+'" referrerpolicy="no-referrer" target="_blank" rel="noopener noreferrer">'+esc(l.label)+'</a></li>').join("")+'</ul></details>';}
     return h;
   }
   function makeCard(t){
@@ -105,13 +106,13 @@
       '<label class="prac">Practice <select data-k="'+t.key+'" aria-label="Practice status for '+esc(t.name)+'">'+
       ["Needs rehearsal","Ready for practice"].map(o=>'<option'+(mark(t.key)===o?' selected':'')+'>'+o+'</option>').join("")+'</select></label></div>';
     if(c){
-      h+='<details class="teach quick"><summary>Teach and check</summary>'+
+      h+='<details class="teach quick" data-panel="quick"><summary>Teach and check</summary>'+
       '<p><b>Objective:</b> '+esc(c.objective)+'</p><p><b>Teach:</b> '+esc(c.teach)+'</p><p><b>Scenario:</b> '+esc(c.scenario)+'</p><p><b>Ask:</b> '+esc(c.check)+'</p><p><b>Completion:</b> '+esc(c.criterion)+'</p><ul>';
       for(let i=0;i<c.refs.length;i+=2)h+='<li><a href="'+esc(c.refs[i+1])+'" target="_blank" rel="noopener noreferrer">'+esc(c.refs[i])+'</a></li>';
       h+='</ul></details>';
-      for(const e of c.additional||[])h+='<details class="teach"><summary>Another scenario: '+esc(e.scenario)+'</summary><p>'+esc(e.teach)+'</p><p><b>Ask:</b> '+esc(e.check)+'</p></details>';
+      (c.additional||[]).forEach((e,i)=>{h+='<details class="teach" data-panel="scenario-'+i+'"><summary>Another scenario: '+esc(e.scenario)+'</summary><p>'+esc(e.teach)+'</p><p><b>Ask:</b> '+esc(e.check)+'</p></details>';});
     }
-    h+='<details class="teach"><summary>Teach it without slides</summary><p>'+esc(t.prompt)+'</p></details>'+copyLinks(t);
+    h+='<details class="teach" data-panel="alternate"><summary>Teach it without slides</summary><p>'+esc(t.prompt)+'</p></details>'+copyLinks(t);
     return h+"</article>";
   }
   function eligible(t){return (!state.area||t.area===state.area)&&(!state.material||mat(t)===state.material)&&(!state.practice||mark(t.key)===state.practice)&&(!state.focus||profileFor(t.key).codes.length);}
@@ -127,6 +128,15 @@
     return parts.length>0&&parts.every(w=>hay.includes(w));
   }
   function render(){
+    const previous=$("list");
+    const active=document.activeElement;
+    const activeCard=active?.closest?.(".card");
+    const previousCards=[...previous.querySelectorAll(".card")];
+    const anchor=previousCards.find(c=>c.getBoundingClientRect().bottom>0);
+    const anchorTop=anchor?.getBoundingClientRect().top;
+    const opened=new Map(previousCards.map(c=>[c.id,new Map([...c.querySelectorAll("details[data-panel]")].map(d=>[d.dataset.panel,d.open]))]));
+    const controls='a[href],select,summary,button';
+    const activeIndex=activeCard?[...activeCard.querySelectorAll(controls)].indexOf(active):-1;
     const q=state.q;
     const fast=routes.filter(([re])=>re.test(q)).flatMap(([,keys])=>keys);
     const list=tasks.filter(t=>eligible(t)&&(find(t,q)||fast.includes(t.key)));
@@ -137,9 +147,26 @@
       h+=makeCard(t);
     }
     if(!list.length)h='<div class="empty">No match. Try an exact ACS task, fewer keywords, or clear filters. For endorsements and aviation rules, use the <a href="/">Toolkit home</a> or the <a href="'+ACS+'">FAA ACS</a> directly.</div>';
-    $("list").innerHTML=h;
+    previous.innerHTML=h;
+    for(const card of previous.querySelectorAll(".card")){
+      const before=opened.get(card.id);
+      if(before)for(const d of card.querySelectorAll("details[data-panel]"))if(before.has(d.dataset.panel))d.open=before.get(d.dataset.panel);
+    }
+    const anchorNow=anchor&&$(anchor.id);
+    if(anchorNow&&typeof anchorTop==="number"){
+      const delta=anchorNow.getBoundingClientRect().top-anchorTop;
+      if(delta)window.scrollBy(0,delta);
+    }
+    if(activeIndex>=0){
+      const nextCard=$(activeCard.id);
+      const next=active.dataset.k?nextCard?.querySelector(".prac select"):nextCard?.querySelectorAll(controls)[activeIndex];
+      (next||$("f-prac")).focus({preventScroll:true});
+    }
     $("count").textContent="Showing "+list.length+" of "+tasks.length+" tasks";
     $("route-note").textContent=fast.length?"Suggested task routes first. Always verify the official source.":"Try an ACS code or a short topic such as ‘pressure altitude’.";
+    updateSummary();
+  }
+  function updateSummary(){
     $("summary").innerHTML='<h2>Rehearsal index</h2><div class="sum"><span>'+tasks.length+' ASEL tasks</span><span>'+
       tasks.filter(t=>QUICK_CARDS[t.key]).length+' quick cards</span><span>'+
       tasks.filter(t=>mark(t.key)==="Ready for practice").length+' marked ready locally</span></div>';
@@ -181,8 +208,11 @@
   $("list").addEventListener("change",e=>{
     const k=e.target.dataset.k;
     if(!known.has(k))return;
+    lastTask=k;
     marks[k]=e.target.value;
-    saveMarks();render();
+    saveMarks();
+    if(state.practice){render();return;}
+    updateSummary();
   });
   $("reset").onclick=()=>{if(confirm("Reset all local practice marks?")){marks={};saveMarks();render();}};
   const seen=new Set();
@@ -194,12 +224,42 @@
   const initial=(new URLSearchParams(location.search).get("q")||"").trim().slice(0,180);
   if(initial){$("q").value=initial;state.q=initial;}
   render();
-  function scrollTask(){
-    if(/^#t-(?:I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIV)-[A-P]$/.test(location.hash)){
-      const target=$(location.hash.slice(1));if(target)target.scrollIntoView();
+  function rememberTask(e){
+    const card=e.target.closest?.(".card");
+    if(card&&known.has(card.id.slice(2)))lastTask=card.id.slice(2);
+  }
+  $("list").addEventListener("click",rememberTask);
+  $("list").addEventListener("focusin",rememberTask);
+  function navigateHash(){
+    if(location.hash==="#private"){
+      const panel=$("private");
+      const back=$("return-to-task");
+      const task=lastTask&&$("t-"+lastTask);
+      back.href=task?"#"+task.id:"#summary";
+      back.textContent=task?"Back to "+lastTask:"Back to rehearsal index";
+      panel.open=true;
+      panel.querySelector("summary").focus({preventScroll:true});
+      panel.scrollIntoView({block:"start"});
+      return;
+    }
+    const key=location.hash.slice(3);
+    if(location.hash.startsWith("#t-")&&known.has(key)){
+      const task=$("t-"+key);
+      if(task){lastTask=key;task.scrollIntoView({block:"start"});}
     }
   }
-  scrollTask();
+  $("return-to-task").addEventListener("click",e=>{
+    e.preventDefault();
+    const task=lastTask&&$("t-"+lastTask);
+    const target=task||$("summary");
+    $("private").open=false;
+    history.replaceState(null,"","#"+target.id);
+    const heading=target.querySelector(task?"h3":"h2");
+    if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+    target.scrollIntoView({block:"start"});
+  });
+  window.addEventListener("hashchange",navigateHash);
+  navigateHash();
   const defaultEpoch=profileEpoch;
   fetch(new URL("default-study-profile.json",location.href).href).then(r=>{
     if(!r.ok)throw Error("default profile");
@@ -212,7 +272,6 @@
     profileSource="default";
     profileStatus(data,"default");
     render();
-    scrollTask();
   }).catch(()=>{
     if(profileSource!=="import"&&profileEpoch===defaultEpoch){
       $("profile-message").textContent="Lesson links could not be loaded. Import a study profile JSON to show them in this tab.";
