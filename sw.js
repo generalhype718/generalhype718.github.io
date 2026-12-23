@@ -1,6 +1,6 @@
 /* Scoped CFI Toolkit offline references. Only exact public shell paths or explicitly authorized media. */
 const PREFIX = 'cfi-toolkit-hub-';
-const VERSION = 'v21';
+const VERSION = 'v22';
 const CACHE = PREFIX + VERSION;
 const MEDIA = PREFIX + VERSION + '-ii-d';
 const SCOPE = new URL(self.registration.scope);

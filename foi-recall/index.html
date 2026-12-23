@@ -162,10 +162,27 @@ body.drive-open .d-close{display:inline-flex}
 .d-loop[aria-pressed="true"]{background:#f6e8bd!important;border-color:#f6e8bd!important;color:#3a2a00!important}
 .d-looprow{margin-top:8px}
 .d-loopmini{min-height:44px;padding:4px 12px;border-radius:999px;border:2px solid rgba(243,247,244,.55);background:transparent;color:var(--green-ink);font:800 .85rem/1 system-ui,-apple-system,sans-serif;white-space:nowrap;touch-action:manipulation;flex:none}
-.d-top span:first-child{white-space:nowrap}
+.d-top span:first-child{white-space:normal;min-width:0;line-height:1.2}
 .d-loopmini[aria-pressed="true"]{background:#f6e8bd;border-color:#f6e8bd;color:#3a2a00}
 .d-top{align-items:center}
 .d-ctl button .ic{display:block;font-size:1.35rem;line-height:1.1}
+.d-topctl{display:flex;align-items:center;gap:6px;flex:none}
+.d-speedmini{min-height:44px;min-width:62px;padding:4px 10px;border-radius:999px;border:2px solid rgba(243,247,244,.55);background:transparent;color:var(--green-ink);font:800 .85rem/1 system-ui,-apple-system,sans-serif;white-space:nowrap;touch-action:manipulation;flex:none;font-variant-numeric:tabular-nums}
+.d-step b{display:inline-block;min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+.d-speedrow .d-step button[disabled]{opacity:.4}
+/* Voice speed sits beside Thinking pause so the launch screen keeps its current height */
+#dBody .d-duo{justify-content:space-between;gap:10px;margin-top:8px}
+.d-duo-g{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1 1 0;min-width:0}
+.d-duo-l{font:700 .85rem/1.1 system-ui,-apple-system,sans-serif;white-space:nowrap}
+.d-duo .d-step{display:flex;align-items:center;gap:4px}
+.d-duo .d-step button{min-width:48px;min-height:46px;padding:0 10px}
+.d-duo .d-step button[disabled]{opacity:.4}
+.d-duo .d-step b{min-width:52px}
+/* reclaim the ~17px the two-line Pause/Speed pair adds, so all 4 Start buttons stay above the bottom bar */
+#dBody:not(.d-compact-top) .d-heard{line-height:1.25}
+#dBody:not(.d-compact-top) .d-tsub{line-height:1.2}
+#dBody:not(.d-compact-top) .d-row{margin-top:4px}
+#dBody:not(.d-compact-top) .d-duo{margin-top:5px}
 
 /* Drive setup: compact intro so the task picker, Loop and all 4 Start buttons fit on one iPhone screen */
 #dBody .d-intro{font-size:1.2rem;line-height:1.25;margin:4px 0 4px}
@@ -475,8 +492,53 @@ function audioEl(){
   AU.preload = 'auto';
   AU.setAttribute('playsinline', '');
   AU.setAttribute('webkit-playsinline', '');
+  bindSpeed(AU);
+  applySpeed(AU);
   return AU;
 }
+/* ---------- Voice speed (preview) ----------
+   Drive Mode playback speed, 0.70x-1.15x in 0.05 steps, default 1.00x, remembered in localStorage (foi_drive_speed).
+   Pitch stays natural (preservesPitch). iOS Safari can reset playbackRate to 1 when audio.src changes, so the rate is
+   re-applied right after every src change and again on loadedmetadata / loadeddata / canplay / play / playing / ratechange. */
+const SPEED_KEY = 'foi_drive_speed';
+const SPEED_MIN = 0.70, SPEED_MAX = 1.15, SPEED_STEP = 0.05;
+const SPEED_PILL = [0.75, 0.80, 0.85, 0.90, 0.95, 1.00];   // active-playback pill cycle
+function speedNorm(v){ v = Math.round(v / SPEED_STEP) * SPEED_STEP; return Math.min(SPEED_MAX, Math.max(SPEED_MIN, Math.round(v * 100) / 100)); }
+function speedRaw(){ let v = 1; try { const s = localStorage.getItem(SPEED_KEY); if (s !== null && s !== '' && !isNaN(+s)) v = +s; } catch(e){} return speedNorm(v); }
+let driveSpeed = speedRaw();
+function speedText(v){ return v.toFixed(2) + '\u00d7'; }
+function applySpeed(a){
+  if (!a) return;
+  try { a.preservesPitch = true; } catch(e){}
+  try { a.mozPreservesPitch = true; } catch(e){}
+  try { a.webkitPreservesPitch = true; } catch(e){}
+  try { if (Math.abs(a.playbackRate - driveSpeed) > 0.001) a.playbackRate = driveSpeed; } catch(e){}
+}
+function bindSpeed(a){
+  if (!a || a.__speedBound) return;
+  a.__speedBound = true;
+  ['loadedmetadata', 'loadeddata', 'canplay', 'play', 'playing'].forEach(ev => a.addEventListener(ev, () => applySpeed(a)));
+  a.addEventListener('ratechange', () => { if (Math.abs(a.playbackRate - driveSpeed) > 0.001) applySpeed(a); });   // undo an outside reset
+}
+function speedSave(){ try { localStorage.setItem(SPEED_KEY, driveSpeed.toFixed(2)); } catch(e){} applySpeed(AU); driveUI(); }
+/* Launch-screen stepper: - / + in 0.05 steps */
+function setSpeed(d){ driveSpeed = speedNorm(speedRaw() + d); speedSave(); }
+/* Active-playback pill: step through 0.75 -> 0.80 -> 0.85 -> 0.90 -> 0.95 -> 1.00 -> 0.75 without stopping playback */
+function cycleSpeed(){
+  const cur = speedRaw();
+  const next = SPEED_PILL.find(x => x > cur + 0.001);
+  driveSpeed = next == null ? SPEED_PILL[0] : next;
+  speedSave();
+}
+function speedStepRow(){
+  return '<div class="d-row d-speedrow"><span>Voice speed<br><small style="font-weight:500;opacity:.8">Andrew, natural pitch</small></span>'
+    + '<span class="d-step"><button type="button" onclick="setSpeed(-0.05)" aria-label="Slower voice"' + (driveSpeed <= SPEED_MIN + 0.001 ? ' disabled' : '') + '>\u2212</button> <b id="dSpeedVal">' + speedText(driveSpeed) + '</b> <button type="button" onclick="setSpeed(0.05)" aria-label="Faster voice"' + (driveSpeed >= SPEED_MAX - 0.001 ? ' disabled' : '') + '>+</button></span></div>';
+}
+function speedPill(){
+  return '<button type="button" class="d-speedmini" id="dSpeedMini" aria-label="Voice speed ' + speedText(driveSpeed) + '. Tap to change." onclick="cycleSpeed()">' + speedText(driveSpeed) + '</button>';
+}
+/* Inter-letter / between-card beats relax a little at slower speeds (capped at 1.6x the normal beat) */
+function beatMs(ms){ return driveSpeed >= 1 ? ms : Math.min(Math.round(ms / driveSpeed), Math.round(ms * 1.6)); }
 /* iOS only allows audio to start from a tap. Call this inside the Start / Resume tap: it plays a silent clip on the shared element. */
 function unlockAudio(){
   const a = audioEl();
@@ -635,6 +697,7 @@ function playClip(id, fallbackText, run, label){
         if (done) return;
         pausedByUs = false;
         if (failed) { restart(); return; }
+        applySpeed(a);
         const p = a.play(); if (p && p.catch) p.catch(err => { if (err && err.name === 'NotAllowedError') fail('blocked'); });
       },
       restartFromPause: false
@@ -660,7 +723,7 @@ function playClip(id, fallbackText, run, label){
       cur.restartFromPause = why !== 'interrupted' ? false : false;
       driveUI(); driveButtons(); mediaState('paused');
     }
-    function restart(){ failed = false; try { a.currentTime = 0; } catch(e){} const p = a.play(); if (p && p.catch) p.catch(() => {}); lastMove = Date.now(); }
+    function restart(){ failed = false; try { a.currentTime = 0; } catch(e){} applySpeed(a); const p = a.play(); if (p && p.catch) p.catch(() => {}); lastMove = Date.now(); }
     function fin(st){ if (done) return; done = true; res(st); }
     function cleanup(keepSrc){
       clearTimeout(timer); if (raf) cancelAnimationFrame(raf); raf = 0;
@@ -679,7 +742,7 @@ function playClip(id, fallbackText, run, label){
       const now = Date.now();
       if (a.currentTime !== lastT) { lastT = a.currentTime; lastMove = now; if (a.currentTime > 0) started = true; }
       const el = now - t0 - pausedMs;
-      const limit = (dur ? dur * 1000 : 20000) + 8000;
+      const limit = ((dur ? dur * 1000 : 20000) + 8000) / Math.min(driveSpeed, 1);   // slower speed = longer clip
       if ((!started && now - lastMove > 8000) || (started && !a.paused && now - lastMove > 6000) || el > limit) {
         fail('timeout'); timer = setTimeout(watch, 250); return;
       }
@@ -695,6 +758,7 @@ function playClip(id, fallbackText, run, label){
     a.addEventListener('pause', onPause); a.addEventListener('stalled', onStalled);
     try { a.pause(); } catch(e){}
     a.src = AUDIO_BASE + id + '.mp3';
+    applySpeed(a);   // iOS may reset playbackRate on src change
     try { a.currentTime = 0; } catch(e){}
     const p = a.play();
     if (p && p.catch) p.catch(err => {
@@ -716,7 +780,7 @@ function speakOne(text, run){
     cancelSpeech();
     let u;
     try { u = new SpeechSynthesisUtterance(text); } catch(e) { return res('error'); }
-    u.lang = 'en-US'; u.rate = 0.95;
+    u.lang = 'en-US'; u.rate = Math.max(0.1, Math.min(10, 0.95 * driveSpeed));
     let done = false, started = false, timer = null;
     const fin = st => { if (done) return; done = true; clearTimeout(timer); if (DV && DV.cur === cur) DV.cur = null; res(st); };
     const cur = {kind:'tts', cancel: () => fin('cancel'), hold(){}, resume(){}};
@@ -724,7 +788,7 @@ function speakOne(text, run){
     u.onstart = () => { started = true; };
     u.onend = () => fin('ok');
     u.onerror = e => { const er = e && e.error; fin(er === 'interrupted' || er === 'canceled' ? 'cancel' : 'error'); };
-    const limit = 6000 + text.length * 130, startLimit = 8000;
+    const limit = (6000 + text.length * 130) / Math.min(driveSpeed, 1), startLimit = 8000;
     const t0 = Date.now(); let pausedAt = 0, pausedMs = 0;
     (function watch(){
       if (done) return;
@@ -931,16 +995,16 @@ async function deepLoop(){
       DV.count = null;
     }
     DV.phase = 'Full-depth explanation'; DV.deep.answered = true; driveUI();
-    if (!(await wait(350, run))) return;
+    if (!(await wait(beatMs(350), run))) return;
     for (let k = 0; k < sc.lines.length; k++) {
       DV.deep.active = k; driveUI();
       if (!(await deepSpeak(sc.lines[k].text, run, de && de.ans[k] ? de.ans[k] : null))) return;
-      if (!(await wait(550, run))) return;
+      if (!(await wait(beatMs(550), run))) return;
     }
     DV.deep.active = sc.lines.length; driveUI();
     DV.pos++;
     if (driveLoopSel && DV.q.length && DV.pos >= DV.q.length) { DV.pos = 0; DV.looped = (DV.looped || 0) + 1; }   // Loop task: back to card 1
-    if (!(await wait(700, run))) return;
+    if (!(await wait(beatMs(700), run))) return;
   }
   if (DV && run === DV.run) {
     DV.state = 'done'; DV.phase = 'Finished'; DV.paused = false; driveUI(); driveButtons(); releaseWake();
@@ -951,7 +1015,7 @@ function deepUI(box){
   const p = DV.q[DV.pos]; const g = p ? G[p.gid] : null;
   const dp = DV.deep || {sc: g ? deepScript(g) : {lines:[]}, active: -1, answered: false};
   const ans = DV.phase === 'Full-depth explanation';
-  let h = taskStrip(true) + '<div class="d-top"><span>Deep Explain · ' + (driveTask === 'all' ? '' : 'Task ' + driveTask + ' · ') + Math.min(DV.pos+1, DV.q.length) + '/' + DV.q.length + '</span>' + loopPill(true) + '</div>'
+  let h = taskStrip(true) + '<div class="d-top"><span>Deep Explain · ' + (driveTask === 'all' ? '' : 'Task ' + driveTask + ' · ') + Math.min(DV.pos+1, DV.q.length) + '/' + DV.q.length + '</span><span class="d-topctl">' + speedPill() + loopPill(true) + '</span></div>'
     + (DV.paused ? '<button class="d-resume" onclick="driveToggle()">' + (DV.stalled ? '⚠ ' + esc(DV.stallMsg) + '<br>' : '') + 'Tap to resume</button>' : '')
     + '<div class="d-phase">' + esc(DV.phase) + '</div>';
   if (!g) { box.innerHTML = h; return; }
@@ -1126,7 +1190,8 @@ function driveUIBody(box){
       + taskStrip(false)
       + '<div class="d-tsub">' + driveTaskLabel(driveTask) + ' · ' + driveDeck('deep', driveTask).length + ' acronym cards<small>' + driveCountsText(driveTask) + '</small></div>'
       + '<div class="d-row d-looprow"><span>Repeat the task<br><small style="font-weight:500;opacity:.8">over and over</small></span>' + loopPill(false) + '</div>'
-      + '<div class="d-row"><span>Thinking pause</span><span><button onclick="setPause(-1)">−</button> <b id="dPauseLen">'+(pauseRaw()<5?Math.max(0,pauseRaw()):pauseSecs())+' s</b> <button onclick="setPause(1)">+</button></span></div>'
+      + '<div class="d-row d-duo"><span class="d-duo-g"><span class="d-duo-l">Thinking pause</span><span class="d-step"><button onclick="setPause(-1)">−</button> <b id="dPauseLen">'+(pauseRaw()<5?Math.max(0,pauseRaw()):pauseSecs())+' s</b> <button onclick="setPause(1)">+</button></span></span>'
+      + '<span class="d-duo-g"><span class="d-duo-l">Voice speed</span><span class="d-step"><button type="button" onclick="setSpeed(-0.05)" aria-label="Slower voice"' + (driveSpeed <= SPEED_MIN + 0.001 ? ' disabled' : '') + '>−</button> <b id="dSpeedVal">' + speedText(driveSpeed) + '</b> <button type="button" onclick="setSpeed(0.05)" aria-label="Faster voice"' + (driveSpeed >= SPEED_MAX - 0.001 ? ' disabled' : '') + '>+</button></span></span></div>'
       + '<div class="d-row"><button style="flex:1" onclick="driveStart(false)">Start Drive</button></div>'
       + '<div class="d-row"><button style="flex:1" onclick="driveStart(true)">Start Mock (A–F + Zero to Hero)</button></div>'
       + '<div class="d-row"><button style="flex:1" onclick="driveStart(\'board\')">Start Full whiteboard (board order)</button></div>'
@@ -1144,7 +1209,7 @@ function driveUIBody(box){
   const p = DV.q[DV.pos]; const c = p ? cueOf(p) : {top:'', big:'', text:''};
   const showAns = DV.phase === 'Correct answer';
   const lyr = DV.lyr;
-  box.innerHTML = taskStrip(true) + '<div class="d-top"><span>' + (driveMock === 'board' ? 'Whiteboard' : (driveMock ? 'Mock' : 'Drive') + (driveTask === 'all' ? '' : ' · Task ' + driveTask)) + ' · ' + Math.min(DV.pos+1, DV.q.length) + '/' + DV.q.length + '</span>' + loopPill(true) + '</div>'
+  box.innerHTML = taskStrip(true) + '<div class="d-top"><span>' + (driveMock === 'board' ? 'Whiteboard' : (driveMock ? 'Mock' : 'Drive') + (driveTask === 'all' ? '' : ' · Task ' + driveTask)) + ' · ' + Math.min(DV.pos+1, DV.q.length) + '/' + DV.q.length + '</span><span class="d-topctl">' + speedPill() + loopPill(true) + '</span></div>'
     + (DV.paused ? '<button class="d-resume" onclick="driveToggle()">' + (DV.stalled ? '⚠ ' + esc(DV.stallMsg) + '<br>' : '') + 'Tap to resume</button>' : '')
     + '<div class="d-phase">' + esc(DV.phase) + '</div>'
     + '<div class="d-cue d-cue-sm">' + esc(c.top) + (c.big && p && p.kind !== 'wb' ? ' · ' + esc(c.big) : (c.big ? ' · ' + esc(c.big) : '')) + '</div>'
