@@ -104,7 +104,8 @@
       '<div class="meta">Area '+t.area+' · <a href="'+source(t)+'" target="_blank" rel="noopener">FAA ACS printed p. '+Number(t.page)+' (PDF page '+(Number(t.page)+7)+')</a></div>'+
       '<div class="status"><span class="pill '+(c?"s-Drafted":"s-Notbuilt")+'">'+mat(t)+'</span>'+
       '<label class="prac">Practice <select data-k="'+t.key+'" aria-label="Practice status for '+esc(t.name)+'">'+
-      ["Needs rehearsal","Ready for practice"].map(o=>'<option'+(mark(t.key)===o?' selected':'')+'>'+o+'</option>').join("")+'</select></label></div>';
+      ["Needs rehearsal","Ready for practice"].map(o=>'<option'+(mark(t.key)===o?' selected':'')+'>'+o+'</option>').join("")+'</select></label></div>'+
+      '<div class="audio-bar" data-id="'+t.key+'"><button type="button" class="ab-play" data-act="play">▶ Andrew Voice</button><button type="button" class="ab-all" data-act="all" aria-pressed="false">Play all from here</button></div>';
     if(c){
       h+='<details class="teach quick" data-panel="quick"><summary>Teach and check</summary>'+
       '<p><b>Objective:</b> '+esc(c.objective)+'</p><p><b>Teach:</b> '+esc(c.teach)+'</p><p><b>Scenario:</b> '+esc(c.scenario)+'</p><p><b>Ask:</b> '+esc(c.check)+'</p><p><b>Completion:</b> '+esc(c.criterion)+'</p><ul>';
@@ -165,6 +166,7 @@
     $("count").textContent="Showing "+list.length+" of "+tasks.length+" tasks";
     $("route-note").textContent=fast.length?"Suggested task routes first. Always verify the official source.":"Try an ACS code or a short topic such as ‘pressure altitude’.";
     updateSummary();
+    document.dispatchEvent(new CustomEvent("presentations-rendered"));
   }
   function updateSummary(){
     $("summary").innerHTML='<h2>Rehearsal index</h2><div class="sum"><span>'+tasks.length+' ASEL tasks</span><span>'+

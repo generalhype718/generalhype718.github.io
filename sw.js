@@ -1,8 +1,9 @@
 /* Scoped CFI Toolkit offline references. Only exact public shell paths or explicitly authorized media. */
 const PREFIX = 'cfi-toolkit-hub-';
-const VERSION = 'v22';
+const VERSION = 'v23';
 const CACHE = PREFIX + VERSION;
 const MEDIA = PREFIX + VERSION + '-ii-d';
+const PRES_AUDIO = PREFIX + VERSION + '-pres-audio';
 const SCOPE = new URL(self.registration.scope);
 const SHELL = [
   '', 'index.html', 'resource-data.js', 'resource-search.js', 'keyword-search-v1.js',
@@ -12,7 +13,8 @@ const SHELL = [
   'maneuvers/whiteboard-cues/IX-C-Whiteboard-Cue.pdf', 'maneuvers/whiteboard-cues/IX-D-Whiteboard-Cue.pdf',
   'maneuvers/whiteboard-cues/IX-E-Whiteboard-Cue.pdf',
   'presentations/', 'presentations/index.html', 'presentations/task-index.js',
-  'presentations/quick-cards.js', 'presentations/presentations.js', 'presentations/default-study-profile.json',
+  'presentations/quick-cards.js', 'presentations/presentations.js', 'presentations/andrew-voice.js',
+  'presentations/default-study-profile.json', 'presentations/audio/index.json',
   'acs/', 'acs/index.html', 'acs/FOI-ACS-Annotated-A-to-F.pdf',
   ...Array.from({length:6}, (_,i) => 'acs/pages/acs-'+(i+1)+'.webp')
 ];
@@ -31,7 +33,7 @@ const urlFor = path => new URL(path, SCOPE).href;
 const shellUrls = new Set([...SHELL, ...STUDY].map(urlFor));
 const mediaUrls = new Set(MEDIA_FILES.map(urlFor));
 const textStudyGroups = {
-  toolkit: ['', 'offline-guide.html', 'resource-data.js', 'resource-search.js', 'keyword-search-v1.js', 'toolkit-home.css', 'presentations/', 'presentations/task-index.js', 'presentations/quick-cards.js', 'presentations/presentations.js'],
+  toolkit: ['', 'offline-guide.html', 'resource-data.js', 'resource-search.js', 'keyword-search-v1.js', 'toolkit-home.css', 'presentations/', 'presentations/task-index.js', 'presentations/quick-cards.js', 'presentations/presentations.js', 'presentations/andrew-voice.js', 'presentations/audio/index.json'],
   recall: ['foi-recall/'],
   principles: ['audio/II-D/', 'audio/II-D/audio/index.json'],
   archer: ['archer-wb/'],
@@ -52,7 +54,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE && key !== MEDIA).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE && key !== MEDIA && key !== PRES_AUDIO).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -94,11 +96,12 @@ self.addEventListener('fetch', event => {
   url.search = ''; url.hash = '';
   const link = url.href;
   const isMedia = mediaUrls.has(link);
-  if (!isMedia && !shellUrls.has(link)) return;
+  const isPresAudio = /\/presentations\/audio\/[^/]+\.(?:mp3|json)$/.test(url.pathname);
+  if (!isMedia && !isPresAudio && !shellUrls.has(link)) return;
   event.respondWith((async () => {
-    const cacheName = isMedia ? MEDIA : CACHE;
+    const cacheName = isMedia ? MEDIA : isPresAudio ? PRES_AUDIO : CACHE;
     const hit = await stored(cacheName, link).catch(() => null);
-    if (isMedia && hit) return mediaRange(req,hit);
+    if ((isMedia || (isPresAudio && link.endsWith('.mp3'))) && hit) return mediaRange(req,hit);
     try {
       const response = await fetch(req);
       if (response.status >= 500 && hit) return hit;

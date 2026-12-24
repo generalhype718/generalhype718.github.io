@@ -1,0 +1,351 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "label": "Andrew Voice",
+  "tasks": {
+    "I-A": {
+      "name": "Effects of Human Behavior and Communication on the Learning Process",
+      "area": "I",
+      "dur": 31.224
+    },
+    "I-B": {
+      "name": "Learning Process",
+      "area": "I",
+      "dur": 72.96
+    },
+    "I-C": {
+      "name": "Course Development, Lesson Plans, and Classroom Training Techniques",
+      "area": "I",
+      "dur": 30.432
+    },
+    "I-D": {
+      "name": "Student Evaluation, Assessment, and Testing",
+      "area": "I",
+      "dur": 29.232
+    },
+    "I-E": {
+      "name": "Elements of Effective Teaching in a Professional Environment",
+      "area": "I",
+      "dur": 33.528
+    },
+    "I-F": {
+      "name": "Elements of Effective Teaching that Include Risk Management and Accident Prevention",
+      "area": "I",
+      "dur": 36.12
+    },
+    "II-A": {
+      "name": "Human Factors",
+      "area": "II",
+      "dur": 34.656
+    },
+    "II-B": {
+      "name": "Visual Scanning and Collision Avoidance",
+      "area": "II",
+      "dur": 30.648
+    },
+    "II-C": {
+      "name": "Runway Incursion Avoidance",
+      "area": "II",
+      "dur": 36.192
+    },
+    "II-D": {
+      "name": "Principles of Flight",
+      "area": "II",
+      "dur": 87.624
+    },
+    "II-E": {
+      "name": "Aircraft Flight Controls and Operation of Systems",
+      "area": "II",
+      "dur": 77.856
+    },
+    "II-F": {
+      "name": "Performance and Limitations",
+      "area": "II",
+      "dur": 86.304
+    },
+    "II-G": {
+      "name": "National Airspace System",
+      "area": "II",
+      "dur": 80.52
+    },
+    "II-H": {
+      "name": "Navigation Systems and Radar Services",
+      "area": "II",
+      "dur": 101.328
+    },
+    "II-I": {
+      "name": "Navigation and Cross-Country Flight Planning",
+      "area": "II",
+      "dur": 74.496
+    },
+    "II-J": {
+      "name": "14 CFR and Publications",
+      "area": "II",
+      "dur": 92.736
+    },
+    "II-K": {
+      "name": "Endorsements and Logbook Entries",
+      "area": "II",
+      "dur": 207.216
+    },
+    "II-M": {
+      "name": "Night Operations",
+      "area": "II",
+      "dur": 33.432
+    },
+    "II-N": {
+      "name": "High Altitude Operations - Supplemental Oxygen",
+      "area": "II",
+      "dur": 26.136
+    },
+    "II-O": {
+      "name": "High Altitude Operations - Pressurization",
+      "area": "II",
+      "dur": 27.72
+    },
+    "III-A": {
+      "name": "Pilot Qualifications",
+      "area": "III",
+      "dur": 108.696
+    },
+    "III-B": {
+      "name": "Airworthiness Requirements",
+      "area": "III",
+      "dur": 104.616
+    },
+    "III-C": {
+      "name": "Weather Information",
+      "area": "III",
+      "dur": 90.672
+    },
+    "IV-A": {
+      "name": "Maneuver Lesson",
+      "area": "IV",
+      "dur": 75.792
+    },
+    "V-A": {
+      "name": "Preflight Assessment",
+      "area": "V",
+      "dur": 68.664
+    },
+    "V-B": {
+      "name": "Flight Deck Management",
+      "area": "V",
+      "dur": 72.312
+    },
+    "V-C": {
+      "name": "Engine Starting",
+      "area": "V",
+      "dur": 69.936
+    },
+    "V-D": {
+      "name": "Taxiing, Airport Signs, and Lighting (ASEL, AMEL)",
+      "area": "V",
+      "dur": 81.72
+    },
+    "V-F": {
+      "name": "Before Takeoff Check",
+      "area": "V",
+      "dur": 69.84
+    },
+    "VI-A": {
+      "name": "Communications, Light Signals, and Runway Lighting Systems",
+      "area": "VI",
+      "dur": 81.168
+    },
+    "VI-B": {
+      "name": "Traffic Patterns",
+      "area": "VI",
+      "dur": 65.28
+    },
+    "VII-A": {
+      "name": "Normal Takeoff and Climb",
+      "area": "VII",
+      "dur": 87.792
+    },
+    "VII-B": {
+      "name": "Normal Approach and Landing",
+      "area": "VII",
+      "dur": 80.4
+    },
+    "VII-C": {
+      "name": "Soft-Field Takeoff and Climb (ASEL)",
+      "area": "VII",
+      "dur": 83.208
+    },
+    "VII-D": {
+      "name": "Soft-Field Approach and Landing (ASEL)",
+      "area": "VII",
+      "dur": 79.368
+    },
+    "VII-E": {
+      "name": "Short-Field Takeoff and Maximum Performance Climb (ASEL, AMEL)",
+      "area": "VII",
+      "dur": 94.104
+    },
+    "VII-F": {
+      "name": "Short-Field Approach and Landing (ASEL, AMEL)",
+      "area": "VII",
+      "dur": 87.0
+    },
+    "VII-M": {
+      "name": "Slip to a Landing (ASEL, ASES)",
+      "area": "VII",
+      "dur": 82.68
+    },
+    "VII-N": {
+      "name": "Go-Around/Rejected Landing",
+      "area": "VII",
+      "dur": 79.8
+    },
+    "VII-O": {
+      "name": "Power-Off 180° Accuracy Approach and Landing (ASEL, ASES)",
+      "area": "VII",
+      "dur": 89.304
+    },
+    "VIII-A": {
+      "name": "Straight-and-Level Flight",
+      "area": "VIII",
+      "dur": 33.744
+    },
+    "VIII-B": {
+      "name": "Level Turns",
+      "area": "VIII",
+      "dur": 31.896
+    },
+    "VIII-C": {
+      "name": "Straight Climbs and Climbing Turns",
+      "area": "VIII",
+      "dur": 35.04
+    },
+    "VIII-D": {
+      "name": "Straight Descents and Descending Turns",
+      "area": "VIII",
+      "dur": 83.592
+    },
+    "IX-A": {
+      "name": "Steep Turns",
+      "area": "IX",
+      "dur": 77.496
+    },
+    "IX-B": {
+      "name": "Steep Spiral (ASEL, ASES)",
+      "area": "IX",
+      "dur": 77.544
+    },
+    "IX-C": {
+      "name": "Chandelles (ASEL, ASES)",
+      "area": "IX",
+      "dur": 80.592
+    },
+    "IX-D": {
+      "name": "Lazy Eights (ASEL, ASES)",
+      "area": "IX",
+      "dur": 76.608
+    },
+    "IX-E": {
+      "name": "Ground Reference Maneuvers",
+      "area": "IX",
+      "dur": 80.4
+    },
+    "IX-F": {
+      "name": "Eights on Pylons (ASEL, ASES)",
+      "area": "IX",
+      "dur": 81.504
+    },
+    "X-A": {
+      "name": "Maneuvering During Slow Flight",
+      "area": "X",
+      "dur": 84.816
+    },
+    "X-B": {
+      "name": "Demonstration of Flight Characteristics at Various Configurations and Airspeeds (ASEL and ASES)",
+      "area": "X",
+      "dur": 106.32
+    },
+    "X-C": {
+      "name": "Power-Off Stalls",
+      "area": "X",
+      "dur": 90.024
+    },
+    "X-D": {
+      "name": "Power-On Stalls",
+      "area": "X",
+      "dur": 81.816
+    },
+    "X-E": {
+      "name": "Accelerated Stalls",
+      "area": "X",
+      "dur": 86.304
+    },
+    "X-F": {
+      "name": "Cross-Controlled Stall Demonstration (ASEL, ASES)",
+      "area": "X",
+      "dur": 85.56
+    },
+    "X-G": {
+      "name": "Elevator Trim Stall Demonstration (ASEL, ASES)",
+      "area": "X",
+      "dur": 80.88
+    },
+    "X-H": {
+      "name": "Secondary Stall Demonstration (ASEL, ASES)",
+      "area": "X",
+      "dur": 79.776
+    },
+    "X-I": {
+      "name": "Spin Awareness and Spins",
+      "area": "X",
+      "dur": 90.528
+    },
+    "XI-A": {
+      "name": "Straight-and-Level Flight",
+      "area": "XI",
+      "dur": 67.632
+    },
+    "XI-B": {
+      "name": "Constant Airspeed Climbs",
+      "area": "XI",
+      "dur": 70.224
+    },
+    "XI-C": {
+      "name": "Constant Airspeed Descents",
+      "area": "XI",
+      "dur": 68.256
+    },
+    "XI-D": {
+      "name": "Turns to Headings",
+      "area": "XI",
+      "dur": 64.152
+    },
+    "XI-E": {
+      "name": "Recovery from Unusual Flight Attitudes",
+      "area": "XI",
+      "dur": 92.808
+    },
+    "XII-A": {
+      "name": "Emergency Descent",
+      "area": "XII",
+      "dur": 84.96
+    },
+    "XII-B": {
+      "name": "Emergency Approach and Landing (Simulated) (ASEL, ASES)",
+      "area": "XII",
+      "dur": 89.088
+    },
+    "XII-C": {
+      "name": "Systems and Equipment Malfunctions",
+      "area": "XII",
+      "dur": 88.44
+    },
+    "XII-D": {
+      "name": "Emergency Equipment and Survival Gear",
+      "area": "XII",
+      "dur": 84.576
+    },
+    "XIV-A": {
+      "name": "After Landing, Parking, and Securing (ASEL, AMEL)",
+      "area": "XIV",
+      "dur": 85.68
+    }
+  }
+}
