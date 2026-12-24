@@ -1,1 +1,96 @@
-{"voice":"en-US-AndrewMultilingualNeural","label":"Andrew Voice","tasks":{"II-A":{"pages":42,"slides":20,"dur":3080.2}}}
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "label": "Andrew Voice",
+ "tasks": {
+  "I-C": {
+   "pages": 33,
+   "slides": 17,
+   "dur": 2502.8
+  },
+  "I-D": {
+   "pages": 26,
+   "slides": 21,
+   "dur": 1353.3
+  },
+  "I-E": {
+   "pages": 20,
+   "slides": 9,
+   "dur": 1368.9
+  },
+  "I-F": {
+   "pages": 33,
+   "slides": 21,
+   "dur": 2216.4
+  },
+  "II-A": {
+   "pages": 42,
+   "slides": 20,
+   "dur": 3080.2
+  },
+  "II-C": {
+   "pages": 25,
+   "slides": 8,
+   "dur": 2057.2
+  },
+  "II-D": {
+   "pages": 22,
+   "slides": 10,
+   "dur": 1781.1
+  },
+  "II-F": {
+   "pages": 46,
+   "slides": 19,
+   "dur": 3969.4
+  },
+  "II-H": {
+   "pages": 55,
+   "slides": 25,
+   "dur": 4021.2
+  },
+  "II-I": {
+   "pages": 58,
+   "slides": 28,
+   "dur": 4378.3
+  },
+  "II-J": {
+   "pages": 30,
+   "slides": 16,
+   "dur": 2270.9
+  },
+  "II-K": {
+   "pages": 26,
+   "slides": 17,
+   "dur": 2106.3
+  },
+  "II-M": {
+   "pages": 17,
+   "slides": 5,
+   "dur": 1162.7
+  },
+  "III-A": {
+   "pages": 34,
+   "slides": 16,
+   "dur": 2674.2
+  },
+  "III-C": {
+   "pages": 36,
+   "slides": 22,
+   "dur": 2929.7
+  },
+  "X-B": {
+   "pages": 57,
+   "slides": 40,
+   "dur": 4424.5
+  },
+  "X-C": {
+   "pages": 20,
+   "slides": 8,
+   "dur": 1290.0
+  },
+  "X-I": {
+   "pages": 21,
+   "slides": 8,
+   "dur": 1546.6
+  }
+ }
+}

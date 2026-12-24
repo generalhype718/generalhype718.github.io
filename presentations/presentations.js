@@ -7,7 +7,7 @@
   const $ = (id) => document.getElementById(id);
   const tasks = TASK_INDEX.tasks.filter(t => t.asel);
   // Tasks that have a side-by-side viewer with Andrew Voice (presentations/side-by-side/?task=KEY).
-  const SBS_VOICE = new Set(["II-A"]);
+  const SBS_VOICE = new Set(["I-C","I-D","I-E","I-F","II-A","II-C","II-D","II-F","II-H","II-I","II-J","II-K","II-M","III-A","III-C","X-B","X-C","X-I"]);
   const known = new Set(tasks.map(t => t.key));
   const state = {q:"", area:"", material:"", practice:"", focus:false};
   const stopwords = new Set("a an can could do does how i is me my the this to we what when why with would you should for it be of please are and".split(" "));
