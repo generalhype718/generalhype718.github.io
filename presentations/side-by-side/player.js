@@ -239,7 +239,7 @@
     else if (x0 >= pw) { pill.style.left = pct(x0); pill.style.top = pct(y0); pill.style.setProperty("--tx", "calc(-100% - 6px)"); pill.style.setProperty("--ty", "0px"); }
     else {
       const below = y0 - v.y0 < 0.04;
-      pill.style.left = pct(x0); pill.style.top = pct(below ? y1 : y0);
+      pill.style.left = pct(Math.max(0, Math.min(x0, 1 - pw))); pill.style.top = pct(below ? y1 : y0);
       pill.style.setProperty("--tx", "0px"); pill.style.setProperty("--ty", below ? "5px" : "calc(-100% - 5px)");
     }
     layer.classList.add("on");
