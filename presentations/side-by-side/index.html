@@ -37,14 +37,24 @@
         <select id="deckSelect" aria-label="Choose presentation"></select>
       </label>
       <span id="pos" class="pos" aria-live="polite"></span>
+      <button type="button" id="guideBtn" aria-pressed="true" hidden title="Spotlight what to look at and point to on the slide, in sync with the cue card">◎ Slide Guide</button>
       <button type="button" id="presentBtn" aria-pressed="false" title="Hide the voice controls for presenting">Presenting mode (hide voice)</button>
     </div>
 
     <div class="stage">
       <figure class="slidepane">
-        <button type="button" class="slidebtn" id="slideBtn" aria-label="Tap to zoom the slide">
-          <img id="slideImg" alt="Slide" decoding="async">
-        </button>
+        <div class="slidewrap" id="slideWrap">
+          <div class="slidecanvas" id="slideCanvas">
+            <button type="button" class="slidebtn" id="slideBtn" aria-label="Tap to zoom the slide">
+              <img id="slideImg" alt="Slide" decoding="async">
+            </button>
+            <div class="sg-layer" id="sgLayer" aria-hidden="true">
+              <div class="sg-spot" id="sgSpot"></div>
+              <div class="sg-hover" id="sgHover"></div>
+              <div class="sg-pill" id="sgPill"></div>
+            </div>
+          </div>
+        </div>
         <figcaption class="sans" id="slideCap">Tap the slide to zoom</figcaption>
       </figure>
 
