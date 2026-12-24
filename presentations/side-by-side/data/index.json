@@ -76,6 +76,21 @@
    "pages": 36,
    "slides": 22,
    "dur": 2929.7
+  },
+  "X-B": {
+   "pages": 57,
+   "slides": 40,
+   "dur": 4424.5
+  },
+  "X-C": {
+   "pages": 20,
+   "slides": 8,
+   "dur": 1290.0
+  },
+  "X-I": {
+   "pages": 21,
+   "slides": 8,
+   "dur": 1546.6
   }
  }
 }
