@@ -6,6 +6,8 @@
   const KEY = "cfi-presentations-practice-v1";
   const $ = (id) => document.getElementById(id);
   const tasks = TASK_INDEX.tasks.filter(t => t.asel);
+  // Tasks that have a side-by-side viewer with Andrew Voice (presentations/side-by-side/?task=KEY).
+  const SBS_VOICE = new Set(["II-A"]);
   const known = new Set(tasks.map(t => t.key));
   const state = {q:"", area:"", material:"", practice:"", focus:false};
   const stopwords = new Set("a an can could do does how i is me my the this to we what when why with would you should for it be of please are and".split(" "));
@@ -106,6 +108,7 @@
       '<label class="prac">Practice <select data-k="'+t.key+'" aria-label="Practice status for '+esc(t.name)+'">'+
       ["Needs rehearsal","Ready for practice"].map(o=>'<option'+(mark(t.key)===o?' selected':'')+'>'+o+'</option>').join("")+'</select></label></div>'+
       '<div class="audio-bar" data-id="'+t.key+'"><button type="button" class="ab-play" data-act="play">▶ Andrew Voice</button><button type="button" class="ab-all" data-act="all" aria-pressed="false">Play all from here</button></div>';
+    if(SBS_VOICE.has(t.key))h+='<a class="sbs-link" href="side-by-side/?task='+encodeURIComponent(t.key)+'">▶ Side-by-side + Andrew Voice<span>Slide + cue card, with Andrew reading the cue side</span></a>';
     if(c){
       h+='<details class="teach quick" data-panel="quick"><summary>Teach and check</summary>'+
       '<p><b>Objective:</b> '+esc(c.objective)+'</p><p><b>Teach:</b> '+esc(c.teach)+'</p><p><b>Scenario:</b> '+esc(c.scenario)+'</p><p><b>Ask:</b> '+esc(c.check)+'</p><p><b>Completion:</b> '+esc(c.criterion)+'</p><ul>';

@@ -117,6 +117,10 @@ button.link{background:none;border:0;color:var(--green);text-decoration:underlin
 .audio-bar .ab-all[aria-pressed=true]{background:var(--goldbg);color:var(--gold);border-color:#7a5200}
 .card.is-current{outline:4px solid #7a5200;outline-offset:3px}
 body.hide-practice .audio-bar,body.hide-practice .practice-note{display:none}
+.sbs-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;margin:8px 0 4px;padding:8px 12px;border-radius:12px;border:2px solid #7a5200;background:#f6e8bd;color:#143028;text-decoration:none;text-align:center;font:800 1rem system-ui,-apple-system,sans-serif;touch-action:manipulation}
+.sbs-link span{font-weight:600;font-size:.82rem;color:#3d342b}
+.sbs-link:visited{color:#143028}
+body.hide-practice .sbs-link{display:none}
 .player{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--green);color:var(--green-ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.35);font-family:system-ui,-apple-system,sans-serif;transform:translateY(110%);transition:transform .2s}
 .player.show{transform:none}
 .player .inner{width:min(900px,100%);margin:0 auto}

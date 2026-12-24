@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#143028">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Side-by-side">
+<title>Side-by-side + Andrew Voice | CFI Toolkit</title>
+<link rel="stylesheet" href="../../toolkit-home.css">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<a class="cfi-home" href="https://generalhype718.github.io/">⌂ Toolkit</a>
+<header class="top">
+  <div class="top-inner">
+    <nav class="nav" aria-label="Back">
+      <a class="back" href="../">← Presentations</a>
+      <a class="back" href="../../">⌂ Toolkit</a>
+    </nav>
+    <p class="kicker">Side-by-side · Andrew Voice practice</p>
+    <h1 id="deckTitle">Side-by-side + Andrew Voice</h1>
+    <p class="practice-note">Practice only. Andrew reads the cue side (DO / SAY / CHECK) page by page. Stop it before you present.</p>
+  </div>
+</header>
+
+<main id="app">
+  <section id="picker" class="panel" hidden>
+    <h2>Choose a side-by-side presentation</h2>
+    <ul id="deckList" class="decks"></ul>
+  </section>
+
+  <section id="viewer" hidden>
+    <div class="bar sans">
+      <label class="decksel">Presentation
+        <select id="deckSelect" aria-label="Choose presentation"></select>
+      </label>
+      <span id="pos" class="pos" aria-live="polite"></span>
+      <button type="button" id="presentBtn" aria-pressed="false" title="Hide the voice controls for presenting">Presenting mode (hide voice)</button>
+    </div>
+
+    <div class="stage">
+      <figure class="slidepane">
+        <button type="button" class="slidebtn" id="slideBtn" aria-label="Tap to zoom the slide">
+          <img id="slideImg" alt="Slide" decoding="async">
+        </button>
+        <figcaption class="sans" id="slideCap">Tap the slide to zoom</figcaption>
+      </figure>
+
+      <section class="cuepane" aria-label="Cue card">
+        <div class="cuehead">
+          <h2 id="cueTitle"></h2>
+          <span class="time sans" id="cueTime"></span>
+        </div>
+        <div class="cue" id="cue"></div>
+      </section>
+    </div>
+  </section>
+  <p id="err" class="panel" hidden></p>
+</main>
+
+<div class="ctl sans" id="ctl" hidden>
+  <div class="seekrow">
+    <span id="tNow">0:00</span>
+    <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek within this page">
+    <span id="tDur">0:00</span>
+  </div>
+  <div class="btnrow">
+    <button type="button" id="prevBtn" aria-label="Previous page">⏮<span>Prev</span></button>
+    <button type="button" id="playBtn" class="primary" aria-label="Play">▶<span>Play</span></button>
+    <button type="button" id="nextBtn" aria-label="Next page">⏭<span>Next</span></button>
+    <button type="button" id="repeatBtn" aria-label="Repeat this page">↻<span>Repeat</span></button>
+    <button type="button" id="autoBtn" aria-pressed="true" aria-label="Auto-advance to the next page">⇥<span>Auto</span></button>
+    <button type="button" id="speedBtn" aria-label="Playback speed">1.0×<span>Speed</span></button>
+    <button type="button" id="listBtn" aria-label="Jump to a page">☰<span>Pages</span></button>
+  </div>
+</div>
+
+<div id="pages" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Jump to a page">
+  <div class="sheet-in">
+    <div class="sheet-top sans"><b id="pagesTitle">Pages</b><button type="button" id="pagesClose">Close</button></div>
+    <ol id="pageList" class="pagelist"></ol>
+  </div>
+</div>
+
+<div id="zoom" hidden role="dialog" aria-modal="true" aria-label="Slide zoom">
+  <img id="zoomImg" alt="Slide, zoomed">
+  <button type="button" id="zoomX" aria-label="Close zoom">✕</button>
+</div>
+
+<audio id="audio" preload="auto" playsinline></audio>
+<script src="../task-index.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

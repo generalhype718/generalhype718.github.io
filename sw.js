@@ -1,6 +1,6 @@
 /* Scoped CFI Toolkit offline references. Only exact public shell paths or explicitly authorized media. */
 const PREFIX = 'cfi-toolkit-hub-';
-const VERSION = 'v23';
+const VERSION = 'v24';
 const CACHE = PREFIX + VERSION;
 const MEDIA = PREFIX + VERSION + '-ii-d';
 const PRES_AUDIO = PREFIX + VERSION + '-pres-audio';
@@ -15,6 +15,8 @@ const SHELL = [
   'presentations/', 'presentations/index.html', 'presentations/task-index.js',
   'presentations/quick-cards.js', 'presentations/presentations.js', 'presentations/andrew-voice.js',
   'presentations/default-study-profile.json', 'presentations/audio/index.json',
+  'presentations/side-by-side/', 'presentations/side-by-side/index.html', 'presentations/side-by-side/player.js',
+  'presentations/side-by-side/player.css', 'presentations/side-by-side/data/index.json',
   'acs/', 'acs/index.html', 'acs/FOI-ACS-Annotated-A-to-F.pdf',
   ...Array.from({length:6}, (_,i) => 'acs/pages/acs-'+(i+1)+'.webp')
 ];
