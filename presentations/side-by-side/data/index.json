@@ -90,7 +90,8 @@
     "III-A": {
       "pages": 34,
       "slides": 16,
-      "dur": 2674.2
+      "dur": 2674.2,
+      "regions": 1
     },
     "III-B": {
       "pages": 18,
