@@ -1,1 +1,51 @@
-{"voice":"en-US-AndrewMultilingualNeural","label":"Andrew Voice","tasks":{"II-A":{"pages":42,"slides":20,"dur":3080.2}}}
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "label": "Andrew Voice",
+ "tasks": {
+  "I-C": {
+   "pages": 33,
+   "slides": 17,
+   "dur": 2502.8
+  },
+  "I-D": {
+   "pages": 26,
+   "slides": 21,
+   "dur": 1353.3
+  },
+  "I-E": {
+   "pages": 20,
+   "slides": 9,
+   "dur": 1368.9
+  },
+  "I-F": {
+   "pages": 33,
+   "slides": 21,
+   "dur": 2216.4
+  },
+  "II-A": {
+   "pages": 42,
+   "slides": 20,
+   "dur": 3080.2
+  },
+  "II-C": {
+   "pages": 25,
+   "slides": 8,
+   "dur": 2057.2
+  },
+  "II-D": {
+   "pages": 22,
+   "slides": 10,
+   "dur": 1781.1
+  },
+  "II-F": {
+   "pages": 46,
+   "slides": 19,
+   "dur": 3969.4
+  },
+  "II-H": {
+   "pages": 55,
+   "slides": 25,
+   "dur": 4021.2
+  }
+ }
+}
