@@ -36,7 +36,8 @@
   "II-C": {
    "pages": 25,
    "slides": 8,
-   "dur": 2057.2
+   "dur": 2057.2,
+   "regions": 1
   },
   "II-D": {
    "pages": 22,
