@@ -20,7 +20,8 @@
   "I-F": {
    "pages": 33,
    "slides": 21,
-   "dur": 2216.4
+   "dur": 2216.4,
+   "regions": 1
   },
   "II-A": {
    "pages": 42,

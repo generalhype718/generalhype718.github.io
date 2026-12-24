@@ -8,6 +8,7 @@
   const SPEED_KEY = "sbs_andrew_speed";
   const AUTO_KEY = "sbs_andrew_auto";
   const PRESENT_KEY = "sbs_presenting";
+  const GUIDE_KEY = "sbs_slide_guide";
   const LAG = 0.08;
   const audio = $("audio");
 
@@ -32,6 +33,12 @@
   let raf = 0;
   let seeking = false;
   let wantPlay = false;
+  // Slide Guide (optional per deck: data/<task>-regions.json, flagged by "regions" in data/index.json)
+  let regions = null;
+  let guideOn = store.get(GUIDE_KEY, "1") !== "0";
+  let guideSig = "";
+  let guideLi = -1;
+  let boxPool = [];
 
   function savedSpeed() {
     const v = parseFloat(store.get(SPEED_KEY, "1"));
@@ -84,6 +91,11 @@
     if (!index.tasks[t]) { showPicker(); $("err").hidden = false; $("err").textContent = "No side-by-side deck for " + t + ". Choose one below."; return; }
     task = t;
     deck = await getJSON("data/" + encodeURIComponent(t) + ".json");
+    regions = null;
+    if (index.tasks[t].regions) {
+      try { regions = await getJSON("data/" + encodeURIComponent(t) + "-regions.json"); } catch (e) { regions = null; }
+    }
+    applyGuideUi();
     document.title = t + (names[t] ? " " + names[t] : "") + " · Side-by-side + Andrew Voice | CFI Toolkit";
     $("deckTitle").textContent = t + (names[t] ? " · " + names[t] : "") + " · Side-by-side";
     $("picker").hidden = true;
@@ -114,8 +126,8 @@
     const lineEls = [...cue.querySelectorAll(".ln")];
     p.lines.forEach((ln, li) => {
       const spans = [...lineEls[li].querySelectorAll(".w")];
-      ln.w.forEach((w, wi) => words.push({ el: spans[wi], t: w[1], line: lineEls[li] }));
-      if (ln.label) labels.push({ el: lineEls[li].querySelector(".lab"), t: ln.labelStart != null ? ln.labelStart : (ln.w[0] ? ln.w[0][1] : 0), line: lineEls[li] });
+      ln.w.forEach((w, wi) => words.push({ el: spans[wi], t: w[1], line: lineEls[li], li: li, wi: wi }));
+      if (ln.label) labels.push({ el: lineEls[li].querySelector(".lab"), t: ln.labelStart != null ? ln.labelStart : (ln.w[0] ? ln.w[0][1] : 0), line: lineEls[li], li: li });
     });
   }
 
@@ -141,6 +153,8 @@
     $("prevBtn").disabled = pos === 0;
     $("nextBtn").disabled = pos === deck.pages.length - 1;
     try { history.replaceState(null, "", "?task=" + encodeURIComponent(task) + "#p=" + p.n); } catch (e) {}
+    guideSig = "";
+    $("sgHover").classList.remove("on");
     highlight(0);
     updateList();
     // preload next slide + audio
@@ -176,6 +190,111 @@
     });
     document.querySelectorAll("#cue .ln.speaking").forEach(e => { if (e !== curLine) e.classList.remove("speaking"); });
     if (curLine && cur >= 0) curLine.classList.add("speaking");
+    // Slide Guide: the block being read is the later of (line of the current word, last label Andrew started)
+    let gli = cur >= 0 ? words[cur].li : -1, gwi = cur >= 0 ? words[cur].wi : -1;
+    labels.forEach(l => { if (time + LAG >= l.t && l.li > gli) { gli = l.li; gwi = -1; } });
+    updateGuide(gli, gwi);
+  }
+
+  /* ---------- Slide Guide ---------- */
+  function pageRegions() { return regions && deck && regions.pages ? (regions.pages[String(deck.pages[pos].n)] || null) : null; }
+  function activeBoxes(blk, wi) {
+    const steps = blk.b.filter(b => b.at != null);
+    let curAt = null;
+    if (steps.length) { curAt = steps[0].at; steps.forEach(b => { if (wi >= b.at) curAt = b.at; }); }
+    return blk.b.filter(b => b.at == null || b.at === curAt);
+  }
+  const pct = (v) => (v * 100).toFixed(3) + "%";
+  function updateGuide(li, wi) {
+    const pr = pageRegions();
+    const blk = guideOn && pr && li >= 0 ? pr[String(li)] : null;
+    const act = blk ? activeBoxes(blk, wi) : [];
+    const sig = blk ? pos + ":" + li + ":" + act.map(b => b.x + "," + b.y + "," + b.w).join("|") : "none";
+    if (sig === guideSig) return;
+    guideSig = sig;
+    guideLi = blk ? li : -1;
+    const layer = $("sgLayer");
+    document.querySelectorAll("#cue .ln.sg-link").forEach(e => e.classList.remove("sg-link", "sg-check"));
+    if (!blk || !act.length) { layer.classList.remove("on"); boxPool.forEach(d => d.classList.remove("on")); return; }
+    layer.dataset.s = blk.s;
+    let x0 = 1, y0 = 1, x1 = 0, y1 = 0;
+    act.forEach(b => { x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h); });
+    const spot = $("sgSpot");
+    spot.style.left = pct(x0); spot.style.top = pct(y0); spot.style.width = pct(x1 - x0); spot.style.height = pct(y1 - y0);
+    while (boxPool.length < act.length) { const d = document.createElement("div"); d.className = "sg-box"; layer.insertBefore(d, $("sgHover")); boxPool.push(d); }
+    boxPool.forEach((d, i) => {
+      const b = act[i];
+      if (!b) { d.classList.remove("on"); return; }
+      d.style.left = pct(b.x); d.style.top = pct(b.y); d.style.width = pct(b.w); d.style.height = pct(b.h);
+      d.classList.add("on");
+    });
+    const pill = $("sgPill");
+    const icon = { do: "\u25B6 ", say: "\u25CF ", check: "\u2713 ", cue: "\u25CE " }[blk.s] || "";
+    pill.textContent = icon + (blk.pill || "");
+    // Put the pill in open space beside the spotlight (right, then left); fall back to above / below it.
+    const cv = $("slideCanvas").getBoundingClientRect();
+    const v = regions && regions.view ? regions.view : { y0: 0, y1: 1 };
+    const pw = (pill.offsetWidth + 10) / (cv.width || 1);
+    if (1 - x1 >= pw) { pill.style.left = pct(x1); pill.style.top = pct(y0); pill.style.setProperty("--tx", "6px"); pill.style.setProperty("--ty", "0px"); }
+    else if (x0 >= pw) { pill.style.left = pct(x0); pill.style.top = pct(y0); pill.style.setProperty("--tx", "calc(-100% - 6px)"); pill.style.setProperty("--ty", "0px"); }
+    else {
+      const below = y0 - v.y0 < 0.04;
+      pill.style.left = pct(x0); pill.style.top = pct(below ? y1 : y0);
+      pill.style.setProperty("--tx", "0px"); pill.style.setProperty("--ty", below ? "5px" : "calc(-100% - 5px)");
+    }
+    layer.classList.add("on");
+    const lineEl = $("cue").querySelector('.ln[data-li="' + li + '"]');
+    if (lineEl) lineEl.classList.add("sg-link", ...(blk.s === "check" ? ["sg-check"] : []));
+  }
+  function applyGuideUi() {
+    const has = !!regions;
+    $("guideBtn").hidden = !has;
+    $("guideBtn").setAttribute("aria-pressed", String(guideOn));
+    $("guideBtn").setAttribute("aria-label", "Slide Guide " + (guideOn ? "on" : "off"));
+    document.body.classList.toggle("sg-off", !has || !guideOn);
+    document.body.classList.toggle("has-guide", has);
+    applyView();
+    guideSig = "";
+    if (!has || !guideOn) { $("sgLayer").classList.remove("on"); $("sgHover").classList.remove("on"); $("slideWrap").classList.remove("sg-clickable"); }
+  }
+  // Decks with region data show only the slide band of the tall image (regions.view), so the spotlight is never off-screen.
+  // The image and the overlay share one canvas, so normalized boxes stay locked to the picture at any size.
+  function applyView() {
+    const im = $("slideImg"), cv = $("slideCanvas"), wrap = $("slideWrap");
+    const nw = im.naturalWidth || 923, nh = im.naturalHeight || 1210;
+    const v = regions && regions.view ? regions.view : null;
+    const span = v ? Math.max(0.05, v.y1 - v.y0) : 1;
+    cv.style.top = v ? (-v.y0 / span * 100).toFixed(4) + "%" : "0%";
+    cv.style.height = (100 / span).toFixed(4) + "%";
+    wrap.style.setProperty("--ar", String(nw / (nh * span)));
+    wrap.style.setProperty("--ar-css", nw + " / " + (nh * span).toFixed(2));
+  }
+  function hitAt(clientX, clientY) {
+    const pr = pageRegions();
+    if (!pr || !guideOn) return null;
+    const r = $("slideCanvas").getBoundingClientRect();
+    const nx = (clientX - r.left) / r.width, ny = (clientY - r.top) / r.height;
+    let cands = [];
+    Object.keys(pr).forEach(k => pr[k].b.forEach(b => {
+      if (nx >= b.x && nx <= b.x + b.w && ny >= b.y && ny <= b.y + b.h) cands.push({ li: +k, b: b, a: b.w * b.h + (pr[k].s === "cue" ? 10 : 0) });
+    }));
+    if (!cands.length) return null;
+    const min = Math.min(...cands.map(c => c.a));
+    cands = cands.filter(c => c.a - min < 1e-6).sort((p, q) => p.li - q.li);
+    const i = cands.findIndex(c => c.li === guideLi);
+    return i >= 0 ? cands[(i + 1) % cands.length] : cands[0];
+  }
+  function jumpToBlock(li, wi) {
+    const ln = deck.pages[pos].lines[li];
+    if (!ln) return;
+    const lineEl = $("cue").querySelector('.ln[data-li="' + li + '"]');
+    if (presenting) { guideSig = ""; updateGuide(li, wi == null ? -1 : wi); if (lineEl) followScroll(lineEl); return; }
+    let t = ln.labelStart != null ? ln.labelStart : (ln.w[0] ? ln.w[0][1] : 0);
+    if (wi != null && ln.w[wi]) t = ln.w[wi][1] - 0.05;
+    try { audio.currentTime = Math.max(0, t); } catch (e) {}
+    highlight(Math.max(0, t));
+    if (lineEl) followScroll(lineEl);
+    playAudio();
   }
 
   function followScroll(el) {
@@ -242,10 +361,15 @@
     highlight(audio.currentTime);
   });
 
-  // tap a word to jump there
+  // tap a word to jump there (tap the label / block edge to jump to the block start)
   $("cue").addEventListener("click", (e) => {
     const w = e.target.closest(".w");
-    if (!w || presenting) return;
+    if (!w) {
+      const ln = e.target.closest(".ln");
+      if (ln && !ln.classList.contains("k-head")) jumpToBlock(+ln.dataset.li, null);
+      return;
+    }
+    if (presenting) { jumpToBlock(+w.dataset.li, null); return; }
     const li = +w.dataset.li;
     const spans = [...w.parentElement.querySelectorAll(".w")];
     const wi = spans.indexOf(w);
@@ -291,7 +415,27 @@
   // zoom
   function openZoom() { $("zoomImg").src = $("slideImg").src; $("zoom").hidden = false; }
   function closeZoom() { $("zoom").hidden = true; }
-  $("slideBtn").addEventListener("click", openZoom);
+  $("slideBtn").addEventListener("click", (e) => {
+    const h = hitAt(e.clientX, e.clientY);
+    if (h) { jumpToBlock(h.li, h.b.at != null ? h.b.at : null); return; }
+    openZoom();
+  });
+  $("slideWrap").addEventListener("mousemove", (e) => {
+    const h = hitAt(e.clientX, e.clientY);
+    const hv = $("sgHover");
+    $("slideWrap").classList.toggle("sg-clickable", !!h);
+    if (!h) { hv.classList.remove("on"); return; }
+    hv.style.left = pct(h.b.x); hv.style.top = pct(h.b.y); hv.style.width = pct(h.b.w); hv.style.height = pct(h.b.h);
+    hv.classList.add("on");
+  });
+  $("slideWrap").addEventListener("mouseleave", () => { $("sgHover").classList.remove("on"); $("slideWrap").classList.remove("sg-clickable"); });
+  $("slideImg").addEventListener("load", applyView);
+  $("guideBtn").addEventListener("click", () => {
+    guideOn = !guideOn;
+    store.set(GUIDE_KEY, guideOn ? "1" : "0");
+    applyGuideUi();
+    if (guideOn) highlight(audio.currentTime || 0);
+  });
   $("zoom").addEventListener("click", closeZoom);
 
   document.addEventListener("keydown", (e) => {
