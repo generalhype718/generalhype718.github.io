@@ -85,7 +85,8 @@
     "II-M": {
       "pages": 17,
       "slides": 5,
-      "dur": 1162.7
+      "dur": 1162.7,
+      "regions": 1
     },
     "III-A": {
       "pages": 34,
