@@ -116,7 +116,8 @@
     "X-C": {
       "pages": 20,
       "slides": 8,
-      "dur": 1290.0
+      "dur": 1290.0,
+      "regions": 1
     },
     "X-I": {
       "pages": 21,
