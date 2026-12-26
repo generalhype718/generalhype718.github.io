@@ -55,7 +55,9 @@
   function taskFromUrl() {
     const q = new URLSearchParams(location.search).get("task");
     const h = location.hash.replace(/^#/, "");
-    const t = (q || h || "").toUpperCase();
+    let t = (q || h || "").toUpperCase();
+    // II-O Pressurization shares the combined High Altitude Operations (Task N & O) deck, published as II-N.
+    if (t === "II-O") t = "II-N";
     return /^[IVX]+-[A-Z]$/.test(t) ? t : null;
   }
 
@@ -70,6 +72,7 @@
   async function loadNames() {
     try {
       if (window.TASK_INDEX && Array.isArray(TASK_INDEX.tasks)) TASK_INDEX.tasks.forEach(t => { names[t.key] = t.name; });
+      names['II-N'] = 'High Altitude Operations (Task N & O)';
     } catch (e) {}
   }
 
