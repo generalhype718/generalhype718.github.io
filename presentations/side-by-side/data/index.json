@@ -130,6 +130,12 @@
       "slides": 11,
       "dur": 2261.7,
       "regions": 1
+    },
+    "II-B": {
+      "pages": 23,
+      "slides": 8,
+      "dur": 1600.0,
+      "regions": 1
     }
   }
 }
