@@ -3,8 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#e9e9e9" id="tc">
-<title>ACS Reference: Area I FOI, Tasks A–E, annotated · FOI Acronyms</title>
+<title>ACS Reference: Area I FOI, Tasks A–E · Plain ACS · Red Notes · FOI Acronyms</title>
 <link rel="preload" as="image" href="pages/acs-1.webp" type="image/webp">
+<link rel="preload" as="image" href="pages/plain-1.webp" type="image/webp">
 <link rel="preload" as="image" href="pages/acs-2.webp" type="image/webp">
 <link rel="preload" as="image" href="pages/acs-3.webp" type="image/webp">
 <link rel="preload" as="image" href="pages/acs-4.webp" type="image/webp">
@@ -23,10 +24,11 @@ a.cfi-home,a.cfi-home:visited{display:inline-flex;align-items:center;justify-con
 .jb{flex:0 1 46px;min-width:36px;height:42px;border-radius:10px;border:2px solid rgba(243,247,244,.55);background:transparent;color:var(--green-ink);font:800 18px system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .jb.on{background:var(--green-ink);color:var(--green);border-color:var(--green-ink)}
 .view{position:fixed;z-index:10;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;overflow-anchor:none}
-#acs{top:0;background:#e9e9e9}
+#acs,#plain{top:calc(env(safe-area-inset-top,0px) + 60px);background:#e9e9e9}
 #ref{top:calc(env(safe-area-inset-top,0px) + 60px);background:var(--bg)}
 .view.off{visibility:hidden;pointer-events:none;z-index:5}
-.inner{width:min(820px,100%);margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 6px) 4px calc(12px + env(safe-area-inset-bottom))}
+.inner{width:min(820px,100%);margin:0 auto;padding:6px 4px calc(12px + env(safe-area-inset-bottom))}
+#plain .inner,#acs .inner{padding-top:6px}
 #ref .inner{width:min(760px,calc(100% - 12px));padding:10px 0 calc(40px + env(safe-area-inset-bottom))}
 .pg{position:relative;margin:0 0 6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .pg img{display:block;width:100%;height:auto}
@@ -44,8 +46,22 @@ h2.area:first-child{margin-top:4px}
 
 
 
-#toacs{flex:0 0 auto;min-height:44px;min-width:60px;padding:6px 14px;border-radius:999px;border:2px solid var(--green-ink);background:var(--green-ink);color:var(--green);font:800 16px/1.1 system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
-body.mode-acs #bar{display:none}
+.vtabs{display:flex;gap:4px;flex:0 0 auto;align-items:center}
+.vt{flex:0 0 auto;min-height:44px;min-width:44px;padding:4px 10px;border-radius:999px;border:2px solid rgba(243,247,244,.55);background:transparent;color:var(--green-ink);font:800 14px/1.1 system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.vt.on{background:var(--green-ink);color:var(--green);border-color:var(--green-ink)}
+.vt .vs{display:none}
+@media (max-width:600px){.vt .vl{display:none}.vt .vs{display:inline}.vt{padding:4px 9px;font-size:13px}}
+@media (max-width:480px){.vtabs{gap:3px}.vt{padding:4px 7px}}
+@media (max-width:350px){.vt{padding:4px 6px;font-size:12px;min-width:38px}}
+/* Narrow screens: tabs get their own row under Toolkit + Task buttons so nothing overlaps */
+@media (max-width:700px){
+#bar{flex-wrap:wrap;align-content:center;row-gap:6px;height:calc(env(safe-area-inset-top,0px) + 108px);padding-bottom:6px}
+.vtabs{flex:1 0 100%;justify-content:center;gap:8px}
+.vt{flex:1 1 0;max-width:180px;min-height:40px}
+.vt .vl{display:inline}.vt .vs{display:none}
+#plain,#acs,#ref{top:calc(env(safe-area-inset-top,0px) + 108px)}
+.last-buffer{height:calc(100vh - 108px);height:calc(100dvh - 108px)}
+}
 @media (max-width:480px){.jumps .lbl{display:none}a.cfi-home,a.cfi-home:visited{padding:6px 10px;font-size:14px}#bar{gap:6px}.jumps{gap:4px}}
 @media (max-width:350px){a.cfi-home .lbl-long{display:none}}
 .last-buffer{height:calc(100vh - 60px);height:calc(100dvh - 60px);pointer-events:none}
@@ -56,8 +72,11 @@ body.mode-acs #bar{display:none}
 <nav id="bar" aria-label="FOI reference controls">
   <a class="cfi-home" href="https://generalhype718.github.io/">⌂ <span class="lbl-long">Toolkit</span></a>
   <div class="jumps"><span class="lbl">Task</span><button type="button" class="jb" data-jump="A" aria-label="Jump to Task A" aria-pressed="false">A</button><button type="button" class="jb" data-jump="B" aria-label="Jump to Task B" aria-pressed="false">B</button><button type="button" class="jb" data-jump="C" aria-label="Jump to Task C" aria-pressed="false">C</button><button type="button" class="jb" data-jump="D" aria-label="Jump to Task D" aria-pressed="false">D</button><button type="button" class="jb" data-jump="E" aria-label="Jump to Task E" aria-pressed="false">E</button></div>
-  <button type="button" id="toacs" aria-label="Back to the ACS pages">ACS</button>
+  <div class="vtabs" role="tablist" aria-label="Choose view"><button type="button" class="vt" role="tab" data-view="plain" aria-selected="false" aria-label="Plain ACS, no notes"><span class="vl">Plain ACS</span><span class="vs">Plain</span></button><button type="button" class="vt on" role="tab" data-view="acs" aria-selected="true" aria-label="ACS with red notes"><span class="vl">Red Notes</span><span class="vs">Red</span></button><button type="button" class="vt" role="tab" data-view="ref" aria-selected="false" aria-label="Full explanation"><span class="vl">Explanation</span><span class="vs">Explain</span></button></div>
 </nav>
+<section class="view off" id="plain" aria-label="Plain FI ACS, FOI Tasks A–E, no notes" aria-hidden="true"><div class="inner">
+<figure class="pg" data-page="1"><i class="anchor" id="plain-A" data-task="A" style="top:15.169%"></i><img src="pages/plain-1.webp" width="1870" height="2420" alt="Plain Flight Instructor ACS (no notes), Area I FOI, page 1 of the plain A–E pages" decoding="sync"></figure><figure class="pg" data-page="2"><i class="anchor" id="plain-B" data-task="B" style="top:13.217%"></i><img src="pages/plain-2.webp" width="1870" height="2420" alt="Plain Flight Instructor ACS (no notes), Area I FOI, page 2 of the plain A–E pages" decoding="sync"></figure><figure class="pg" data-page="3"><i class="anchor" id="plain-C" data-task="C" style="top:43.647%"></i><img src="pages/plain-3.webp" width="1870" height="2420" alt="Plain Flight Instructor ACS (no notes), Area I FOI, page 3 of the plain A–E pages" decoding="sync"></figure><figure class="pg" data-page="4"><i class="anchor" id="plain-D" data-task="D" style="top:66.248%"></i><img src="pages/plain-4.webp" width="1870" height="2420" alt="Plain Flight Instructor ACS (no notes), Area I FOI, page 4 of the plain A–E pages" decoding="sync"></figure><figure class="pg" data-page="5"><i class="anchor" id="plain-E" data-task="E" style="top:42.005%"></i><img src="pages/plain-5.webp" width="1870" height="2420" alt="Plain Flight Instructor ACS (no notes), Area I FOI, page 5 of the plain A–E pages" decoding="sync"></figure><figure class="pg" data-page="6"><img src="pages/plain-6.webp" width="1870" height="354" alt="Plain Flight Instructor ACS (no notes), Area I FOI, page 6 of the plain A–E pages" decoding="sync"></figure>
+<div class="last-buffer" aria-hidden="true"></div></div></section>
 <section class="view" id="acs" aria-label="Annotated FI ACS, FOI Tasks A–E"><div class="inner">
 <figure class="pg" data-page="1"><i class="anchor" id="acs-A" data-task="A" style="top:15.169%"></i><img src="pages/acs-1.webp" width="1870" height="2420" alt="Annotated Flight Instructor ACS, Area I FOI, page 1 of the annotated A–E packet" decoding="sync"></figure><figure class="pg" data-page="2"><i class="anchor" id="acs-B" data-task="B" style="top:13.217%"></i><img src="pages/acs-2.webp" width="1870" height="2420" alt="Annotated Flight Instructor ACS, Area I FOI, page 2 of the annotated A–E packet" decoding="sync"></figure><figure class="pg" data-page="3"><i class="anchor" id="acs-C" data-task="C" style="top:43.647%"></i><img src="pages/acs-3.webp" width="1870" height="2420" alt="Annotated Flight Instructor ACS, Area I FOI, page 3 of the annotated A–E packet" decoding="sync"></figure><figure class="pg" data-page="4"><i class="anchor" id="acs-D" data-task="D" style="top:66.248%"></i><img src="pages/acs-4.webp" width="1870" height="2420" alt="Annotated Flight Instructor ACS, Area I FOI, page 4 of the annotated A–E packet" decoding="sync"></figure><figure class="pg" data-page="5"><i class="anchor" id="acs-E" data-task="E" style="top:42.005%"></i><img src="pages/acs-5.webp" width="1870" height="2420" alt="Annotated Flight Instructor ACS, Area I FOI, page 5 of the annotated A–E packet" decoding="sync"></figure><figure class="pg" data-page="6"><img src="pages/acs-6.webp" width="1870" height="354" alt="Annotated Flight Instructor ACS, Area I FOI, page 6 of the annotated A–E packet" decoding="sync"></figure>
 <div class="last-buffer" aria-hidden="true"></div></div></section>
@@ -69,9 +88,10 @@ body.mode-acs #bar{display:none}
 (function(){
   'use strict';
   var TASKS=['A','B','C','D','E'];
-  var V={acs:document.getElementById('acs'),ref:document.getElementById('ref')};
-  var cur='acs', selected='A', saved={acs:{},ref:{}}, programmed={}, readLine=8;
-  var toacs=document.getElementById('toacs'), tc=document.getElementById('tc');
+  var ORDER=['acs','ref','plain'];
+  var V={acs:document.getElementById('acs'),ref:document.getElementById('ref'),plain:document.getElementById('plain')};
+  var cur='acs', selected='A', saved={acs:{},ref:{},plain:{}}, programmed={}, readLine=8;
+  var tabs=document.querySelectorAll('.vt'), tc=document.getElementById('tc');
   var buttons=document.querySelectorAll('.jb');
   function anchorTop(view,t){
     var a=document.getElementById(view+'-'+t); if(!a) return 0;
@@ -94,6 +114,24 @@ body.mode-acs #bar{display:none}
     var el=V[view];
     saved[view][t]={offset:el.scrollTop - anchorTop(view,t), left:el.scrollLeft};
   }
+  // Where the current spot sits inside its Task, as a fraction from this Task's anchor to the next one.
+  function taskFrac(view,t){
+    var i=TASKS.indexOf(t), el=V[view];
+    var a=anchorTop(view,t);
+    var b=(i<TASKS.length-1)?anchorTop(view,TASKS[i+1]):el.scrollHeight;
+    return (b>a)? (el.scrollTop+readLine - a)/(b-a) : 0;
+  }
+  function placeFrac(view,t,f){
+    var i=TASKS.indexOf(t), el=V[view];
+    var a=anchorTop(view,t);
+    var b=(i<TASKS.length-1)?anchorTop(view,TASKS[i+1]):el.scrollHeight;
+    var maxTop=Math.max(0, el.scrollHeight - el.clientHeight);
+    var top=Math.max(0, Math.min(maxTop, Math.round(a + f*(b-a) - readLine)));
+    programmed[view]=top;
+    el.scrollTop=top;
+    programmed[view]=el.scrollTop;
+    remember(view,t);
+  }
   function position(view,t,useSaved){
     var el=V[view], rec=useSaved?saved[view][t]:null;
     var offset=rec?rec.offset:-readLine;
@@ -107,21 +145,47 @@ body.mode-acs #bar{display:none}
     remember(view,t);
   }
   function show(v){
-    var o = v==='acs'?'ref':'acs';
-    V[v].classList.remove('off'); V[v].removeAttribute('aria-hidden');
-    V[o].classList.add('off'); V[o].setAttribute('aria-hidden','true');
+    ORDER.forEach(function(k){
+      var on=k===v;
+      V[k].classList.toggle('off', !on);
+      if (on) V[k].removeAttribute('aria-hidden'); else V[k].setAttribute('aria-hidden','true');
+    });
     cur=v;
     document.body.classList.toggle('mode-acs', v==='acs');
+    document.body.classList.toggle('mode-plain', v==='plain');
     document.body.classList.toggle('mode-ref', v==='ref');
-    tc.setAttribute('content', v==='acs' ? '#e9e9e9' : '#143028');
+    for (var i=0;i<tabs.length;i++){
+      var on=tabs[i].dataset.view===v;
+      tabs[i].classList.toggle('on', on);
+      tabs[i].setAttribute('aria-selected', String(on));
+    }
+    tc.setAttribute('content', '#143028');
   }
-  function toggle(){
-    var from=cur, to = from==='acs'?'ref':'acs';
+  // Switch to any view, keeping the same place: the two ACS page sets share identical layout,
+  // so copy the exact scroll position; to/from the Explanation use the Task anchor + saved offset.
+  function go(to){
+    if (ORDER.indexOf(to)<0 || to===cur) return;
+    var from=cur;
     remember(from, selected);
+    selected=taskOf(from);
+    remember(from, selected);
+    var exact = from!=='ref' && to!=='ref';
+    var top=V[from].scrollTop, left=V[from].scrollLeft;
+    var frac=taskFrac(from, selected);
     show(to);
-    position(to, selected, true);
+    if (exact){
+      var maxTop=Math.max(0, V[to].scrollHeight - V[to].clientHeight);
+      var t=Math.max(0, Math.min(maxTop, top));
+      programmed[to]=t; V[to].scrollLeft=left; V[to].scrollTop=t; programmed[to]=V[to].scrollTop;
+      remember(to, selected);
+    } else {
+      // Explanation text and ACS pages have different layouts: keep the same spot within the same Task.
+      placeFrac(to, selected, frac);
+    }
     markBar(selected);
   }
+  // Single tap cycles: ACS + Red Notes -> Full Explanation -> Plain ACS -> ACS + Red Notes
+  function toggle(){ go(ORDER[(ORDER.indexOf(cur)+1)%ORDER.length]); }
   function jump(t){
     if (TASKS.indexOf(t)<0) return;
     remember(cur, selected);
@@ -137,13 +201,15 @@ body.mode-acs #bar{display:none}
     remember(view, selected);
     markBar(selected);
   }
-  window.__foi={toggle:toggle, jump:jump, taskOf:taskOf, state:function(){return {cur:cur, acs:V.acs.scrollTop, ref:V.ref.scrollTop, task:selected}}};
-  toacs.addEventListener('click', function(e){ e.preventDefault(); if (cur==='ref') toggle(); });
+  window.__foi={toggle:toggle, go:go, jump:jump, taskOf:taskOf, state:function(){return {cur:cur, acs:V.acs.scrollTop, ref:V.ref.scrollTop, plain:V.plain.scrollTop, task:selected}}};
+  document.querySelector('.vtabs').addEventListener('click', function(e){
+    var b=e.target.closest('.vt'); if(b) go(b.dataset.view);
+  });
   document.querySelector('.jumps').addEventListener('click', function(e){
     var b=e.target.closest('.jb'); if(b) jump(b.dataset.jump);
   });
   // Single clean tap on content = toggle; scrolls/drags/pinches never trigger it.
-  ['acs','ref'].forEach(function(v){
+  ORDER.forEach(function(v){
     var el=V[v], gesture=null;
     el.addEventListener('pointerdown', function(e){
       if (gesture || e.isPrimary===false) { if (gesture) gesture.cancel=true; return; }
@@ -171,15 +237,16 @@ body.mode-acs #bar{display:none}
     pending=requestAnimationFrame(function(){ position(cur, selected, true); });
   });
   // decode images up front so the first switch never waits on decoding
-  var imgs=document.querySelectorAll('#acs img');
+  var imgs=document.querySelectorAll('#acs img,#plain img');
   for (var i=0;i<imgs.length;i++) if (imgs[i].decode) imgs[i].decode().catch(function(){});
   markBar('A');
   // warm up: lay out the hidden Reference view and resolve styles for both modes before the first tap
   function warm(){
-    anchorTop('ref','E'); anchorTop('acs','E');
+    anchorTop('ref','E'); anchorTop('acs','E'); anchorTop('plain','E');
     document.body.classList.add('mode-ref'); void document.getElementById('bar').offsetHeight;
     document.body.classList.remove('mode-ref');
     V.ref.classList.remove('off'); void V.ref.offsetHeight; V.ref.classList.add('off');
+    V.plain.classList.remove('off'); void V.plain.offsetHeight; V.plain.classList.add('off');
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ requestAnimationFrame(warm); });
   else window.addEventListener('load', warm);

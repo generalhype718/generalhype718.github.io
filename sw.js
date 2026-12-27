@@ -1,6 +1,6 @@
 /* Scoped CFI Toolkit offline references. Only exact public shell paths or explicitly authorized media. */
 const PREFIX = 'cfi-toolkit-hub-';
-const VERSION = 'v54';
+const VERSION = 'v55';
 const CACHE = PREFIX + VERSION;
 const MEDIA = PREFIX + VERSION + '-ii-d';
 const PRES_AUDIO = PREFIX + VERSION + '-pres-audio';
@@ -18,7 +18,8 @@ const SHELL = [
   'presentations/side-by-side/', 'presentations/side-by-side/index.html', 'presentations/side-by-side/player.js',
   'presentations/side-by-side/player.css', 'presentations/side-by-side/data/index.json',
   'acs/', 'acs/index.html', 'acs/FOI-ACS-Annotated-A-to-F.pdf',
-  ...Array.from({length:6}, (_,i) => 'acs/pages/acs-'+(i+1)+'.webp')
+  ...Array.from({length:6}, (_,i) => 'acs/pages/acs-'+(i+1)+'.webp'),
+  ...Array.from({length:6}, (_,i) => 'acs/pages/plain-'+(i+1)+'.webp')
 ];
 const STUDY = ['foi-recall/', 'foi-recall/index.html', 'foi-recall/manifest.webmanifest',
   'audio/II-D/', 'audio/II-D/index.html', 'audio/II-D/audio/index.json',
