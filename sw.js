@@ -1,6 +1,6 @@
 /* Scoped CFI Toolkit offline references. Only exact public shell paths or explicitly authorized media. */
 const PREFIX = 'cfi-toolkit-hub-';
-const VERSION = 'v55';
+const VERSION = 'v56';
 const CACHE = PREFIX + VERSION;
 const MEDIA = PREFIX + VERSION + '-ii-d';
 const PRES_AUDIO = PREFIX + VERSION + '-pres-audio';

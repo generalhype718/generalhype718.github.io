@@ -24,11 +24,10 @@ a.cfi-home,a.cfi-home:visited{display:inline-flex;align-items:center;justify-con
 .jb{flex:0 1 46px;min-width:36px;height:42px;border-radius:10px;border:2px solid rgba(243,247,244,.55);background:transparent;color:var(--green-ink);font:800 18px system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .jb.on{background:var(--green-ink);color:var(--green);border-color:var(--green-ink)}
 .view{position:fixed;z-index:10;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;overflow-anchor:none}
-#acs,#plain{top:calc(env(safe-area-inset-top,0px) + 60px);background:#e9e9e9}
+#acs,#plain{top:0;background:#e9e9e9}
 #ref{top:calc(env(safe-area-inset-top,0px) + 60px);background:var(--bg)}
 .view.off{visibility:hidden;pointer-events:none;z-index:5}
-.inner{width:min(820px,100%);margin:0 auto;padding:6px 4px calc(12px + env(safe-area-inset-bottom))}
-#plain .inner,#acs .inner{padding-top:6px}
+.inner{width:min(820px,100%);margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 6px) 4px calc(12px + env(safe-area-inset-bottom))}
 #ref .inner{width:min(760px,calc(100% - 12px));padding:10px 0 calc(40px + env(safe-area-inset-bottom))}
 .pg{position:relative;margin:0 0 6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .pg img{display:block;width:100%;height:auto}
@@ -46,6 +45,8 @@ h2.area:first-child{margin-top:4px}
 
 
 
+/* Top bar (Toolkit, A-E, view tabs) only on the Full Explanation view; both ACS page views are full-screen */
+body.mode-acs #bar,body.mode-plain #bar{display:none}
 .vtabs{display:flex;gap:4px;flex:0 0 auto;align-items:center}
 .vt{flex:0 0 auto;min-height:44px;min-width:44px;padding:4px 10px;border-radius:999px;border:2px solid rgba(243,247,244,.55);background:transparent;color:var(--green-ink);font:800 14px/1.1 system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
 .vt.on{background:var(--green-ink);color:var(--green);border-color:var(--green-ink)}
@@ -59,7 +60,7 @@ h2.area:first-child{margin-top:4px}
 .vtabs{flex:1 0 100%;justify-content:center;gap:8px}
 .vt{flex:1 1 0;max-width:180px;min-height:40px}
 .vt .vl{display:inline}.vt .vs{display:none}
-#plain,#acs,#ref{top:calc(env(safe-area-inset-top,0px) + 108px)}
+#ref{top:calc(env(safe-area-inset-top,0px) + 108px)}
 .last-buffer{height:calc(100vh - 108px);height:calc(100dvh - 108px)}
 }
 @media (max-width:480px){.jumps .lbl{display:none}a.cfi-home,a.cfi-home:visited{padding:6px 10px;font-size:14px}#bar{gap:6px}.jumps{gap:4px}}
@@ -159,7 +160,7 @@ h2.area:first-child{margin-top:4px}
       tabs[i].classList.toggle('on', on);
       tabs[i].setAttribute('aria-selected', String(on));
     }
-    tc.setAttribute('content', '#143028');
+    tc.setAttribute('content', v==='ref' ? '#143028' : '#e9e9e9');
   }
   // Switch to any view, keeping the same place: the two ACS page sets share identical layout,
   // so copy the exact scroll position; to/from the Explanation use the Task anchor + saved offset.
@@ -234,7 +235,13 @@ h2.area:first-child{margin-top:4px}
   var pending;
   window.addEventListener('resize', function(){
     cancelAnimationFrame(pending);
-    pending=requestAnimationFrame(function(){ position(cur, selected, true); });
+    pending=requestAnimationFrame(function(){
+      // Keep the current spot (including the very top of the ACS pages) instead of snapping to the Task anchor.
+      var t=taskOf(cur), f=taskFrac(cur,t);
+      selected=t;
+      placeFrac(cur, t, f);
+      markBar(selected);
+    });
   });
   // decode images up front so the first switch never waits on decoding
   var imgs=document.querySelectorAll('#acs img,#plain img');
