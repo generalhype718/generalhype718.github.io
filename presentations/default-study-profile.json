@@ -4,6 +4,18 @@
     "I-A": {
       "links": [
         {
+          "url": "https://drive.google.com/file/d/1Z6u_rCgu_j9_P9TL8yXt-Pqi8djRIVZH/view",
+          "label": "TV / present lesson plan (14 pp, practice draft)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1gWyIgzbcJYFoxejuyzgb6TO1meHvRsqV/view",
+          "label": "Short side-by-side (14 pp, practice draft)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1N6vUXJlY43wTiCxoZjzkBn40SBUen_Hf/view",
+          "label": "Full side-by-side (23 pp, practice draft)"
+        },
+        {
           "url": "https://docs.google.com/document/d/1Prn69vv2rZn5_zCd6B_hLgLsUa-szAFY1VD01Tmsxbk/edit",
           "label": "FOI Task A: Human Behavior and Communication (simple version pages)"
         },
@@ -29,6 +41,20 @@
       ]
     },
     "I-B": {
+      "links": [
+        {
+          "url": "https://drive.google.com/file/d/103zmq9L8InwzfJflrY-1lxpcFOWdwkLC/view",
+          "label": "TV / present lesson plan (18 pp, practice draft)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1ihhIg533e7a1rBNzedrcVcwyrmBUzAKl/view",
+          "label": "Short side-by-side (18 pp, practice draft)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1hfHLjiho3TGum3a92vtrBOtjuZHuto2h/view",
+          "label": "Full side-by-side (33 pp, practice draft)"
+        }
+      ],
       "codes": [
         {
           "code": "FI.I.B.K5"
