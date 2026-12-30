@@ -136,6 +136,18 @@
    "slides": 8,
    "dur": 1600.0,
    "regions": 1
+  },
+  "I-A": {
+   "pages": 23,
+   "slides": 14,
+   "dur": 1426.0,
+   "regions": 1
+  },
+  "I-B": {
+   "pages": 33,
+   "slides": 18,
+   "dur": 1873.6,
+   "regions": 1
   }
  }
 }
