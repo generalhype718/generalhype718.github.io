@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#143028">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CFI Audio">
+<title>Audio · CFI Toolkit</title>
+<link rel="stylesheet" href="../toolkit-home.css">
+<style>
+:root{color-scheme:light;--bg:#f4f0e6;--paper:#fffdf8;--ink:#1b140c;--muted:#3d342b;--line:#cfc3b2;--green:#143028;--green-ink:#f3f7f4;
+font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;font-size:20px;line-height:1.4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(720px,100% - 28px);margin:8px auto 0}
+h1{font-size:1.8rem;line-height:1.15;margin:6px 0}
+h2{font-size:1.3rem;line-height:1.2;margin:22px 0 10px}
+.kicker{letter-spacing:.08em;text-transform:uppercase;margin:0;font:700 .75rem system-ui,-apple-system,sans-serif;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.panel p{margin:6px 0}
+.ep-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ep-head h3{margin:0;font-size:1.2rem;line-height:1.25}
+.len{font:600 .85rem system-ui,-apple-system,sans-serif;color:var(--muted);white-space:nowrap}
+.task{font:700 .8rem system-ui,-apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 6px}
+audio{display:block;width:100%;margin:8px 0 4px}
+.dl{font:600 .9rem system-ui,-apple-system,sans-serif}
+.lesson{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center;min-height:52px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none}
+a:focus-visible{outline:3px solid #2f7a5f;outline-offset:2px}
+</style>
+</head>
+<body>
+<a class="cfi-home" href="https://generalhype718.github.io/">⌂ Toolkit</a>
+<main>
+  <p class="kicker">CFI Toolkit · Listen</p>
+  <h1>Audio</h1>
+
+  <section aria-labelledby="foi-podcasts">
+    <h2 id="foi-podcasts">FOI podcasts</h2>
+    <p class="sans" style="font-size:.9rem;color:var(--muted);margin:0 0 10px">Two-host Deep Dive podcasts for the FOI tasks.</p>
+
+    <article class="panel" id="foi-i-a">
+      <div class="ep-head"><h3>Cockpit Psychology for the FOI Checkride</h3><span class="len">20:46</span></div>
+      <p class="task">FOI Task I-A · Human Behavior and Communication</p>
+      <audio controls preload="metadata" playsinline>
+        <source src="podcasts/FOI-I-A-NotebookLM.m4a" type="audio/mp4">
+        Your browser cannot play this audio. <a href="podcasts/FOI-I-A-NotebookLM.m4a">Download the I-A podcast</a>.
+      </audio>
+      <a class="dl" href="podcasts/FOI-I-A-NotebookLM.m4a" download>Download</a>
+    </article>
+
+    <article class="panel" id="foi-i-b">
+      <div class="ep-head"><h3>FOI Laws of Learning for CFIs</h3><span class="len">25:21</span></div>
+      <p class="task">FOI Task I-B · Learning Process</p>
+      <audio controls preload="metadata" playsinline>
+        <source src="podcasts/FOI-I-B-NotebookLM.m4a" type="audio/mp4">
+        Your browser cannot play this audio. <a href="podcasts/FOI-I-B-NotebookLM.m4a">Download the I-B podcast</a>.
+      </audio>
+      <a class="dl" href="podcasts/FOI-I-B-NotebookLM.m4a" download>Download</a>
+    </article>
+  </section>
+
+  <section aria-labelledby="audio-lessons">
+    <h2 id="audio-lessons">Audio lessons</h2>
+    <a class="lesson" href="II-D/"><span><b>II-D Principles of Flight</b> · Six-box method</span><span class="len">Listen ›</span></a>
+  </section>
+</main>
+</body>
+</html>
