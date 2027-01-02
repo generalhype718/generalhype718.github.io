@@ -5,7 +5,7 @@
   "I-C": {
    "pages": 33,
    "slides": 17,
-   "dur": 2502.8
+   "dur": 2437.5
   },
   "I-D": {
    "pages": 26,
@@ -20,13 +20,13 @@
   "I-F": {
    "pages": 28,
    "slides": 18,
-   "dur": 1976.6,
+   "dur": 1971.1,
    "regions": 1
   },
   "II-A": {
    "pages": 42,
    "slides": 20,
-   "dur": 3080.2,
+   "dur": 3020.4,
    "regions": 1
   },
   "II-G": {
@@ -44,7 +44,7 @@
   "II-D": {
    "pages": 11,
    "slides": 7,
-   "dur": 781.4,
+   "dur": 772.7,
    "regions": 1
   },
   "II-E": {
@@ -56,31 +56,31 @@
   "II-F": {
    "pages": 46,
    "slides": 19,
-   "dur": 3969.4,
+   "dur": 3794.3,
    "regions": 1
   },
   "II-H": {
    "pages": 55,
    "slides": 25,
-   "dur": 4021.2,
+   "dur": 3952.4,
    "regions": 1
   },
   "II-I": {
    "pages": 58,
    "slides": 28,
-   "dur": 4378.3,
+   "dur": 4322.8,
    "regions": 1
   },
   "II-J": {
    "pages": 30,
    "slides": 16,
-   "dur": 2270.9,
+   "dur": 2232.1,
    "regions": 1
   },
   "II-K": {
    "pages": 26,
    "slides": 17,
-   "dur": 2106.3,
+   "dur": 2072.6,
    "regions": 1
   },
   "II-M": {
@@ -92,7 +92,7 @@
   "III-A": {
    "pages": 34,
    "slides": 16,
-   "dur": 2674.2,
+   "dur": 2589.7,
    "regions": 1
   },
   "III-B": {
@@ -104,13 +104,13 @@
   "III-C": {
    "pages": 36,
    "slides": 22,
-   "dur": 2929.7,
+   "dur": 2763.5,
    "regions": 1
   },
   "X-B": {
    "pages": 57,
    "slides": 40,
-   "dur": 4424.5,
+   "dur": 4247.0,
    "regions": 1
   },
   "X-C": {
@@ -140,13 +140,13 @@
   "I-A": {
    "pages": 23,
    "slides": 14,
-   "dur": 1426.0,
+   "dur": 1380.7,
    "regions": 1
   },
   "I-B": {
    "pages": 33,
    "slides": 18,
-   "dur": 1873.6,
+   "dur": 1853.6,
    "regions": 1
   }
  }
