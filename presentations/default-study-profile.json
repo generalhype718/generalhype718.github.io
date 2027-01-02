@@ -5,15 +5,15 @@
       "links": [
         {
           "url": "https://drive.google.com/file/d/1Z6u_rCgu_j9_P9TL8yXt-Pqi8djRIVZH/view",
-          "label": "TV / present lesson plan (14 pp, practice draft)"
+          "label": "TV / present lesson plan (14 pp)"
         },
         {
           "url": "https://drive.google.com/file/d/1gWyIgzbcJYFoxejuyzgb6TO1meHvRsqV/view",
-          "label": "Short side-by-side (14 pp, practice draft)"
+          "label": "Short side-by-side (14 pp)"
         },
         {
           "url": "https://drive.google.com/file/d/1N6vUXJlY43wTiCxoZjzkBn40SBUen_Hf/view",
-          "label": "Full side-by-side (23 pp, practice draft)"
+          "label": "Full side-by-side (23 pp)"
         },
         {
           "url": "https://docs.google.com/document/d/1Prn69vv2rZn5_zCd6B_hLgLsUa-szAFY1VD01Tmsxbk/edit",
@@ -28,65 +28,41 @@
           "label": "FOI Task A: simple version"
         }
       ],
-      "codes": [
-        {
-          "code": "FI.I.A.K2a"
-        },
-        {
-          "code": "FI.I.A.K2d"
-        },
-        {
-          "code": "FI.I.A.K4a"
-        }
-      ]
+      "codes": []
     },
     "I-B": {
       "links": [
         {
           "url": "https://drive.google.com/file/d/103zmq9L8InwzfJflrY-1lxpcFOWdwkLC/view",
-          "label": "TV / present lesson plan (18 pp, practice draft)"
+          "label": "TV / present lesson plan (18 pp)"
         },
         {
           "url": "https://drive.google.com/file/d/1ihhIg533e7a1rBNzedrcVcwyrmBUzAKl/view",
-          "label": "Short side-by-side (18 pp, practice draft)"
+          "label": "Short side-by-side (18 pp)"
         },
         {
           "url": "https://drive.google.com/file/d/1hfHLjiho3TGum3a92vtrBOtjuZHuto2h/view",
-          "label": "Full side-by-side (33 pp, practice draft)"
+          "label": "Full side-by-side (33 pp)"
         }
       ],
-      "codes": [
-        {
-          "code": "FI.I.B.K5"
-        }
-      ]
+      "codes": []
     },
     "I-C": {
       "links": [
         {
           "url": "https://drive.google.com/file/d/13Ur1Y70hx5MiU6uRD7WLLzNEsEiK9jrs/view",
-          "label": "TV / present lesson plan (16 pp, practice draft)"
+          "label": "TV / present lesson plan (16 pp)"
         },
         {
           "url": "https://drive.google.com/file/d/1EMKFCyDDptjd2mZSR3tO7K3ssGWYyXwV/view",
-          "label": "Short side-by-side (17 pp, about 37 min, practice draft)"
+          "label": "Short side-by-side (17 pp, about 37 min)"
         },
         {
           "url": "https://drive.google.com/file/d/15ZP-3NNjgmhyoMm0cQOmNejh-GLAkbG5/view",
-          "label": "Full side-by-side (33 pp, about 58 min, practice draft)"
+          "label": "Full side-by-side (33 pp, about 58 min)"
         }
       ],
-      "codes": [
-        {
-          "code": "FI.I.C.K8"
-        },
-        {
-          "code": "FI.I.C.K10b"
-        },
-        {
-          "code": "FI.I.C.K10c"
-        }
-      ]
+      "codes": []
     },
     "I-D": {
       "links": [
@@ -136,15 +112,15 @@
       "links": [
         {
           "url": "https://drive.google.com/file/d/14PWNpYnR5daYeDvPpXXWMYFnAv0DS1sG/view",
-          "label": "TV / present lesson plan (18 pp, practice draft)"
+          "label": "TV / present lesson plan (18 pp)"
         },
         {
           "url": "https://drive.google.com/file/d/1vRch7YPgPjhHk3lnS7W0c4M9oYzE_ZVx/view",
-          "label": "Short side-by-side (18 pp, practice draft)"
+          "label": "Short side-by-side (18 pp)"
         },
         {
           "url": "https://drive.google.com/file/d/17_en2CW6hHPMo14Vob3FffukeTihZXB0/view",
-          "label": "Full side-by-side (28 pp, practice draft)"
+          "label": "Full side-by-side (28 pp)"
         },
         {
           "url": "https://drive.google.com/file/d/1RtjdDyuh5spV1ATPFMxLp6ENHKiB2GCp/view",
@@ -175,11 +151,7 @@
           "label": "Older presentation packet (65 pp)"
         }
       ],
-      "codes": [
-        {
-          "code": "AI.II.A.K1a"
-        }
-      ]
+      "codes": []
     },
     "II-B": {
       "links": [
@@ -260,11 +232,7 @@
           "label": "Audio: six-box walkthrough (14 min)"
         }
       ],
-      "codes": [
-        {
-          "code": "AI.II.D.K6"
-        }
-      ]
+      "codes": []
     },
     "II-E": {
       "links": [
@@ -325,17 +293,7 @@
           "label": "Class deck by someone else: Task F. Performance and Limitations"
         }
       ],
-      "codes": [
-        {
-          "code": "AI.II.F.K2a"
-        },
-        {
-          "code": "AI.II.F.K3"
-        },
-        {
-          "code": "AI.II.F.R6"
-        }
-      ]
+      "codes": []
     },
     "II-G": {
       "links": [
@@ -368,11 +326,7 @@
           "label": "Full side-by-side, revised (55 pp)"
         }
       ],
-      "codes": [
-        {
-          "code": "AI.II.H.K1"
-        }
-      ]
+      "codes": []
     },
     "II-I": {
       "links": [
@@ -389,11 +343,7 @@
           "label": "Full side-by-side, revised (58 pp)"
         }
       ],
-      "codes": [
-        {
-          "code": "AI.II.I.K3"
-        }
-      ]
+      "codes": []
     },
     "II-J": {
       "links": [
@@ -410,11 +360,7 @@
           "label": "Full side-by-side, revised (30 pp)"
         }
       ],
-      "codes": [
-        {
-          "code": "AI.II.J.K2"
-        }
-      ]
+      "codes": []
     },
     "II-K": {
       "links": [
@@ -431,11 +377,7 @@
           "label": "Full side-by-side, revised (26 pp)"
         }
       ],
-      "codes": [
-        {
-          "code": "AI.II.K.K7"
-        }
-      ]
+      "codes": []
     },
     "II-M": {
       "links": [
@@ -508,14 +450,7 @@
           "label": "Full side-by-side, revised (34 pp)"
         }
       ],
-      "codes": [
-        {
-          "code": "AI.III.A.K1"
-        },
-        {
-          "code": "AI.III.A.K3"
-        }
-      ]
+      "codes": []
     },
     "III-B": {
       "links": [
@@ -548,14 +483,7 @@
           "label": "Full side-by-side, revised (36 pp)"
         }
       ],
-      "codes": [
-        {
-          "code": "AI.III.C.K3e"
-        },
-        {
-          "code": "AI.III.C.K3l"
-        }
-      ]
+      "codes": []
     },
     "IV-A": {
       "links": [
@@ -566,59 +494,33 @@
       ]
     },
     "VIII-D": {
-      "codes": [
-        {
-          "code": "AI.VIII.D.K5"
-        }
-      ]
+      "codes": []
     },
     "IX-C": {
-      "codes": [
-        {
-          "code": "AI.IX.C.K1"
-        }
-      ]
+      "codes": []
     },
     "IX-D": {
-      "codes": [
-        {
-          "code": "AI.IX.D.K2"
-        },
-        {
-          "code": "AI.IX.D.K5"
-        }
-      ]
+      "codes": []
     },
     "IX-E": {
-      "codes": [
-        {
-          "code": "AI.IX.E.K3"
-        }
-      ]
+      "codes": []
     },
     "X-B": {
       "links": [
         {
           "url": "https://drive.google.com/file/d/1boRWHcgm5HNXeT7K7EBgMw2IflUVtZIg/view",
-          "label": "TV / present lesson plan (39 pp, practice draft)"
+          "label": "TV / present lesson plan (39 pp)"
         },
         {
           "url": "https://drive.google.com/file/d/1Y1LrnV1DctNx-YRs5JtIkHHhzs1oJiGN/view",
-          "label": "Short side-by-side (40 pp, about 58 min, practice draft)"
+          "label": "Short side-by-side (40 pp, about 58 min)"
         },
         {
           "url": "https://drive.google.com/file/d/1ii6mZEdaSwXR6WpYBtk6JTjJ1yeP6Ww7/view",
-          "label": "Full side-by-side (57 pp, about 98 min, practice draft)"
+          "label": "Full side-by-side (57 pp, about 98 min)"
         }
       ],
-      "codes": [
-        {
-          "code": "AI.X.B.K4"
-        },
-        {
-          "code": "AI.X.B.K7f"
-        }
-      ]
+      "codes": []
     },
     "X-C": {
       "links": [
